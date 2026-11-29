@@ -80,8 +80,7 @@ Vercel installe `nodemailer` et publie `api/liste-attente.js` comme fonction. `.
 | `MAIL_FROM` | Expéditeur affiché des deux mails |
 | `MAIL_NOTIFY` | Destinataires de la notification, séparés par des virgules |
 | `SITE_URL` | Adresse publique du site, d'où le mail charge le logo de la signature |
-| `ACCES_MOT_DE_PASSE` | Mot de passe de l'accès réduit à la plateforme de formation, donné au candidat dans le mail. Sans elle, le mail part sans cet accès et la notification à l'équipe le signale |
-| `ACCES_IDENTIFIANT`, `ACCES_URL` | Identifiant et adresse de cet accès, si ce ne sont pas ceux inscrits dans la fonction |
+| `ACCES_URL`, `ACCES_IDENTIFIANT`, `ACCES_MOT_DE_PASSE` | Accès réduit à la plateforme de formation donné au candidat dans le mail, si ce n'est pas celui inscrit dans la fonction |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE` | Pour un autre serveur SMTP que Gmail |
 | `MAIL_SIMULATION` | `1` hors production : écrit les mails dans les journaux au lieu de les envoyer |
 
@@ -98,7 +97,7 @@ MAIL_SIMULATION=1 vercel dev --listen 4174
 ## À adapter en changeant d'adresse ou d'équipe
 
 - **Adresse du site** : régler `SITE_URL`. La valeur par défaut, dans `api/liste-attente.js`, est l'ancienne adresse de test.
-- **Mail au candidat** : l'expéditeur, les destinataires, le lien de réservation, le téléphone et la signature sont en tête de `api/liste-attente.js`.
+- **Mail au candidat** : l'expéditeur, les destinataires, le lien de réservation, le téléphone, la signature et l'accès à la plateforme de formation sont en tête de `api/liste-attente.js`.
 - **Bouton « Connexion »** de la page carrière : il ouvre dans un nouvel onglet l'application de recrutement, un projet séparé. Son adresse est la constante `CONNEXION` de `tools/build.py`.
 - **Adresses canoniques** des pages : elles pointent déjà vers `https://www.prismia.be/`.
 

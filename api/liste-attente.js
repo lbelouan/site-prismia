@@ -13,8 +13,8 @@
 //   MAIL_FROM           facultatif, expéditeur des deux mails (avec Gmail : le compte lui-même ou l'un de ses alias)
 //   MAIL_NOTIFY         facultatif, destinataires de la notification, séparés par des virgules
 //   MAIL_SIMULATION     « 1 » hors production : écrit les mails dans les journaux au lieu de les envoyer
-//   ACCES_MOT_DE_PASSE  mot de passe de l'accès réduit à la plateforme de formation, donné au candidat dans le mail
-//   ACCES_IDENTIFIANT, ACCES_URL  facultatifs, identifiant et adresse de cet accès ; par défaut ceux ci-dessous
+//   ACCES_URL, ACCES_IDENTIFIANT, ACCES_MOT_DE_PASSE  facultatifs, pour changer l'accès à la plateforme de formation donné
+//                       au candidat dans le mail, sans toucher au code ; par défaut celui ci-dessous
 //   SMTP_HOST, SMTP_PORT, SMTP_SECURE  facultatifs, pour un autre serveur SMTP que Gmail (ou pour les essais)
 
 import nodemailer from 'nodemailer';
@@ -31,12 +31,11 @@ const RESERVATION = 'https://cal.com/elouan-lebizec/ice-breaker';
 const LINKEDIN = 'https://www.linkedin.com/in/elouan-le-bizec/';
 const TELEPHONE = '+33 6 95 01 98 30';
 // Accès réduit à la plateforme de formation, donné au candidat dans le mail de remerciement.
-// Le mot de passe n'est jamais écrit dans ce fichier : il vient de la variable ACCES_MOT_DE_PASSE. Sans elle, le mail part
-// sans ce bloc, et la notification envoyée à l'équipe le signale.
+// C'est un compte partagé par tous les candidats, limité au parcours de recrutement : il n'est pas confidentiel.
 const ACCES = {
   url: process.env.ACCES_URL || 'https://prismia-bdr-management.vercel.app/',
   identifiant: process.env.ACCES_IDENTIFIANT || 'RecrutementBDR',
-  motDePasse: (process.env.ACCES_MOT_DE_PASSE || '').trim(),
+  motDePasse: process.env.ACCES_MOT_DE_PASSE || '765890',
 };
 // Adresse publique du site : le logo de la signature y est hébergé (assets/mail/). À changer si le site change de domaine.
 const SITE = (process.env.SITE_URL || 'https://site-prismia.vercel.app').replace(/\/$/, '');
@@ -171,7 +170,6 @@ function notification(c, cv) {
     ['École ou LinkedIn', c.ecole || 'non précisé'],
     ['CV', etatCv],
     ['Provenance', c.source],
-    ...(ACCES.motDePasse ? [] : [['Accès formation', 'non envoyé au candidat : la variable ACCES_MOT_DE_PASSE est absente']]),
   ];
   return {
     from: EXPEDITEUR,
@@ -196,13 +194,11 @@ function remerciement(c) {
     ['Round 2 : la mise en pratique', 'Une fois la formation terminée, on fait des simulations de cold-call en visio, toi et moi.'],
     ['Round 3 : en conditions réelles', "On te réserve une matinée ou une après-midi pour utiliser nos outils, avec des numéros de clients qu'on te fournit. On fait le point ensemble et tu as notre retour dans les 24 h."],
   ];
-  const acces = ACCES.motDePasse
-    ? {
-        texte: `\nEn attendant notre échange, voici un accès réduit à notre plateforme de formation.\n${ACCES.url}\nIdentifiant : ${ACCES.identifiant}\nMot de passe : ${ACCES.motDePasse}\n`,
-        html: `<p style="margin:0 0 8px">En attendant notre échange, voici un accès réduit à notre <a href="${esc(ACCES.url)}" style="color:#6D29D9">plateforme de formation</a>.</p>
+  const acces = {
+    texte: `\nEn attendant notre échange, voici un accès réduit à notre plateforme de formation.\n${ACCES.url}\nIdentifiant : ${ACCES.identifiant}\nMot de passe : ${ACCES.motDePasse}\n`,
+    html: `<p style="margin:0 0 8px">En attendant notre échange, voici un accès réduit à notre <a href="${esc(ACCES.url)}" style="color:#6D29D9">plateforme de formation</a>.</p>
 <p style="margin:0 0 22px;padding:12px 16px;background:#f5f5f2;border-radius:10px;display:inline-block;line-height:1.7">Identifiant : <b>${esc(ACCES.identifiant)}</b><br>Mot de passe : <b>${esc(ACCES.motDePasse)}</b></p>\n`,
-      }
-    : { texte: '', html: '' };
+  };
   return {
     from: EXPEDITEUR,
     to: [c.email],
