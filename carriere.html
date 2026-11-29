@@ -96,7 +96,7 @@ h3{font-weight:690;font-stretch:110%}
 .stage{position:sticky;top:64px;z-index:3;height:min(380px,50svh);display:flex;align-items:center;justify-content:center;background:linear-gradient(#fff 90%,rgba(255,255,255,0))}
 .device{position:relative;width:300px;height:380px;flex:none;border-radius:34px;background:#000;color:#fff;overflow:hidden;box-shadow:var(--ombre);transform-origin:50% 50%}
 .scr{position:absolute;inset:0;padding:24px 22px;display:flex;flex-direction:column;opacity:0;transform:translateY(-10px);transition:opacity .16s linear,transform .3s var(--ease);pointer-events:none}
-.device[data-state="1"] .s1,.device[data-state="2"] .s2,.device[data-state="3"] .s3{opacity:1;transform:none;pointer-events:auto;transition:opacity .4s .24s,transform .6s .24s var(--ease)}
+.device[data-state="1"] .sk,.device[data-state="2"] .s1,.device[data-state="2b"] .s2,.device[data-state="3"] .s3{opacity:1;transform:none;pointer-events:auto;transition:opacity .4s .24s,transform .6s .24s var(--ease)}
 .call-top,.cal-top,.paid-top{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:#a1a1aa}
 .live{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:500}
 .live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--violet-clair);box-shadow:0 0 0 0 rgba(185,140,240,.6);animation:ping 1.6s infinite}
@@ -116,7 +116,21 @@ h3{font-weight:690;font-stretch:110%}
 .call-btns span:last-child{background:#fff}
 .call-btns svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .call-btns span:last-child svg{stroke:#000}
-/* écran 2 : l'agenda */
+/* écran du temps 1 : ce qu'on te fournit */
+.kit-top{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#a1a1aa}
+.kit-top i{width:8px;height:8px;border-radius:50%;background:var(--violet-clair)}
+.kit{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:8px}
+.kit li{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:12px;padding:11px 12px;border-radius:14px;background:#1c1c1f;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s var(--ease)}
+.device[data-state="1"] .kit li{opacity:1;transform:none}
+.device[data-state="1"] .kit li:nth-child(1){transition-delay:.3s}
+.device[data-state="1"] .kit li:nth-child(2){transition-delay:.45s}
+.device[data-state="1"] .kit li:nth-child(3){transition-delay:.6s}
+.device[data-state="1"] .kit li:nth-child(4){transition-delay:.75s}
+.kit-ic{width:36px;height:36px;border-radius:11px;background:#000;display:grid;place-items:center}
+.kit-ic svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.kit b{display:block;font-size:14px;font-weight:600;color:#fff;line-height:1.2;white-space:nowrap}
+.kit small{display:block;margin-top:2px;font-size:12px;color:#a1a1aa;white-space:nowrap}
+/* écran du temps 2, seconde moitié : l'agenda */
 .cal-top b{font-size:19px;font-weight:650;font-stretch:105%;letter-spacing:-.02em;color:#fff}
 .cal{position:relative;display:grid;grid-template-columns:30px repeat(5,1fr);grid-template-rows:26px repeat(4,52px);margin-top:16px;font-size:11.5px;color:#8b8b93}
 .cal .d{text-align:center;font-weight:550;color:#d4d4d8}
@@ -127,11 +141,11 @@ h3{font-weight:690;font-stretch:110%}
 .ev.rdv{background:var(--violet);color:#fff;font-weight:600;box-shadow:0 0 26px rgba(109,41,217,.75);transform:translateY(-26px) scale(.86);opacity:0;transition:transform .7s var(--ease),opacity .35s}
 .ev.rdv svg{width:13px;height:11px;fill:#fff;margin:1px 0 3px}
 .ev.rdv small{display:block;font-size:10px;font-weight:550;opacity:.92}
-.device[data-state="2"] .ev.rdv,.device[data-state="3"] .ev.rdv{transform:none;opacity:1;transition-delay:.45s}
+.device[data-state="2b"] .ev.rdv,.device[data-state="3"] .ev.rdv{transform:none;opacity:1;transition-delay:.45s}
 .accepted{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:550;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s var(--ease)}
 .accepted i{width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .accepted svg{width:12px;height:12px;stroke:#000;stroke-width:2.4;fill:none}
-.device[data-state="2"] .accepted{opacity:1;transform:none;transition-delay:1s}
+.device[data-state="2b"] .accepted{opacity:1;transform:none;transition-delay:1s}
 /* écran 3 : le paiement */
 .paid-top{justify-content:flex-start;gap:8px}
 .paid-top i{width:8px;height:8px;border-radius:50%;background:var(--violet-clair)}
@@ -149,8 +163,24 @@ h3{font-weight:690;font-stretch:110%}
 .step .n{display:none}
 .step h3{font-size:clamp(27px,1.5vw + 21px,42px);line-height:1.02;margin-bottom:10px}
 .step p{margin:0;font-size:16.5px;line-height:1.5}
+.step .bonus{display:inline-block;margin-top:14px;padding:10px 14px;border-radius:14px;background:var(--surface);font-size:15px;color:var(--texte)}
+.step .bonus b{color:var(--violet);font-weight:650;margin-right:6px}
 .js .step{transition:opacity .45s}
 .js .step:not(.on){opacity:.28}
+
+/* formation et accompagnement */
+.coach{padding:32px 0 24px}
+.coach-card{display:grid;gap:26px;padding:28px 22px;border-radius:28px;background:var(--surface)}
+.coach h2{font-size:clamp(27px,1.6vw + 20px,42px);line-height:1.04;max-width:16ch}
+.coach-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:16px}
+.coach-list b{display:block;color:var(--encre);font-weight:620;font-size:16.5px;letter-spacing:-.01em}
+.coach-list span{display:block;margin-top:2px;font-size:15px;color:var(--doux)}
+.coach-vue{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--filet)}
+.coach-vue img{display:block;width:100%;height:auto}
+@media (min-width:860px){
+  .coach{padding:24px 0 40px}
+  .coach-card{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;padding:48px}
+}
 
 /* records */
 .records{padding:72px 0}
@@ -438,6 +468,15 @@ select[aria-invalid=true]{border-color:#c0262d}
     <div class="story-body">
       <div class="stage">
         <div class="device" data-state="1">
+          <div class="scr sk" aria-hidden="true">
+            <div class="kit-top"><i></i>Ce qu'on te fournit</div>
+            <ul class="kit">
+              <li><span class="kit-ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><b>Numéros à appeler</b><small>Fournis par Prismia</small></div></li>
+              <li><span class="kit-ic"><svg viewBox="0 0 24 24"><path d="M3 8.5 12 4l9 4.5-9 4.5z"/><path d="M7 11v4.5c1.4 1.2 3.1 1.8 5 1.8s3.6-.6 5-1.8V11"/></svg></span><div><b>Plateforme de formation</b><small>Pour apprendre le métier</small></div></li>
+              <li><span class="kit-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg></span><div><b>Parallel dialer</b><small>Pour appeler depuis ton PC</small></div></li>
+              <li><span class="kit-ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></span><div><b>Dashboard de performance</b><small>Pour suivre tes résultats</small></div></li>
+            </ul>
+          </div>
           <div class="scr s1" aria-hidden="true">
             <div class="call-top"><span class="live">Appel en cours</span><span class="timer" id="timer">02:12</span></div>
             <div class="call-who">
@@ -481,13 +520,26 @@ select[aria-invalid=true]{border-color:#c0262d}
         </div>
       </div>
       <ol class="steps">
-        <li class="step on" data-s="1"><span class="n">1</span><h3>Tu appelles</h3><p>Des dirigeants de PME et de grands groupes, depuis chez toi, à tes horaires. Deux semaines pour être opérationnel, puis un coaching chaque semaine.</p></li>
-        <li class="step" data-s="2"><span class="n">2</span><h3>Le <span class="nw">rendez-vous</span> est posé</h3><p>Le dirigeant accepte de rencontrer Prismia. Le créneau part directement dans son agenda.</p></li>
-        <li class="step" data-s="3"><span class="n">3</span><h3>Il est qualifié. Tu es payé.</h3><p>20&nbsp;€ pour une PME, jusqu'à 80&nbsp;€ pour un grand groupe, même si le prospect ne se présente pas. Plus une commission sur chaque client signé grâce à toi.</p></li>
+        <li class="step on" data-s="1"><span class="n">1</span><h3>On t'équipe</h3><p>On te fournit les numéros de téléphone à appeler, une plateforme de formation, un parallel dialer pour appeler depuis ton PC et un dashboard de performance.</p></li>
+        <li class="step" data-s="2"><span class="n">2</span><h3>Tu appelles et tu qualifies</h3><p>Tu qualifies les prospects pendant l'appel et tu poses le <span class="nw">rendez-vous</span>.</p></li>
+        <li class="step" data-s="3"><span class="n">3</span><h3>Tu soumets. Tu es payé.</h3><p>Tu soumets ton rendez-vous qualifié dans le dashboard et on déclenche ta rémunération dans les 48&nbsp;h. 20&nbsp;€ pour une PME, jusqu'à 80&nbsp;€ pour un grand groupe, même si le prospect ne se présente pas.</p><p class="bonus"><b>Prime bonus</b> 10&nbsp;% du chiffre d'affaires encaissé lors des 2&nbsp;dernières semaines.</p></li>
       </ol>
     </div>
   </div>
 </section>
+
+<section class="coach" id="formation"><div class="wrap">
+  <div class="coach-card">
+    <div class="coach-txt">
+      <h2>Formé sur notre plateforme, accompagné par nos coachs</h2>
+      <ul class="coach-list">
+        <li><b>Une plateforme de formation</b><span>Le métier de BDR, le cold-call, l'IA et la méthode commerciale, module par module.</span></li>
+        <li><b>Des sales leaders et des coachs en cold-call</b><span>Ils t'accompagnent sur tes appels et t'aident à progresser.</span></li>
+      </ul>
+    </div>
+    <div class="coach-vue"><img src="assets/carriere/formation.webp" alt="Le parcours de recrutement sur la plateforme de formation de Prismia" width="1600" height="767" loading="lazy"></div>
+  </div>
+</div></section>
 
 <section class="records" id="records"><div class="wrap"><h2>Les records à battre</h2><p class="lead">Chiffres de la plateforme Prismia, d&#x27;octobre 2025 à novembre 2026.</p><ul class="rec-list"><li class="rec"><span class="rec-n" data-value="27">27</span><div class="rec-t"><b>rendez-vous en une semaine</b><span class="who"><img src="assets/avis/adam.jpg" alt="" width="30" height="30" loading="lazy">Adam Anane</span></div></li><li class="rec"><span class="rec-n" data-value="11">11</span><div class="rec-t"><b>rendez-vous en une journée</b><span class="who"><img src="assets/avis/adam.jpg" alt="" width="30" height="30" loading="lazy">Adam Anane</span></div></li><li class="rec"><span class="rec-n" data-value="68">68</span><div class="rec-t"><b>rendez-vous en un mois</b><span class="who"><img src="assets/tom.png" alt="" width="30" height="30" loading="lazy">Tom Proust, cofondateur</span></div></li><li class="rec"><span class="rec-n" data-value="1 000+">1 000+</span><div class="rec-t"><b>rendez-vous décrochés par l&#x27;équipe depuis octobre 2025</b><span class="who"><span class="faces"><img src="assets/avis/luc.jpg" alt="" width="30" height="30" loading="lazy"><img src="assets/avis/kelyjah.jpg" alt="" width="30" height="30" loading="lazy"><img src="assets/avis/noe.jpg" alt="" width="30" height="30" loading="lazy"><img src="assets/avis/samuel.jpg" alt="" width="30" height="30" loading="lazy"></span>Toute l&#x27;équipe</span></div></li></ul><p class="rec-note">Des rendez-vous décrochés chez BNP Paribas, Société Générale, Decathlon, Safran.</p></div></section>
 
@@ -762,7 +814,7 @@ Odo.prototype.show = function(txt, stagger){
       if (!waveRaf) waveRaf = requestAnimationFrame(waveLoop);
     } else { clearInterval(tick); tick = null; cancelAnimationFrame(waveRaf); waveRaf = 0; }
   }
-  var amount = $('#amount'), odo = null, segs = $$('.seg button'), paidFor = $('#paidFor'), touched = false, auto = null, played = false;
+  var amount = $('#amount'), odo = null, segs = $$('.seg button'), paidFor = $('#paidFor'), touched = false, auto = null, played = false, suite = null;
   function pick(btn, user){
     if (user) { touched = true; clearTimeout(auto); }
     segs.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
@@ -771,9 +823,14 @@ Odo.prototype.show = function(txt, stagger){
   }
   segs.forEach(function(b){ b.addEventListener('click', function(){ pick(b, true); }); });
   function setState(s){
-    if (s === state) return; state = s; dev.setAttribute('data-state', s);
+    if (s === state) return; state = s; clearTimeout(suite); dev.setAttribute('data-state', s);
     steps.forEach(function(el){ el.classList.toggle('on', +el.getAttribute('data-s') === s); });
-    callOn(s === 1 && inView);
+    callOn(s === 2 && inView);
+    // temps 2 : l'appel d'abord, puis le rendez-vous qui se pose dans l'agenda
+    if (s === 2) {
+      if (reduce) dev.setAttribute('data-state', '2b');
+      else suite = setTimeout(function(){ if (state === 2) { dev.setAttribute('data-state', '2b'); callOn(false); } }, 2600);
+    }
     if (s === 3 && odo && !touched && !played && !reduce) {
       played = true; clearTimeout(auto);
       setTimeout(function(){ if (!touched) pick(segs[0]); }, 350);
@@ -786,7 +843,7 @@ Odo.prototype.show = function(txt, stagger){
     setState(s);
   }
   addEventListener('scroll', onScroll, {passive:true});
-  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ inView = es[0].isIntersecting; callOn(state === 1 && inView); }).observe(dev);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ inView = es[0].isIntersecting; callOn(dev.getAttribute('data-state') === '2' && inView); }).observe(dev);
   fontsReady.then(function(){ odo = new Odo(amount, 3); odo.show(state === 3 ? '80' : '0', 0); if (state === 3) played = true; });
   onScroll();
 })();
