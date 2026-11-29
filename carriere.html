@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deviens BDR chez Prismia</title>
-<meta name="description" content="Décroche des rendez-vous pour Prismia, à distance et en parallèle de tes études : de 50 à 200 € par rendez-vous. Rejoins la liste d'attente en 30 secondes.">
+<meta name="description" content="Décroche des rendez-vous pour Prismia, à distance et en parallèle de tes études : de 20 à 80 € par rendez-vous qualifié. Rejoins la liste d'attente en 30 secondes.">
 <meta property="og:title" content="Deviens BDR chez Prismia">
-<meta property="og:description" content="De 50 à 200 € par rendez-vous décroché, à distance, en parallèle de tes études.">
+<meta property="og:description" content="De 20 à 80 € par rendez-vous qualifié, à distance, en parallèle de tes études.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://carriere.prismia.be/">
 <meta property="og:image" content="https://carriere.prismia.be/assets/og.png">
@@ -421,7 +421,7 @@ select[aria-invalid=true]{border-color:#c0262d}
 <main id="contenu">
 <section class="hero">
   <h1>Décroche des <span class="nw">rendez-vous.</span> <span class="nw">Sois payé</span> <span class="nw">pour chacun.</span></h1>
-  <p class="lead"><span class="lead-short"><span class="money">50&nbsp;à&nbsp;200&nbsp;€</span> par rendez-vous. À distance, en parallèle de tes études.</span><span class="lead-long">Tu appelles des dirigeants pour Prismia, à distance et en parallèle de tes études. Chaque rendez-vous qui a lieu te rapporte <span class="money">50&nbsp;à&nbsp;200&nbsp;€</span>.</span></p>
+  <p class="lead"><span class="lead-short"><span class="money">20&nbsp;à&nbsp;80&nbsp;€</span> par rendez-vous qualifié. À distance, en parallèle de tes études.</span><span class="lead-long">Tu appelles des dirigeants pour Prismia, à distance et en parallèle de tes études. Chaque rendez-vous qualifié pris te rapporte <span class="money">20&nbsp;à&nbsp;80&nbsp;euros</span>, tu es payé même si le prospect no-show le RDV.</span></p>
   <div class="feed" aria-hidden="true">
     <div class="feed-in">
       <p class="total"><small>Exemple de semaine</small><span><span class="plus">+</span><span id="total">0</span><span class="eur">€</span></span></p>
@@ -470,12 +470,12 @@ select[aria-invalid=true]{border-color:#c0262d}
             <div class="accepted"><i><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></i>Invitation acceptée</div>
           </div>
           <div class="scr s3">
-            <div class="paid-top"><i></i>Rendez-vous honoré</div>
-            <div class="amount" aria-live="polite"><span class="plus">+</span><span class="odo" id="amount" data-value="200">200</span><span class="cur">€</span></div>
+            <div class="paid-top"><i></i>Rendez-vous qualifié</div>
+            <div class="amount" aria-live="polite"><span class="plus">+</span><span class="odo" id="amount" data-value="80">80</span><span class="cur">€</span></div>
             <p class="paid-for" id="paidFor">pour un rendez-vous avec un grand groupe.</p>
             <div class="seg" role="group" aria-label="Taille de l'entreprise">
-              <button type="button" data-v="50" data-for="pour un rendez-vous avec une PME." aria-pressed="false">PME</button>
-              <button type="button" data-v="200" data-for="pour un rendez-vous avec un grand groupe." aria-pressed="true">Grand groupe</button>
+              <button type="button" data-v="20" data-for="pour un rendez-vous avec une PME." aria-pressed="false">PME</button>
+              <button type="button" data-v="80" data-for="pour un rendez-vous avec un grand groupe." aria-pressed="true">Grand groupe</button>
             </div>
           </div>
         </div>
@@ -483,7 +483,7 @@ select[aria-invalid=true]{border-color:#c0262d}
       <ol class="steps">
         <li class="step on" data-s="1"><span class="n">1</span><h3>Tu appelles</h3><p>Des dirigeants de PME et de grands groupes, depuis chez toi, à tes horaires. Deux semaines pour être opérationnel, puis un coaching chaque semaine.</p></li>
         <li class="step" data-s="2"><span class="n">2</span><h3>Le <span class="nw">rendez-vous</span> est posé</h3><p>Le dirigeant accepte de rencontrer Prismia. Le créneau part directement dans son agenda.</p></li>
-        <li class="step" data-s="3"><span class="n">3</span><h3>Il a lieu. Tu es payé.</h3><p>50&nbsp;€ pour une PME, jusqu'à 200&nbsp;€ pour un grand groupe. Plus une commission sur chaque client signé grâce à toi.</p></li>
+        <li class="step" data-s="3"><span class="n">3</span><h3>Il est qualifié. Tu es payé.</h3><p>20&nbsp;€ pour une PME, jusqu'à 80&nbsp;€ pour un grand groupe, même si le prospect ne se présente pas. Plus une commission sur chaque client signé grâce à toi.</p></li>
       </ol>
     </div>
   </div>
@@ -674,15 +674,15 @@ Odo.prototype.show = function(txt, stagger){
 /* ---------- le héros : les rendez-vous qui tombent ---------- */
 (function(){
   var feed = $('.feed'), inner = $('.feed-in', feed), list = $('.cards', feed), totalEl = $('#total');
-  // exemples (taille d'entreprise -> prime : PME 50, scale-up 100, ETI 150, groupe 200)
+  // exemples (taille d'entreprise -> prime : PME 20, scale-up 40, ETI 60, groupe 80)
   var RDV = [
-    ['Directeur financier', 'ETI industrielle, 400 pers.', 'Jeudi, 10 h 30', 150],
-    ['Gérante', 'PME de services, 25 pers.', 'Mardi, 14 h', 50],
-    ['DSI', 'Groupe, 3 000 pers.', 'Vendredi, 9 h 30', 200],
-    ['Directeur des opérations', 'ETI logistique, 650 pers.', 'Lundi, 11 h', 150],
-    ['Fondateur', 'Scale-up, 80 pers.', 'Mercredi, 16 h', 100],
-    ['DRH', 'Groupe, 1 800 pers.', 'Jeudi, 15 h 30', 200],
-    ['Dirigeant', 'PME industrielle, 40 pers.', 'Mardi, 9 h', 50]
+    ['Directeur financier', 'ETI industrielle, 400 pers.', 'Jeudi, 10 h 30', 60],
+    ['Gérante', 'PME de services, 25 pers.', 'Mardi, 14 h', 20],
+    ['DSI', 'Groupe, 3 000 pers.', 'Vendredi, 9 h 30', 80],
+    ['Directeur des opérations', 'ETI logistique, 650 pers.', 'Lundi, 11 h', 60],
+    ['Fondateur', 'Scale-up, 80 pers.', 'Mercredi, 16 h', 40],
+    ['DRH', 'Groupe, 1 800 pers.', 'Jeudi, 15 h 30', 80],
+    ['Dirigeant', 'PME industrielle, 40 pers.', 'Mardi, 9 h', 20]
   ];
   var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15.2l2 2 4-4"/></svg>';
   var i = 0, sum = 0, odo = null, timer = 0, inView = true;
@@ -787,7 +787,7 @@ Odo.prototype.show = function(txt, stagger){
   }
   addEventListener('scroll', onScroll, {passive:true});
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ inView = es[0].isIntersecting; callOn(state === 1 && inView); }).observe(dev);
-  fontsReady.then(function(){ odo = new Odo(amount, 3); odo.show(state === 3 ? '200' : '0', 0); if (state === 3) played = true; });
+  fontsReady.then(function(){ odo = new Odo(amount, 3); odo.show(state === 3 ? '80' : '0', 0); if (state === 3) played = true; });
   onScroll();
 })();
 
