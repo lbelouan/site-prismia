@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Offre · Prismia</title>
+<meta name="description" content="Le contenu réel du diagnostic, du monitoring de la transformation IA et du Forward Deployed Engineer, capacité par capacité.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.prismia.be/offre">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="Offre · Prismia">
+<meta property="og:description" content="Le contenu réel du diagnostic, du monitoring de la transformation IA et du Forward Deployed Engineer, capacité par capacité.">
+<meta property="og:url" content="https://www.prismia.be/offre">
+<link rel="icon" href="assets/favicon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ds.css">
+<style>
+    #hero-offre .ps-grille{align-items:center;}
+    #hero-offre .of-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-4);
+      margin-block-start:var(--pile-bloc);}
+    #hero-offre .of-apercu{
+      background:var(--fond-surface);border-radius:var(--r-lg);
+      box-shadow:var(--ombre-3);padding:var(--e-8) var(--e-8) var(--e-6);
+    }
+    #hero-offre .of-apercu__defile{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+    #hero-offre .cmp-tableau{min-inline-size:460px;font-size:var(--fs-mini);}
+    #hero-offre .cmp-tableau th,#hero-offre .cmp-tableau td{padding:var(--e-4) var(--e-3);text-align:start;}
+    #hero-offre .cmp-tableau th:first-child,#hero-offre .cmp-tableau td:first-child{padding-inline-start:0;}
+    #hero-offre .cmp-tableau thead th{font-size:var(--fs-micro);padding-block-end:var(--e-2);}
+    #hero-offre .cmp-tableau tbody th{inline-size:34%;color:var(--texte);}
+    #hero-offre .of-legende{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-6);
+      margin-block-start:var(--e-5);}
+    #hero-offre .of-legende span{display:inline-flex;align-items:center;gap:var(--e-2);}
+    .of-coche{inline-size:16px;block-size:16px;color:var(--texte);}
+    .of-nul{display:inline-block;inline-size:16px;block-size:1px;background:var(--filet-fort);
+      vertical-align:middle;}
+    @media (max-width:1023px){
+      #hero-offre .of-apercu{margin-block-start:var(--pile-bloc);}
+    }
+    @media (max-width:767px){
+      #hero-offre .of-apercu{padding:var(--e-5) var(--e-5) var(--e-4);}
+    }
+  </style>
+<style>
+    #offres .of-colonnes{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+      grid-template-rows:auto auto 1fr auto;
+      border-block-start:1px solid var(--filet-fort);
+    }
+    #offres .of-colonne{display:grid;grid-row:span 4;grid-template-rows:subgrid;}
+    #offres .of-colonne + .of-colonne{border-inline-start:1px solid var(--filet);}
+    #offres .of-zone{padding:var(--e-8) var(--e-8) var(--e-7);}
+    #offres .of-colonne:first-child .of-zone{padding-inline-start:0;}
+    #offres .of-colonne:last-child .of-zone{padding-inline-end:0;}
+    #offres .of-zone--nom,#offres .of-zone--cible{border-block-end:1px solid var(--filet);}
+    #offres .of-zone--nom{display:flex;flex-direction:column;gap:var(--e-3);}
+    #offres .of-zone--cible{display:flex;flex-direction:column;gap:var(--e-4);}
+    #offres .of-zone--liste{display:flex;flex-direction:column;gap:var(--e-4);}
+    #offres .of-zone--action{padding-block-start:0;}
+    #offres .of-etiquette{font-size:var(--fs-mini);}
+    #offres .of-amorce{font-size:var(--fs-petit);font-weight:var(--g-appui);}
+    #offres .of-liste{display:flex;flex-direction:column;gap:var(--e-3);margin:0;padding:0;list-style:none;}
+    #offres .of-liste li{display:flex;gap:var(--e-3);align-items:flex-start;}
+    #offres .of-liste .ps-picto{inline-size:18px;block-size:18px;margin-block-start:3px;
+      flex:none;color:var(--texte);}
+    #offres .of-entete{margin-block-end:var(--pile-entete);align-items:center;}
+    #offres .of-emboitement{margin:0;}
+    #offres .of-emb__tuile{
+      border:1px solid var(--filet);border-radius:var(--r-md);
+      background:var(--fond-surface);padding:var(--e-5);
+    }
+    #offres .of-emb__tuile--socle{border-color:var(--filet-mauve);}
+    #offres .of-emb__titre{font-size:var(--fs-petit);font-weight:var(--g-appui);color:var(--texte);}
+    #offres .of-emb__note{margin-block-start:var(--e-1);}
+    #offres .of-emb__lien{position:relative;block-size:44px;}
+    #offres .of-emb__lien::before,#offres .of-emb__lien::after,
+    #offres .of-emb__lien span{position:absolute;content:"";}
+    #offres .of-emb__lien::before{
+      inset-block-start:0;block-size:22px;inset-inline-start:calc(50% - 1px);inline-size:2px;
+      background:repeating-linear-gradient(var(--filet-mauve) 0 4px,transparent 4px 8px);
+    }
+    #offres .of-emb__lien::after{
+      inset-block-start:21px;block-size:2px;inset-inline:25%;
+      background:repeating-linear-gradient(90deg,var(--filet-mauve) 0 4px,transparent 4px 8px);
+    }
+    #offres .of-emb__lien span{
+      inset-block-start:22px;block-size:22px;inline-size:2px;
+      background:repeating-linear-gradient(var(--filet-mauve) 0 4px,transparent 4px 8px);
+    }
+    #offres .of-emb__lien span:first-child{inset-inline-start:calc(25% - 1px);}
+    #offres .of-emb__lien span:last-child{inset-inline-start:calc(75% - 1px);}
+    #offres .of-emb__suites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:var(--ecart-grille);}
+    #offres .of-emb__legende{margin-block-start:var(--e-5);}
+    @supports not (grid-template-rows:subgrid){
+      #offres .of-colonne{display:flex;flex-direction:column;}
+      #offres .of-zone--liste{flex:1;}
+    }
+    @media (max-width:899px){
+      #offres .of-colonnes{grid-template-columns:minmax(0,1fr);grid-template-rows:none;
+        border-block-start:0;}
+      #offres .of-colonne,#offres .of-colonne + .of-colonne{
+        display:flex;flex-direction:column;grid-row:auto;
+        border-inline-start:0;border-block-start:1px solid var(--filet-fort);}
+      #offres .of-zone{padding-inline:0;}
+    }
+  </style>
+<style>
+    #garanties .ga-liste{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e-6) var(--e-8);
+      margin:0;padding:0;list-style:none;}
+    #garanties .ga-item{display:flex;align-items:center;justify-content:center;gap:var(--e-3);
+      text-align:center;}
+    #garanties .ga-item .ps-picto{color:var(--texte-sur-encre);flex:none;}
+    @media (max-width:767px){#garanties .ga-liste{grid-template-columns:1fr;}}
+  </style>
+<style>
+    #capacites .ca-entete{margin-block-end:var(--pile-entete);align-items:center;}
+    #capacites .ca-cle{border-block-start:1px solid var(--filet-fort);padding-block-start:var(--e-6);}
+    #capacites .ca-cle__titre{font-size:var(--fs-petit);font-weight:var(--g-appui);color:var(--texte);}
+    #capacites .ca-cle__liste{display:flex;flex-direction:column;gap:var(--e-4);
+      margin:var(--e-5) 0 0;padding:0;list-style:none;}
+    #capacites .ca-cle__liste li{display:grid;grid-template-columns:40px minmax(0,1fr);
+      gap:var(--e-4);align-items:baseline;}
+    #capacites .ca-cle__signe{display:inline-flex;align-items:center;gap:var(--e-2);}
+    #capacites .ca-cle__signe .ps-picto{inline-size:16px;block-size:16px;color:var(--texte);}
+    #capacites .ca-cle__mot{font-size:var(--fs-mini);font-weight:var(--g-appui);color:var(--texte);}
+    #capacites .ca-cle__chiffres{margin-block-start:var(--e-6);}
+    #capacites .ps-accordeon__corps{grid-template-columns:minmax(0,1fr);}
+    #capacites .ca-defile{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch;
+      padding-block-end:var(--e-6);}
+    #capacites .cmp-tableau{min-inline-size:720px;font-size:var(--fs-petit);}
+    #capacites .cmp-tableau th,#capacites .cmp-tableau td{text-align:start;}
+    #capacites .cmp-tableau th:first-child,#capacites .cmp-tableau td:first-child{padding-inline-start:0;}
+    #capacites .cmp-tableau tbody th{inline-size:30%;color:var(--texte);}
+    #capacites .ca-cellule{display:flex;gap:var(--e-2);align-items:flex-start;}
+    #capacites .ca-cellule .ps-picto{inline-size:16px;block-size:16px;margin-block-start:2px;
+      flex:none;color:var(--texte);}
+    #capacites .ps-accordeon__tete:hover{color:var(--texte);}
+    #capacites .ps-accordeon__tete[aria-expanded="true"] .ps-accordeon__signe{color:var(--texte-second);}
+  </style>
+<style>
+    #preuve .pr-liste{display:flex;flex-direction:column;gap:var(--e-3);margin:0;padding:0;
+      list-style:none;}
+    #preuve .pr-liste li{display:flex;gap:var(--e-3);align-items:flex-start;}
+    #preuve .pr-liste .ps-picto{inline-size:18px;block-size:18px;margin-block-start:3px;
+      flex:none;color:var(--texte);}
+  </style>
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/theme.css">
+
+</head>
+<body class="sub page-offre">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="logo" href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="109" height="23"></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-methode">Méthode<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu" id="menu-methode"><a href="methode-entretiens.html"><span class="k">01</span><span><b>Mener les entretiens</b><small>Note de cadrage, lien d&#x27;entretien nominatif par collaborateur, relevé des tâches et des blocages</small></span></a><a href="methode-comprendre.html"><span class="k">02</span><span><b>Comprendre votre fonctionnement</b><small>Cartographie des processus, cartographie du système d&#x27;information, maturité des données</small></span></a><a href="methode-cible.html"><span class="k">03</span><span><b>Identifier les opportunités IA</b><small>Portefeuille d&#x27;opportunités chiffrées, matrice impact/effort, feuille de route</small></span></a><a href="methode-agents.html"><span class="k">04</span><span><b>Créer et déployer vos agents IA</b><small>Cahier des charges, arbitrage build ou buy, agents en production</small></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-usage.html">Cas d'usage</a>
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-secteurs">Secteurs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu menu-simple" id="menu-secteurs"><a href="secteur-industrie-energie.html"><span><b>Industrie, énergie et construction</b></span></a><a href="secteur-conseil-services.html"><span><b>Conseil et services aux entreprises</b></span></a><a href="secteur-commerce-logistique.html"><span><b>Commerce, distribution et logistique</b></span></a><a href="secteur-finance-assurance.html"><span><b>Finance et assurance</b></span></a><a href="secteur-sante-formation.html"><span><b>Santé, formation et économie sociale</b></span></a><a href="secteur-technologie.html"><span><b>Technologie et logiciel</b></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-clients.html">Cas clients</a>
+    <a class="nav-link" href="offre.html">Offre</a>
+    <a class="nav-link" href="carriere.html">Carrière</a>
+    <a class="btn nav-cta" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a>
+  </nav>
+  <div class="top-actions">
+    <a class="btn btn-sm" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Démo</a>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenu">
+
+<section id="hero-offre" class="ps-section ps-section--lavande-fort ps-section--ample">
+  
+  <div class="ps-contenu">
+    <div class="ps-grille">
+
+      <div class="ps-col-5">
+        <div class="ps-entete ps-anime">
+          <span class="ps-surtitre">
+            <span>Trois briques, combinables</span>
+          </span>
+          <h1><span>Ce que comprend chaque offre</span></h1>
+          <p class="ps-chapeau">
+            <span>Un diagnostic ponctuel, un monitoring qui mesure l'adoption dans la durée, un ingénieur qui construit les automatisations chez vous. Le contenu de chacune, capacité par capacité.</span>
+            
+          </p>
+        </div>
+        <div class="of-actions ps-anime ps-anime--2">
+          <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">
+            <span>Obtenir une démonstration</span>
+            <span class="ps-bouton__pastille" aria-hidden="true">
+              <svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg>
+            </span>
+          </a>
+          <a class="ps-bouton ps-bouton--secondaire ps-bouton--grand" href="#capacites">
+            <span>Voir le tableau complet</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="ps-col-7">
+        <div class="of-apercu ps-anime ps-anime--2">
+          <div class="of-apercu__defile">
+            <table class="cmp-tableau">
+              <caption class="ps-invisible">
+                <span>Extrait du tableau de capacités</span>
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col"><span>Capacité</span></th>
+                  <th scope="col">Diagnostic</th>
+                  <th scope="col">Monitoring</th>
+                  <th scope="col">Forward Deployed Engineer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span>Cartographie des processus et des tâches</span></th>
+                  <td><svg class="ps-picto of-coche" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></td>
+                  <td><span>Actualisée à chaque campagne</span></td>
+                  <td><span>Point de départ de l'ingénieur</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Feuille de route séquencée par time-to-value</span></th>
+                  <td><svg class="ps-picto of-coche" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></td>
+                  <td><span>Mise à jour en continu</span></td>
+                  <td><span>Exécutée, pas redocumentée</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Réinterviews périodiques</span></th>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                  <td><svg class="ps-picto of-coche" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></td>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Construction des automatisations chez vous</span></th>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                  <td><svg class="ps-picto of-coche" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ps-mini of-legende">
+            <span><svg class="ps-picto of-coche" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span>compris</span></span>
+            <span><span class="of-nul" aria-hidden="true"></span><span>non compris</span></span>
+            <span><span>Quatre lignes sur les vingt et une comparées plus bas.</span></span>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="offres" class="ps-section ps-section--blanc">
+  
+  <div class="ps-contenu">
+
+    <div class="ps-grille of-entete">
+      <div class="ps-col-6">
+        <div class="ps-entete">
+          <span class="ps-surtitre"><span>Les trois briques</span></span>
+          <h2><span>Une mission, deux prolongements possibles</span></h2>
+          <p class="ps-texte">
+            <span>Le diagnostic se vend seul. Le monitoring de la transformation IA et le Forward Deployed Engineer viennent après, une fois que le diagnostic a cartographié le périmètre, et se combinent entre eux.</span>
+            
+          </p>
+        </div>
+      </div>
+      <figure class="ps-col-6 of-emboitement">
+        <div class="of-emb__tuile of-emb__tuile--socle">
+          <p class="of-emb__titre"><span>Le diagnostic</span></p>
+          <p class="of-emb__note ps-mini"><span>Mission ponctuelle, se vend seule</span></p>
+        </div>
+        <div class="of-emb__lien" aria-hidden="true"><span></span><span></span></div>
+        <div class="of-emb__suites">
+          <div class="of-emb__tuile">
+            <p class="of-emb__titre"><span>Monitoring</span></p>
+            <p class="of-emb__note ps-mini"><span>Offre récurrente</span></p>
+          </div>
+          <div class="of-emb__tuile">
+            <p class="of-emb__titre">Forward Deployed Engineer</p>
+            <p class="of-emb__note ps-mini"><span>Offre récurrente</span></p>
+          </div>
+        </div>
+        <figcaption class="ps-mini of-emb__legende">
+          <span>Les deux prolongements demandent un diagnostic déjà réalisé, et se combinent entre eux.</span>
+          
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="of-colonnes">
+
+      <article class="of-colonne">
+        <div class="of-zone of-zone--nom">
+          <p class="of-etiquette ps-mini"><span>Mission ponctuelle</span></p>
+          <h3 class="ps-t3"><span>Le diagnostic</span></h3>
+        </div>
+        <div class="of-zone of-zone--cible">
+          <p class="ps-texte">
+            <span>La photographie complète du travail réel, et le plan pour agir.</span>
+            
+          </p>
+          <p class="ps-petit">
+            <span>Pour une direction qui veut comprendre comment la boîte fonctionne avant de choisir où investir.</span>
+            
+          </p>
+        </div>
+        <div class="of-zone of-zone--liste">
+          <p class="of-amorce"><span>Ce que comprend le diagnostic :</span></p>
+          <ul class="of-liste ps-texte">
+            <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>Cartographie des processus et des tâches</span></span></li>
+            <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>Portefeuille d'opportunités chiffrées</span></span></li>
+            <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>Feuille de route séquencée par time-to-value</span></span></li>
+            <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>Restitution en comité de direction</span></span></li>
+          </ul>
+        </div>
+        <div class="of-zone of-zone--action">
+          <a class="ps-bouton ps-bouton--secondaire" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">
+            <span>Démarrer par le diagnostic</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="of-colonne">
+        <div class="of-zone of-zone--nom">
+          <p class="of-etiquette ps-mini"><span>Offre récurrente, après un diagnostic</span></p>
+          <h3 class="ps-t3"><span>Le monitoring de la transformation IA</span></h3>
+        </div>
+        <div class="of-zone of-zone--cible">
+          <p class="ps-texte">
+            <span>Que la cartographie ne périme pas, et que l'adoption se mesure dans la durée.</span>
+            
+          </p>
+          <p class="ps-petit">
+            <span>Pour une direction qui veut prouver la valeur dans la durée, pas seulement au lancement.</span>
+            
+          </p>
+        </div>
+        <div class="of-zone of-zone--liste">
+          <p class="of-amorce"><span>Tout ce que comprend le diagnostic, et :</span></p>
+          <ul class="of-liste ps-texte">
+            <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>Réinterviews périodiques, jusqu'à quatre campagnes par an</span></span></li>
+            <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>Suivi des indicateurs métier des solutions déployées</span></span></li>
+            <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>Veille technologique et assistant IA branché sur la base de connaissance de la mission</span></span></li>
+            <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>Plateforme maintenue à jour</span></span></li>
+          </ul>
+        </div>
+        <div class="of-zone of-zone--action">
+          <a class="ps-bouton ps-bouton--secondaire" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">
+            <span>Parler du monitoring</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="of-colonne">
+        <div class="of-zone of-zone--nom">
+          <p class="of-etiquette ps-mini"><span>Offre récurrente, après un diagnostic</span></p>
+          <h3 class="ps-t3">Forward Deployed Engineer</h3>
+        </div>
+        <div class="of-zone of-zone--cible">
+          <p class="ps-texte">
+            <span>L'exécution : un ingénieur Prismia construit chez vous ce que la feuille de route a priorisé.</span>
+            
+          </p>
+          <p class="ps-petit">
+            <span>Pour une entreprise prête à passer de la feuille de route à la construction, sans recruter en interne.</span>
+            
+          </p>
+        </div>
+        <div class="of-zone of-zone--liste">
+          <p class="of-amorce"><span>Tout ce que comprend le diagnostic, et :</span></p>
+          <ul class="of-liste ps-texte">
+            <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>Un ingénieur chez vous, de quelques jours par semaine au temps plein</span></span></li>
+            <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>Cahier des charges de chaque solution retenue, arbitrage build ou buy</span></span></li>
+            <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>Construction des automatisations issues de la feuille de route</span></span></li>
+            <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>Embarquement des équipes sur ce qui est livré</span></span></li>
+          </ul>
+        </div>
+        <div class="of-zone of-zone--action">
+          <a class="ps-bouton ps-bouton--secondaire" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">
+            <span>Parler de l'ingénieur</span>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="garanties" class="ps-section ps-section--encre ps-section--serre">
+  
+  <div class="ps-contenu">
+    <ul class="ga-liste">
+      <li class="ga-item ps-texte">
+        <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+        <span><span>Données de mission stockées en France, accord de sous-traitance article 28</span></span>
+      </li>
+      <li class="ga-item ps-texte">
+        <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+        <span><span>Aucune donnée client utilisée pour entraîner un modèle</span></span>
+      </li>
+      <li class="ga-item ps-texte">
+        <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+        <span><span>Trois niveaux de sécurité des données, jusqu'au on-premise complet</span></span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="capacites" class="ps-section ps-section--creme">
+  
+  <div class="ps-contenu">
+
+    <div class="ps-grille ca-entete">
+      <div class="ps-col-6">
+        <div class="ps-entete">
+          <span class="ps-surtitre"><span>Capacité par capacité</span></span>
+          <h2><span>Ce que couvre chaque offre</span></h2>
+          <p class="ps-texte">
+            <span>De la collecte des entretiens jusqu'à la construction des automatisations. Chaque groupe se déplie.</span>
+            
+          </p>
+        </div>
+      </div>
+      <div class="ps-col-6">
+        <div class="ca-cle">
+          <p class="ca-cle__titre"><span>Comment lire ce tableau</span></p>
+          <ul class="ca-cle__liste ps-petit">
+            <li>
+              <span class="ca-cle__signe"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg></span>
+              <span><span>La capacité est comprise dans l'offre.</span></span>
+            </li>
+            <li>
+              <span class="ca-cle__signe"><span class="of-nul" aria-hidden="true"></span></span>
+              <span><span>Elle n'y est pas comprise.</span></span>
+            </li>
+            <li>
+              <span class="ca-cle__signe ca-cle__mot"><span>Texte</span></span>
+              <span><span>Une mention en toutes lettres dit ce que l'offre en fait.</span></span>
+            </li>
+          </ul>
+          <p class="ps-mini ca-cle__chiffres">
+            <span>Six groupes, vingt et une capacités, trois offres.</span>
+            
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ps-accordeon" data-exclusif>
+
+      <div class="ps-accordeon__item">
+        <button class="ps-accordeon__tete" type="button" aria-expanded="true" aria-controls="cap-1">
+          <span><span>La collecte et les entretiens</span></span>
+          <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+        </button>
+        <div class="ps-accordeon__corps" id="cap-1" data-ouvert="oui"><div>
+          <div class="ca-defile">
+            <table class="cmp-tableau">
+              <thead>
+                <tr>
+                  <th scope="col"><span>Capacité</span></th>
+                  <th scope="col">Diagnostic</th>
+                  <th scope="col">Monitoring</th>
+                  <th scope="col">Forward Deployed Engineer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span>Entretien individuel de chaque collaborateur du périmètre</span></th>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>100 % du périmètre, 45 minutes à 1h15</span></span></span></td>
+                  <td><span>Comprise dans le diagnostic préalable</span></td>
+                  <td><span>Comprise dans le diagnostic préalable</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Réinterviews périodiques, jusqu'à quatre campagnes par an</span></th>
+                  <td><span>Une seule photographie, à la date de la mission</span></td>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Mesure de l'écart avec l'état précédent et de l'adoption réelle</span></th>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="ps-accordeon__item">
+        <button class="ps-accordeon__tete" type="button" aria-expanded="false" aria-controls="cap-2">
+          <span><span>Les livrables d'analyse</span></span>
+          <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+        </button>
+        <div class="ps-accordeon__corps" id="cap-2" data-ouvert="non"><div>
+          <div class="ca-defile">
+            <table class="cmp-tableau">
+              <thead>
+                <tr>
+                  <th scope="col"><span>Capacité</span></th>
+                  <th scope="col">Diagnostic</th>
+                  <th scope="col">Monitoring</th>
+                  <th scope="col">Forward Deployed Engineer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span>Cartographie des processus et des tâches</span></th>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span>Actualisée à chaque campagne de réinterviews</span></td>
+                  <td><span>Reçue du diagnostic, point de départ de l'ingénieur</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Portefeuille d'opportunités chiffrées</span></th>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span>Recalculé à la lumière de la veille technologique</span></td>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Matrice impact sur effort</span></th>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Feuille de route séquencée par time-to-value</span></th>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span>Mise à jour au rythme des sorties du marché</span></td>
+                  <td><span>Exécutée, pas redocumentée</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>One-pager IA personnalisé par collaborateur</span></th>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="ps-accordeon__item">
+        <button class="ps-accordeon__tete" type="button" aria-expanded="false" aria-controls="cap-3">
+          <span><span>La plateforme et l'accès</span></span>
+          <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+        </button>
+        <div class="ps-accordeon__corps" id="cap-3" data-ouvert="non"><div>
+          <div class="ca-defile">
+            <table class="cmp-tableau">
+              <thead>
+                <tr>
+                  <th scope="col"><span>Capacité</span></th>
+                  <th scope="col">Diagnostic</th>
+                  <th scope="col">Monitoring</th>
+                  <th scope="col">Forward Deployed Engineer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span>Accès à la plateforme interactive, livrables téléchargeables</span></th>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>Prolongé après la restitution</span></span></span></td>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>En continu</span></span></span></td>
+                  <td><span>Alimentée par les livrables construits, pas un accès supplémentaire</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Plateforme maintenue à jour</span></th>
+                  <td><span>Figée après la restitution</span></td>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="ps-accordeon__item">
+        <button class="ps-accordeon__tete" type="button" aria-expanded="false" aria-controls="cap-4">
+          <span><span>Le suivi dans la durée</span></span>
+          <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+        </button>
+        <div class="ps-accordeon__corps" id="cap-4" data-ouvert="non"><div>
+          <div class="ca-defile">
+            <table class="cmp-tableau">
+              <thead>
+                <tr>
+                  <th scope="col"><span>Capacité</span></th>
+                  <th scope="col">Diagnostic</th>
+                  <th scope="col">Monitoring</th>
+                  <th scope="col">Forward Deployed Engineer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span>Suivi des indicateurs métier convenus des solutions déployées, y compris celles que Prismia n'a pas construites</span></th>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span>Suit ses propres livraisons, pas les solutions tierces</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Unité de mesure du gain</span></th>
+                  <td><span>Capacité libérée en heures, estimée cas d'usage par cas d'usage</span></td>
+                  <td><span>Capacité libérée en heures et adoption. Un gain en euros se prouve par une pièce comptable ou une extraction système, pas par un entretien</span></td>
+                  <td><span>Indicateurs métier des automatisations livrées</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Veille technologique croisée avec la bibliothèque de plus de 3 800 cas d'usage</span></th>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Assistant IA branché sur toute la base de connaissance de la mission</span></th>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="ps-accordeon__item">
+        <button class="ps-accordeon__tete" type="button" aria-expanded="false" aria-controls="cap-5">
+          <span><span>La construction des solutions</span></span>
+          <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+        </button>
+        <div class="ps-accordeon__corps" id="cap-5" data-ouvert="non"><div>
+          <div class="ca-defile">
+            <table class="cmp-tableau">
+              <thead>
+                <tr>
+                  <th scope="col"><span>Capacité</span></th>
+                  <th scope="col">Diagnostic</th>
+                  <th scope="col">Monitoring</th>
+                  <th scope="col">Forward Deployed Engineer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span>Cahier des charges de chaque solution retenue, arbitrage build ou buy</span></th>
+                  <td><span>Reste au stade de la feuille de route</span></td>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Construction des automatisations chez vous</span></th>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>De quelques jours par semaine au temps plein</span></span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Embarquement des équipes sur les automatisations livrées</span></th>
+                  <td><span>Un one-pager par collaborateur</span></td>
+                  <td><span class="of-nul" aria-hidden="true"></span><span class="ps-invisible"><span>Non compris</span></span></td>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="ps-accordeon__item">
+        <button class="ps-accordeon__tete" type="button" aria-expanded="false" aria-controls="cap-6">
+          <span><span>La conformité et les données</span></span>
+          <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+        </button>
+        <div class="ps-accordeon__corps" id="cap-6" data-ouvert="non"><div>
+          <div class="ca-defile">
+            <table class="cmp-tableau">
+              <thead>
+                <tr>
+                  <th scope="col"><span>Capacité</span></th>
+                  <th scope="col">Diagnostic</th>
+                  <th scope="col">Monitoring</th>
+                  <th scope="col">Forward Deployed Engineer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span>Stockage des données de mission en France, accord de sous-traitance article 28 signé avant le démarrage</span></th>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Aucune donnée client utilisée pour entraîner un modèle</span></th>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Trois niveaux de sécurité des données, jusqu'au on-premise complet</span></th>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span class="ca-cellule"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span class="ps-invisible"><span>Compris</span></span></span></td>
+                  <td><span>Conditionne le périmètre où l'ingénieur peut intervenir</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span>Vue d'adoption individuelle nominative</span></th>
+                  <td><span>Jamais, seulement des vues agrégées</span></td>
+                  <td><span>Jamais, seulement des vues agrégées</span></td>
+                  <td><span>Jamais, seulement des vues agrégées</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="preuve" class="ps-section ps-section--blanc ps-section--serre">
+  
+  <div class="ps-contenu">
+    <div class="ps-grille">
+
+      <div class="ps-col-7 ps-pile">
+        <figure class="ps-fenetre ps-fenetre--appuyee">
+          <div class="ps-fenetre__rail">
+            <span class="ps-fenetre__points" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="ps-fenetre__titre">
+              <span>Portefeuille d'opportunités</span>
+            </span>
+          </div>
+          <div class="ps-fenetre__corps">
+            <img src="assets/produit/etape2/etape2-portefeuille-opportunites.webp" width="1200" height="1295" loading="lazy" decoding="async" alt="Capture anonymisée d&#x27;un portefeuille d&#x27;opportunités IA, cas d&#x27;usage classés par score, briques socles distinguées des autres solutions">
+          </div>
+        </figure>
+        <figure class="ps-fenetre ps-fenetre--retrait">
+          <div class="ps-fenetre__rail">
+            <span class="ps-fenetre__points" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="ps-fenetre__titre">
+              <span>Matrice impact sur effort</span>
+            </span>
+          </div>
+          <div class="ps-fenetre__corps">
+            <img src="assets/produit/etape2/etape2-matrice-impact-effort.webp" width="1200" height="469" loading="lazy" decoding="async" alt="Capture anonymisée d&#x27;une matrice impact sur effort, solutions réparties en quatre quadrants, quick wins distingués des chantiers de fond">
+          </div>
+        </figure>
+      </div>
+
+      <div class="ps-col-5 ps-pile">
+        <div class="ps-entete" style="max-inline-size:100%">
+          <span class="ps-surtitre"><span>Ce que vous recevez</span></span>
+          <h2><span>Deux extraits réels d'un diagnostic</span></h2>
+          <p class="ps-texte">
+            <span>Ci-contre, le portefeuille d'opportunités et la matrice impact sur effort d'une mission réelle, anonymisés. Ce sont les documents remis, pas un résumé de ces documents.</span>
+            
+          </p>
+        </div>
+        <ul class="pr-liste ps-texte" style="margin-block-start:var(--e-3)">
+          <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>Chaque cas d'usage qualifié et chiffré, avec son effort de mise en œuvre</span></span></li>
+          <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>Les briques socles distinguées des opportunités qui en dépendent</span></span></li>
+          <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span>Un classement par quadrant, pour distinguer les quick wins des chantiers de fond</span></span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre">
+  <div class="ps-contenu">
+    <div class="ps-ban__grille">
+
+      <div class="ps-ban__texte">
+        <h2 class="ps-t1 ps-ban__titre"><span>Trois briques, un seul engagement</span></h2>
+        <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener noreferrer">
+          <span>Demander une démonstration</span>
+          <span class="ps-invisible"><span>, ouvre un nouvel onglet</span></span>
+          <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+        </a>
+      </div>
+
+      <figure class="ps-ban__figure">
+        <svg class="ps-ban__dessin" viewbox="0 0 264 176" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">
+          <rect class="ps-ban__dessin--surface" x="8" y="26" width="104" height="36" rx="4"/>
+          <rect class="ps-ban__dessin--surface" x="8" y="70" width="104" height="36" rx="4"/>
+          <rect class="ps-ban__dessin--surface" x="8" y="114" width="104" height="36" rx="4"/>
+          <path d="M24 44h56"/>
+          <path d="M24 88h72"/>
+          <path d="M24 132h48"/>
+          <path class="ps-ban__dessin--sourd" stroke-dasharray="3 4" d="M112 44 L157 84"/>
+          <path class="ps-ban__dessin--sourd" stroke-dasharray="3 4" d="M112 88h45"/>
+          <path class="ps-ban__dessin--sourd" stroke-dasharray="3 4" d="M112 132 L157 92"/>
+          <circle class="ps-ban__dessin--point" cx="163" cy="88" r="4"/>
+          <path d="M171 88h20"/>
+          <path d="M187 84l4 4-4 4"/>
+          <rect class="ps-ban__dessin--surface" x="196" y="58" width="60" height="60" rx="4"/>
+          <path d="M208 78h36"/>
+          <path class="ps-ban__dessin--sourd" d="M208 92h36"/>
+          <path class="ps-ban__dessin--sourd" d="M208 102h22"/>
+        </svg>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="104" height="22"></a>
+      <p>Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</p>
+      <p>Esplanade Simone Veil 1, 4000 Liège, Belgique<br>BCE et TVA BE 1037.102.719</p>
+      <p class="contact"><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a><a href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">Prismia sur LinkedIn</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="Pied de page"><div><h4>Méthode</h4><ul><li><a href="methode-entretiens.html">Mener les entretiens</a></li><li><a href="methode-comprendre.html">Comprendre votre fonctionnement</a></li><li><a href="methode-cible.html">Identifier les opportunités IA</a></li><li><a href="methode-agents.html">Créer et déployer vos agents IA</a></li><li><a href="cas-usage.html">Cas d'usage par industrie</a></li><li><a href="offre.html">Offre</a></li></ul></div><div><h4>Entreprise</h4><ul><li><a href="cas-clients.html">Cas clients</a></li><li><a href="faq.html">Questions fréquentes</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="partenariats.html">Partenariats</a></li><li><a href="presse.html">Presse</a></li><li><a href="contact.html">Contact</a></li><li><a href="carriere.html">Carrière</a></li></ul></div><div><h4>Confiance et légal</h4><ul><li><a href="conformite-rgpd.html">Conformité RGPD</a></li><li><a href="conformite-ai-act.html">Conformité AI Act</a></li><li><a href="conformite-souverainete.html">Souveraineté des données</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="cookies.html">Politique cookies</a></li><li><a href="conditions-intervention.html">Conditions d'intervention</a></li></ul></div></nav>
+    <div class="foot-base"><span>© 2026 Prismia SRL. Tous droits réservés.</span><span>Accord de sous-traitance article&nbsp;28</span><span>Information des personnes, article&nbsp;50</span><span>Données de mission stockées dans l'Union européenne</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a></div>
+
+<script src="assets/base.js" defer></script>
+<script src="assets/chrome.js" defer></script>
+<script src="assets/main.js" defer></script>
+</body>
+</html>

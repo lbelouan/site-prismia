@@ -1,0 +1,99 @@
+/* En-tête, navigation et pied de page, communs à toutes les pages (accueil, sous-pages, carrière).
+   S'appuie sur les jetons (--g, --max, --filet, --surface, --encre, --texte, --doux, --f, --ease, --ombre) et sur .btn,
+   définis par la feuille propre à chaque page. */
+.skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--encre);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+/* barre du haut */
+.top{position:fixed;inset:0 0 auto 0;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--g);background:rgba(255,255,255,.92);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-bottom-color:var(--filet)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.top-actions .btn{display:none}
+.logo{flex:none}
+.logo img{height:21px;width:auto}
+.burger{position:relative;width:44px;height:44px;margin-right:-10px;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.burger i{position:absolute;left:12px;right:12px;height:2px;border-radius:1px;background:var(--encre);transition:transform .35s var(--ease),top .35s var(--ease)}
+.burger i:first-child{top:17px}
+.burger i:last-child{top:25px}
+.burger[aria-expanded="true"] i:first-child{top:21px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] i:last-child{top:21px;transform:rotate(-45deg)}
+/* navigation : feuille plein écran sur téléphone */
+.nav{position:absolute;top:100%;left:0;right:0;height:calc(100dvh - 64px);overflow-y:auto;display:none;flex-direction:column;gap:2px;padding:14px var(--g) 120px;background:#fff;border-top:1px solid var(--filet)}
+.nav.open{display:flex}
+.nav-link{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:14px 0;border:0;background:none;text-align:left;text-decoration:none;cursor:pointer;font:680 24px/1.1 var(--f);font-stretch:112%;letter-spacing:-.03em;color:var(--encre)}
+.nav-link svg{display:none;width:11px;height:8px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+button.nav-link{cursor:default;color:var(--doux);font-size:14px;font-weight:620;font-stretch:105%;letter-spacing:-.005em;padding:18px 0 4px}
+.menu{display:grid;gap:0;padding:0 0 10px}
+.menu a{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;padding:9px 0;text-decoration:none;color:var(--encre)}
+.menu-simple a{grid-template-columns:1fr}
+.menu .k{font-weight:780;font-stretch:125%;font-size:12.5px;color:var(--doux)}
+.menu b{display:block;font-size:19px;line-height:1.15;font-weight:650;font-stretch:108%;letter-spacing:-.025em}
+.menu small{display:none}
+.nav-cta{margin-top:22px;flex:none}
+.nav-cta + .nav-cta{margin-top:10px}
+/* bouton secondaire de l'en-tête (Connexion) */
+.top .btn-sec{background:var(--surface);color:var(--encre);cursor:pointer}
+.top .btn-sec:hover{background:var(--filet)}
+/* pied de page */
+/* fond noir : couleurs fixes, indépendantes des jetons de la page */
+.foot{background:#000;border-top:1px solid #2a2a2e;padding:44px var(--g) 110px;font-size:14.5px;color:#a1a1aa}
+.foot-in{max-width:calc(var(--max) - 2 * var(--g));margin:0 auto;display:grid;gap:36px}
+.foot-brand img{height:22px;width:auto;margin-bottom:16px;filter:invert(1)}
+.foot-brand p{margin:0 0 10px;max-width:36em;line-height:1.5}
+.foot-brand a,.foot-cols a{text-decoration:none}
+.foot-brand a:hover,.foot-cols a:hover,.foot-base a:hover{color:#fff}
+.foot-brand .contact{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;color:#fff;font-weight:560}
+.foot-cols{display:grid;grid-template-columns:1fr 1fr;gap:30px 24px}
+.foot-cols h4{margin:0 0 12px;font-size:14.5px;font-weight:650;font-stretch:105%;color:#fff;letter-spacing:-.01em}
+.foot-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.foot-base{display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:22px;border-top:1px solid #2a2a2e;font-size:13px}
+@media (min-width:700px) and (max-width:859px){
+  .foot-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:359px){
+  .nav-link{font-size:21px}
+}
+@media (min-width:860px){
+  .top{height:72px;padding:0 max(var(--g),calc((100vw - var(--max))/2 + var(--g)))}
+  .top-actions .btn{display:inline-flex}
+  .logo img{height:23px}
+  .nav{height:calc(100dvh - 72px)}
+  .foot{padding:56px var(--g) 44px}
+  .foot-in{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px 64px}
+  .foot-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foot-base{grid-column:1/-1}
+}
+@media (min-width:1040px){
+  .burger,.nav-cta{display:none}
+  .nav,.nav.open{position:static;height:auto;overflow:visible;display:flex;flex-direction:row;align-items:center;gap:4px;margin:0 auto 0 22px;padding:0;background:none;border:0}
+  .nav-item{position:relative}
+  .nav-link,button.nav-link{display:inline-flex;width:auto;gap:7px;padding:10px 12px;border-radius:999px;cursor:pointer;font:560 15px/1 var(--f);font-stretch:100%;letter-spacing:0;color:var(--texte);transition:color .2s,background .2s}
+  .nav-link svg{display:block}
+  .nav-link:hover,.nav-item:hover>.nav-link,.nav-link[aria-expanded="true"],.nav-link[aria-current]{color:var(--encre);background:var(--surface)}
+  .nav-item:hover .nav-link svg,.nav-link[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .menu{position:absolute;top:100%;left:-8px;width:max-content;max-width:min(430px,90vw);gap:2px;padding:10px;margin-top:10px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--filet),var(--ombre);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .3s var(--ease),visibility 0s .2s}
+  .menu:before{content:'';position:absolute;left:0;right:0;top:-12px;height:12px}
+  .nav-item:hover .menu,.nav-item:focus-within .menu,.nav-link[aria-expanded="true"]+.menu{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .3s var(--ease)}
+  .menu a{padding:11px 14px;border-radius:14px;transition:background .2s}
+  .menu a:hover{background:var(--surface)}
+  .menu b{font-size:15.5px;font-weight:620;font-stretch:104%;letter-spacing:-.015em}
+  .menu small{display:block;margin-top:3px;font-size:13.5px;line-height:1.35;color:var(--doux)}
+}
+/* page carrière : deux boutons dans l'en-tête, la navigation se resserre tant que l'écran est juste assez large */
+@media (min-width:1040px){
+  .nav-link,button.nav-link{white-space:nowrap}
+}
+@media (min-width:1040px) and (max-width:1139px){
+  .page-carriere .nav,.page-carriere .nav.open{gap:0;margin-left:14px}
+  .page-carriere .nav-link,.page-carriere button.nav-link{padding-left:9px;padding-right:9px}
+  .page-carriere .top{gap:14px}
+}
+/* après l'inscription, la page carrière masque ses boutons d'appel : « Connexion » reste */
+.joined .nav .btn-sec{display:inline-flex!important}
+@media (min-width:860px){
+  .joined .top-actions .btn-sec{display:inline-flex!important}
+}
+@media (min-width:1040px){
+  .joined .nav .btn-sec{display:none!important}
+}
+/* le bouton fixe (téléphone) reste lisible au-dessus du pied de page noir */
+.dock .btn{box-shadow:0 0 0 1px rgba(255,255,255,.24),0 10px 28px -12px rgba(0,0,0,.35)}

@@ -1,0 +1,57 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Audit responsive (outil interne, non déployé)</title>
+<!-- Ouvre chaque page dans un cadre à plusieurs largeurs et relève ce qui dépasse de l'écran.
+     Servi en local uniquement : http://localhost:4173/tools/audit-responsive.html, puis window.audit(pages, largeurs). -->
+<body style="margin:0">
+<script>
+window.audit = async function(pages, widths, height){
+  height = height || 800;
+  const out = [];
+  const f = document.createElement('iframe');
+  f.style.cssText = 'border:0;position:absolute;left:0;top:0';
+  document.body.appendChild(f);
+  const load = src => new Promise(r => { f.onload = () => r(); f.src = src; });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  for (const w of widths) {
+    f.width = w; f.height = height; f.style.width = w + 'px'; f.style.height = height + 'px';
+    for (const p of pages) {
+      await load('/' + p + '?audit=' + w);
+      await wait(350);
+      const d = f.contentDocument, win = f.contentWindow, W = d.documentElement.clientWidth;
+      const clips = el => { // un ancêtre (hors html/body) coupe-t-il ce qui dépasse ?
+        for (let a = el.parentElement; a && a !== d.body; a = a.parentElement) {
+          const o = win.getComputedStyle(a).overflowX;
+          if (o !== 'visible') return true;
+        }
+        return false;
+      };
+      const name = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className && el.className.baseVal === undefined ? '.' + String(el.className).trim().split(/\s+/).slice(0, 2).join('.') : '');
+      const bad = [];
+      d.querySelectorAll('body *').forEach(el => {
+        const cs = win.getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') return;
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        if (r.right > W + 1.5 || r.left < -1.5) {
+          if (clips(el)) return;
+          if (el.closest('.nav') || el.closest('.sr') || el.closest('.ps-invisible')) return;
+          bad.push([name(el), Math.round(r.left), Math.round(r.right)]);
+        }
+      });
+      // texte coupé : contenu plus large que sa boîte, sans défilement prévu
+      const cut = [];
+      d.querySelectorAll('h1,h2,h3,h4,p,li,a,button,th,td,b,span').forEach(el => {
+        const cs = win.getComputedStyle(el);
+        if (cs.display === 'none' || cs.display === 'inline' || cs.textOverflow === 'ellipsis') return;
+        if (el.scrollWidth > el.clientWidth + 2 && cs.overflowX === 'hidden' && el.clientWidth > 0 && el.textContent.trim() && !el.closest('.odo') && !el.closest('.oc')) cut.push([name(el), el.clientWidth, el.scrollWidth]);
+      });
+      const uniq = a => { const s = new Set(), o = []; a.forEach(x => { if (!s.has(x[0])) { s.add(x[0]); o.push(x); } }); return o; };
+      const sw = d.documentElement.scrollWidth;
+      if (sw > W + 1 || bad.length || cut.length) out.push({page: p, w: W, scrollW: sw, bad: uniq(bad).slice(0, 6), cut: uniq(cut).slice(0, 4)});
+    }
+  }
+  f.remove();
+  return out;
+};
+</script>

@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FAQ · Prismia</title>
+<meta name="description" content="Les questions posées en rendez-vous : projet IA déjà en cours, DSI interne, contenu du diagnostic, données, coût, engagement après le diagnostic.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.prismia.be/faq">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="FAQ · Prismia">
+<meta property="og:description" content="Les questions posées en rendez-vous : projet IA déjà en cours, DSI interne, contenu du diagnostic, données, coût, engagement après le diagnostic.">
+<meta property="og:url" content="https://www.prismia.be/faq">
+<link rel="icon" href="assets/favicon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ds.css">
+<style>
+#fq-haut .fq-liste{display:flex;flex-direction:column;}
+#fq-haut .fq-ligne{display:flex;align-items:center;justify-content:space-between;
+  gap:var(--e-4);padding-block:var(--e-1);border-block-end:1px solid var(--filet);}
+#fq-haut .fq-liste > .fq-ligne:last-child{border-block-end:0;}
+#fq-haut .fq-ligne i{display:block;flex:none;inline-size:var(--l);block-size:var(--e-1);
+  border-radius:var(--r-pastille);background:var(--filet-fort);}
+#fq-haut .fq-ligne b{display:block;flex:none;inline-size:var(--e-2);block-size:var(--e-2);
+  border-radius:var(--r-xs);background:var(--filet-fort);}
+#fq-haut .fq-reponse{display:flex;flex-direction:column;gap:var(--e-2);
+  background:var(--fond-creme);border-radius:var(--r-sm);padding:var(--e-3) var(--e-4);
+  margin-block:var(--e-2) var(--e-3);}
+#fq-haut .fq-reponse i{display:block;inline-size:var(--l);block-size:var(--e-1);
+  border-radius:var(--r-pastille);background:var(--filet-fort);}
+</style>
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/theme.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://www.prismia.be/faq.html#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Vous êtes une jeune entreprise. Avez-vous l'expérience de notre secteur ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Notre méthode ne repose pas sur une expérience sectorielle accumulée depuis des décennies, mais sur votre propre terrain : chaque collaborateur du périmètre est interviewé, chaque tâche mesurée. C'est ce qui la rend transposable d'un secteur à l'autre. L'équipe fondatrice réunit 3 ans d'expérience de mission, avec 75 clients accompagnés dans plus de 15 secteurs et une bibliothèque de plus de 3 800 cas d'usage IA en production, que nous confrontons à votre propre cartographie plutôt que de partir d'une feuille blanche."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Nous avons déjà un projet IA en cours. Pourquoi vous ajouter ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C'est le cas de la plupart des directions que nous rencontrons : un copilote sur un outil, un chatbot, une expérimentation menée par une équipe. Ce n'est pas un obstacle, c'est en général le signe qu'un cas d'usage a déjà été repéré, mais rarement à partir d'une vue complète de ce que fait réellement l'entreprise. Le diagnostic cartographie ce qui existe autour de ce projet : les systèmes auxquels il devrait être connecté, le périmètre qu'il couvre réellement, et les zones de friction voisines qu'il pourrait aussi résoudre. Cartographier d'abord, recommander ensuite s'applique à un projet déjà lancé comme à un projet qui n'existe pas encore."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que contient concrètement le diagnostic IA ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La mission s'ouvre sur une note de cadrage qui fixe le périmètre avec votre direction. Chaque collaborateur du périmètre est ensuite interviewé par un agent IA, entre 45 minutes et 1h15, fractionnable en plusieurs sessions. Ces entretiens croisés produisent une cartographie des processus et du système d'information, un référentiel des zones de friction, une lecture de la maturité de vos données, un portefeuille d'opportunités chiffrées, une matrice impact sur effort et une feuille de route séquencée. Le tout est restitué en comité de direction, avec un one-pager IA personnalisé pour chaque collaborateur et un accès prolongé à la plateforme interactive. Le détail complet, prestation par prestation, est sur la page Offre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Nous voulons le faire en interne avec notre DSI",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rien n'empêche votre DSI de construire elle-même les solutions retenues, et cela arrive. Le diagnostic se vend seul, sans obligation de poursuivre avec Prismia pour la construction : vous repartez avec la cartographie, le portefeuille d'opportunités chiffrées et la feuille de route, déjà priorisés sur l'ensemble du périmètre plutôt que sur un échantillon. Votre DSI part alors d'un cahier des charges plutôt que d'une feuille blanche. Si vous préférez que nous restions à vos côtés pour cette étape, le Forward Deployed Engineer prend le relais avec la cartographie déjà en main ; les deux options sont détaillées sur la page Offre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Notre entreprise est-elle trop petite ou trop grande pour votre méthode ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La méthode couvre l'intégralité du périmètre retenu, quelle que soit la taille de l'entreprise : l'agent IA conduit les entretiens en parallèle, la couverture ne dépend donc pas du nombre de consultants disponibles. Elle s'applique aussi bien dans une PME que dans une organisation de plusieurs milliers de personnes. Le périmètre, entreprise entière, une division ou un seul service, se fixe avec vous dans la note de cadrage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un chantier IA, ça prend combien de temps ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La campagne d'entretiens se déroule sur deux semaines, fractionnable pour chaque collaborateur. La durée totale d'un diagnostic, cadrage et restitution compris, dépend du périmètre retenu et se cale avec vous dès la note de cadrage. Vous n'attendez pas la fin de la mission pour voir un résultat : les quick wins repérés dans la matrice impact sur effort peuvent démarrer avant même que la feuille de route ne soit close."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien de temps le diagnostic mobilise-t-il nos équipes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chaque collaborateur consacre entre 45 minutes et 1h15 à son entretien avec l'agent IA, en une ou plusieurs sessions selon son agenda. Côté direction, un temps de cadrage au lancement et un temps de restitution à la fin se calent avec votre propre agenda. Les entretiens se déroulant en parallèle, aucun service n'est immobilisé au-delà du temps de son propre entretien."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Nos données sont sensibles. Où partent-elles ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le niveau de traitement se choisit selon la sensibilité de vos données, pas par défaut. Trois niveaux existent : le cloud public sans garantie particulière, que nous déconseillons et n'employons pas pour nos missions ; le stockage de vos données en France, chez OVHcloud, avec un accord de sous-traitance conforme à l'article 28 du RGPD, les traitements assistés par intelligence artificielle étant exécutés hors de l'Union européenne sous les clauses contractuelles types de la décision d'exécution (UE) 2021/914, niveau appliqué par défaut à nos missions ; et le déploiement sur votre propre infrastructure, où les données ne sortent pas de votre système d'information. Quel que soit le niveau retenu, aucune donnée client ne sert à entraîner un modèle. Le détail complet est sur la page Souveraineté des données."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Notre donnée n'est pas prête. C'est bloquant ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Pendant le diagnostic, nous évaluons la maturité de vos données sur plusieurs axes : structuration, fraîcheur, accessibilité, circulation entre vos outils. C'est un livrable de l'étape 1, pas un prérequis à régler avant de commencer. On avance avec les données telles qu'elles sont, et leur mise à niveau devient elle-même une opportunité chiffrée dans le portefeuille, au même titre que les autres."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien ça coûte, et comment savoir que c'est rentable ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cette page n'affiche aucun prix. Ce qui fait varier le périmètre d'un diagnostic, et donc son coût : le nombre de collaborateurs interviewés, le nombre de processus couverts et le niveau de sécurité retenu pour vos données. La page Offre détaille ce que contient chaque prestation, capacité par capacité, c'est elle qui remplace ici une grille tarifaire. Le chiffrage précis se construit lors d'un premier échange, sur la base de votre propre périmètre : chaque solution retenue est ensuite chiffrée en gain avant que vous n'investissiez, cas d'usage par cas d'usage. Prendre rendez-vous pour en discuter sur votre propre cas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vos entretiens servent-ils à évaluer nos collaborateurs ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Les résultats des entretiens sont restitués de façon agrégée, jamais nominative, et chaque collaborateur sait pourquoi il est interrogé avant de commencer son entretien. Un arbitrage du 19 août 2026 a supprimé toute collecte de logs d'usage individuels : la plateforme ne produit aucune vue d'adoption par personne. La restitution se lit au niveau des processus et des équipes, jamais au niveau d'un individu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que se passe-t-il après le diagnostic ? Suis-je engagé pour la suite ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "À rien. Le diagnostic se vend seul et ne vous engage à rien d'autre. Les deux offres récurrentes, le monitoring de la transformation IA et le Forward Deployed Engineer, exigent toutes deux qu'un diagnostic ait déjà cartographié le périmètre, mais rien n'oblige à les souscrire : vous pouvez repartir avec la feuille de route et l'exécuter comme vous l'entendez, avec nous ou sans nous. Le détail des deux offres récurrentes est sur la page Offre."
+      }
+    }
+  ]
+}</script>
+</head>
+<body class="sub page-faq">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="logo" href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="109" height="23"></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-methode">Méthode<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu" id="menu-methode"><a href="methode-entretiens.html"><span class="k">01</span><span><b>Mener les entretiens</b><small>Note de cadrage, lien d&#x27;entretien nominatif par collaborateur, relevé des tâches et des blocages</small></span></a><a href="methode-comprendre.html"><span class="k">02</span><span><b>Comprendre votre fonctionnement</b><small>Cartographie des processus, cartographie du système d&#x27;information, maturité des données</small></span></a><a href="methode-cible.html"><span class="k">03</span><span><b>Identifier les opportunités IA</b><small>Portefeuille d&#x27;opportunités chiffrées, matrice impact/effort, feuille de route</small></span></a><a href="methode-agents.html"><span class="k">04</span><span><b>Créer et déployer vos agents IA</b><small>Cahier des charges, arbitrage build ou buy, agents en production</small></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-usage.html">Cas d'usage</a>
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-secteurs">Secteurs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu menu-simple" id="menu-secteurs"><a href="secteur-industrie-energie.html"><span><b>Industrie, énergie et construction</b></span></a><a href="secteur-conseil-services.html"><span><b>Conseil et services aux entreprises</b></span></a><a href="secteur-commerce-logistique.html"><span><b>Commerce, distribution et logistique</b></span></a><a href="secteur-finance-assurance.html"><span><b>Finance et assurance</b></span></a><a href="secteur-sante-formation.html"><span><b>Santé, formation et économie sociale</b></span></a><a href="secteur-technologie.html"><span><b>Technologie et logiciel</b></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-clients.html">Cas clients</a>
+    <a class="nav-link" href="offre.html">Offre</a>
+    <a class="nav-link" href="carriere.html">Carrière</a>
+    <a class="btn nav-cta" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a>
+  </nav>
+  <div class="top-actions">
+    <a class="btn btn-sm" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Démo</a>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <section id="fq-haut" class="ps-section ps-section--lavande">
+
+    <div class="ps-contenu">
+     <div class="ps-duo">
+      <div>
+      <div class="ps-entete">
+        <span class="ps-surtitre"><span>Questions fréquentes</span></span>
+        <h1><span>Les questions posées en rendez-vous</span></h1>
+        <p class="ps-chapeau">
+          <span>Douze questions entendues face à des directions, du projet IA déjà lancé en interne au coût d'un diagnostic. Si la vôtre n'y figure pas, posez-la nous directement.</span>
+          
+        </p>
+      </div>
+      </div>
+      <div class="ps-duo__figure ps-anime ps-anime--2" aria-hidden="true">
+        <div class="ps-duo__panneau fq-liste">
+          <span class="fq-ligne"><i style="--l:72%"></i><b></b></span>
+          <span class="fq-ligne"><i style="--l:61%"></i><b></b></span>
+          <span class="fq-ligne"><i style="--l:84%"></i><b></b></span>
+          <div class="fq-reponse">
+            <i style="--l:93%"></i><i style="--l:88%"></i><i style="--l:57%"></i>
+          </div>
+          <span class="fq-ligne"><i style="--l:66%"></i><b></b></span>
+          <span class="fq-ligne"><i style="--l:79%"></i><b></b></span>
+          <span class="fq-ligne"><i style="--l:58%"></i><b></b></span>
+          <span class="fq-ligne"><i style="--l:81%"></i><b></b></span>
+          <span class="fq-ligne"><i style="--l:69%"></i><b></b></span>
+          <span class="fq-ligne"><i style="--l:75%"></i><b></b></span>
+          <span class="fq-ligne"><i style="--l:63%"></i><b></b></span>
+          <span class="fq-ligne"><i style="--l:85%"></i><b></b></span>
+          <span class="fq-ligne"><i style="--l:70%"></i><b></b></span>
+        </div>
+      </div>
+     </div>
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--blanc">
+    <div class="ps-contenu ps-contenu--medium ps-pile ps-pile--bloc">
+
+      <nav class="ps-carte ps-carte--creme ps-carte--compacte" aria-labelledby="sommaire-titre">
+        <h2 class="ps-t5" id="sommaire-titre"><span>Sommaire</span></h2>
+        <ol class="ps-grille">
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#experience">01&#160;· <span>Expérience et différenciation</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#methode">02&#160;· <span>Méthode et déroulement</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#temps">03&#160;· <span>Temps et mobilisation</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#donnees">04&#160;· <span>Données et souveraineté</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#investissement">05&#160;· <span>Investissement et équipes</span></a></li>
+        </ol>
+      </nav>
+
+      
+      <article class="ps-pile" id="experience">
+        <span class="ps-surtitre">01</span>
+        <h2 class="ps-t3"><span>Expérience et différenciation</span></h2>
+
+        <div class="ps-accordeon" data-exclusif>
+
+          <div class="ps-accordeon__item">
+            <button class="ps-accordeon__tete" type="button" aria-expanded="true" aria-controls="q-exp-jeune">
+              <span><span>Vous êtes une jeune entreprise. Avez-vous l'expérience de notre secteur ?</span></span>
+              <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+            </button>
+            <div class="ps-accordeon__corps" id="q-exp-jeune" data-ouvert="oui"><div>
+              <p class="ps-accordeon__contenu">
+                <span>Notre méthode ne repose pas sur une expérience sectorielle accumulée depuis des décennies, mais sur votre propre terrain : chaque collaborateur du périmètre est interviewé, chaque tâche mesurée. C'est ce qui la rend transposable d'un secteur à l'autre. L'équipe fondatrice réunit 3 ans d'expérience de mission, avec 75 clients accompagnés dans plus de 15 secteurs et une bibliothèque de plus de 3 800 cas d'usage IA en production, que nous confrontons à votre propre cartographie plutôt que de partir d'une feuille blanche.</span>
+                
+              </p>
+            </div></div>
+          </div>
+
+          <div class="ps-accordeon__item">
+            <button class="ps-accordeon__tete" type="button" aria-expanded="false" aria-controls="q-exp-projet-en-cours">
+              <span><span>Nous avons déjà un projet IA en cours. Pourquoi vous ajouter ?</span></span>
+              <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+            </button>
+            <div class="ps-accordeon__corps" id="q-exp-projet-en-cours" data-ouvert="non"><div>
+              <p class="ps-accordeon__contenu">
+                <span>C'est le cas de la plupart des directions que nous rencontrons : un copilote sur un outil, un chatbot, une expérimentation menée par une équipe. Ce n'est pas un obstacle, c'est en général le signe qu'un cas d'usage a déjà été repéré, mais rarement à partir d'une vue complète de ce que fait réellement l'entreprise. Le diagnostic cartographie ce qui existe autour de ce projet : les systèmes auxquels il devrait être connecté, le périmètre qu'il couvre réellement, et les zones de friction voisines qu'il pourrait aussi résoudre. Cartographier d'abord, recommander ensuite s'applique à un projet déjà lancé comme à un projet qui n'existe pas encore.</span>
+                
+              </p>
+            </div></div>
+          </div>
+
+        </div>
+      </article>
+
+      
+      <article class="ps-pile" id="methode">
+        <span class="ps-surtitre">02</span>
+        <h2 class="ps-t3"><span>Méthode et déroulement</span></h2>
+
+        <div class="ps-accordeon" data-exclusif>
+
+          <div class="ps-accordeon__item">
+            <button class="ps-accordeon__tete" type="button" aria-expanded="true" aria-controls="q-methode-contenu">
+              <span><span>Que contient concrètement le diagnostic IA ?</span></span>
+              <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+            </button>
+            <div class="ps-accordeon__corps" id="q-methode-contenu" data-ouvert="oui"><div>
+              <p class="ps-accordeon__contenu">
+                <span>La mission s'ouvre sur une note de cadrage qui fixe le périmètre avec votre direction. Chaque collaborateur du périmètre est ensuite interviewé par un agent IA, entre 45 minutes et 1h15, fractionnable en plusieurs sessions. Ces entretiens croisés produisent une cartographie des processus et du système d'information, un référentiel des zones de friction, une lecture de la maturité de vos données, un portefeuille d'opportunités chiffrées, une matrice impact sur effort et une feuille de route séquencée. Le tout est restitué en comité de direction, avec un one-pager IA personnalisé pour chaque collaborateur et un accès prolongé à la plateforme interactive. Le détail complet, prestation par prestation, est sur la page <a class="ps-lien ps-lien--sourd" href="offre.html">Offre</a>.</span>
+                
+              </p>
+            </div></div>
+          </div>
+
+          <div class="ps-accordeon__item">
+            <button class="ps-accordeon__tete" type="button" aria-expanded="false" aria-controls="q-methode-dsi">
+              <span><span>Nous voulons le faire en interne avec notre DSI</span></span>
+              <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+            </button>
+            <div class="ps-accordeon__corps" id="q-methode-dsi" data-ouvert="non"><div>
+              <p class="ps-accordeon__contenu">
+                <span>Rien n'empêche votre DSI de construire elle-même les solutions retenues, et cela arrive. Le diagnostic se vend seul, sans obligation de poursuivre avec Prismia pour la construction : vous repartez avec la cartographie, le portefeuille d'opportunités chiffrées et la feuille de route, déjà priorisés sur l'ensemble du périmètre plutôt que sur un échantillon. Votre DSI part alors d'un cahier des charges plutôt que d'une feuille blanche. Si vous préférez que nous restions à vos côtés pour cette étape, le Forward Deployed Engineer prend le relais avec la cartographie déjà en main ; les deux options sont détaillées sur la page <a class="ps-lien ps-lien--sourd" href="offre.html">Offre</a>.</span>
+                
+              </p>
+            </div></div>
+          </div>
+
+          <div class="ps-accordeon__item">
+            <button class="ps-accordeon__tete" type="button" aria-expanded="false" aria-controls="q-methode-taille">
+              <span><span>Notre entreprise est-elle trop petite ou trop grande pour votre méthode ?</span></span>
+              <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+            </button>
+            <div class="ps-accordeon__corps" id="q-methode-taille" data-ouvert="non"><div>
+              <p class="ps-accordeon__contenu">
+                <span>La méthode couvre l'intégralité du périmètre retenu, quelle que soit la taille de l'entreprise : l'agent IA conduit les entretiens en parallèle, la couverture ne dépend donc pas du nombre de consultants disponibles. Elle s'applique aussi bien dans une PME que dans une organisation de plusieurs milliers de personnes. Le périmètre, entreprise entière, une division ou un seul service, se fixe avec vous dans la note de cadrage.</span>
+                
+              </p>
+            </div></div>
+          </div>
+
+        </div>
+      </article>
+
+      
+      <article class="ps-pile" id="temps">
+        <span class="ps-surtitre">03</span>
+        <h2 class="ps-t3"><span>Temps et mobilisation</span></h2>
+
+        <div class="ps-accordeon" data-exclusif>
+
+          <div class="ps-accordeon__item">
+            <button class="ps-accordeon__tete" type="button" aria-expanded="true" aria-controls="q-temps-duree">
+              <span><span>Un chantier IA, ça prend combien de temps ?</span></span>
+              <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+            </button>
+            <div class="ps-accordeon__corps" id="q-temps-duree" data-ouvert="oui"><div>
+              <p class="ps-accordeon__contenu">
+                <span>La campagne d'entretiens se déroule sur deux semaines, fractionnable pour chaque collaborateur. La durée totale d'un diagnostic, cadrage et restitution compris, dépend du périmètre retenu et se cale avec vous dès la note de cadrage. Vous n'attendez pas la fin de la mission pour voir un résultat : les quick wins repérés dans la matrice impact sur effort peuvent démarrer avant même que la feuille de route ne soit close.</span>
+                
+              </p>
+            </div></div>
+          </div>
+
+          <div class="ps-accordeon__item">
+            <button class="ps-accordeon__tete" type="button" aria-expanded="false" aria-controls="q-temps-mobilise">
+              <span><span>Combien de temps le diagnostic mobilise-t-il nos équipes ?</span></span>
+              <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+            </button>
+            <div class="ps-accordeon__corps" id="q-temps-mobilise" data-ouvert="non"><div>
+              <p class="ps-accordeon__contenu">
+                <span>Chaque collaborateur consacre entre 45 minutes et 1h15 à son entretien avec l'agent IA, en une ou plusieurs sessions selon son agenda. Côté direction, un temps de cadrage au lancement et un temps de restitution à la fin se calent avec votre propre agenda. Les entretiens se déroulant en parallèle, aucun service n'est immobilisé au-delà du temps de son propre entretien.</span>
+                
+              </p>
+            </div></div>
+          </div>
+
+        </div>
+      </article>
+
+      
+      <article class="ps-pile" id="donnees">
+        <span class="ps-surtitre">04</span>
+        <h2 class="ps-t3"><span>Données et souveraineté</span></h2>
+
+        <div class="ps-accordeon" data-exclusif>
+
+          <div class="ps-accordeon__item">
+            <button class="ps-accordeon__tete" type="button" aria-expanded="true" aria-controls="q-donnees-sensibles">
+              <span><span>Nos données sont sensibles. Où partent-elles ?</span></span>
+              <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+            </button>
+            <div class="ps-accordeon__corps" id="q-donnees-sensibles" data-ouvert="oui"><div>
+              <p class="ps-accordeon__contenu">
+                <span>Le niveau de traitement se choisit selon la sensibilité de vos données, pas par défaut. Trois niveaux existent : le cloud public sans garantie particulière, que nous déconseillons et n'employons pas pour nos missions ; le stockage de vos données en France, chez OVHcloud, avec un accord de sous-traitance conforme à l'article 28 du RGPD, les traitements assistés par intelligence artificielle étant exécutés hors de l'Union européenne sous les clauses contractuelles types de la décision d'exécution (UE) 2021/914, niveau appliqué par défaut à nos missions ; et le déploiement sur votre propre infrastructure, où les données ne sortent pas de votre système d'information. Quel que soit le niveau retenu, aucune donnée client ne sert à entraîner un modèle. Le détail complet est sur la page <a class="ps-lien ps-lien--sourd" href="conformite-souverainete.html">Souveraineté des données</a>.</span>
+                
+              </p>
+            </div></div>
+          </div>
+
+          <div class="ps-accordeon__item">
+            <button class="ps-accordeon__tete" type="button" aria-expanded="false" aria-controls="q-donnees-pas-pretes">
+              <span><span>Notre donnée n'est pas prête. C'est bloquant ?</span></span>
+              <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+            </button>
+            <div class="ps-accordeon__corps" id="q-donnees-pas-pretes" data-ouvert="non"><div>
+              <p class="ps-accordeon__contenu">
+                <span>Non. Pendant le diagnostic, nous évaluons la maturité de vos données sur plusieurs axes : structuration, fraîcheur, accessibilité, circulation entre vos outils. C'est un livrable de l'étape 1, pas un prérequis à régler avant de commencer. On avance avec les données telles qu'elles sont, et leur mise à niveau devient elle-même une opportunité chiffrée dans le portefeuille, au même titre que les autres.</span>
+                
+              </p>
+            </div></div>
+          </div>
+
+        </div>
+      </article>
+
+      
+      <article class="ps-pile" id="investissement">
+        <span class="ps-surtitre">05</span>
+        <h2 class="ps-t3"><span>Investissement et équipes</span></h2>
+
+        <div class="ps-accordeon" data-exclusif>
+
+          <div class="ps-accordeon__item">
+            <button class="ps-accordeon__tete" type="button" aria-expanded="true" aria-controls="q-invest-cout">
+              <span><span>Combien ça coûte, et comment savoir que c'est rentable ?</span></span>
+              <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+            </button>
+            <div class="ps-accordeon__corps" id="q-invest-cout" data-ouvert="oui"><div>
+              <p class="ps-accordeon__contenu">
+                <span>Cette page n'affiche aucun prix. Ce qui fait varier le périmètre d'un diagnostic, et donc son coût : le nombre de collaborateurs interviewés, le nombre de processus couverts et le niveau de sécurité retenu pour vos données. La page <a class="ps-lien ps-lien--sourd" href="offre.html">Offre</a> détaille ce que contient chaque prestation, capacité par capacité, c'est elle qui remplace ici une grille tarifaire. Le chiffrage précis se construit lors d'un premier échange, sur la base de votre propre périmètre : chaque solution retenue est ensuite chiffrée en gain avant que vous n'investissiez, cas d'usage par cas d'usage. <a class="ps-lien ps-lien--sourd" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Prendre rendez-vous</a> pour en discuter sur votre propre cas.</span>
+                
+              </p>
+            </div></div>
+          </div>
+
+          <div class="ps-accordeon__item">
+            <button class="ps-accordeon__tete" type="button" aria-expanded="false" aria-controls="q-invest-evaluation">
+              <span><span>Vos entretiens servent-ils à évaluer nos collaborateurs ?</span></span>
+              <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+            </button>
+            <div class="ps-accordeon__corps" id="q-invest-evaluation" data-ouvert="non"><div>
+              <p class="ps-accordeon__contenu">
+                <span>Non. Les résultats des entretiens sont restitués de façon agrégée, jamais nominative, et chaque collaborateur sait pourquoi il est interrogé avant de commencer son entretien. Un arbitrage du 19 août 2026 a supprimé toute collecte de logs d'usage individuels : la plateforme ne produit aucune vue d'adoption par personne. La restitution se lit au niveau des processus et des équipes, jamais au niveau d'un individu.</span>
+                
+              </p>
+            </div></div>
+          </div>
+
+          <div class="ps-accordeon__item">
+            <button class="ps-accordeon__tete" type="button" aria-expanded="false" aria-controls="q-invest-apres">
+              <span><span>Que se passe-t-il après le diagnostic ? Suis-je engagé pour la suite ?</span></span>
+              <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+            </button>
+            <div class="ps-accordeon__corps" id="q-invest-apres" data-ouvert="non"><div>
+              <p class="ps-accordeon__contenu">
+                <span>À rien. Le diagnostic se vend seul et ne vous engage à rien d'autre. Les deux offres récurrentes, le monitoring de la transformation IA et le Forward Deployed Engineer, exigent toutes deux qu'un diagnostic ait déjà cartographié le périmètre, mais rien n'oblige à les souscrire : vous pouvez repartir avec la feuille de route et l'exécuter comme vous l'entendez, avec nous ou sans nous. Le détail des deux offres récurrentes est sur la page <a class="ps-lien ps-lien--sourd" href="offre.html">Offre</a>.</span>
+                
+              </p>
+            </div></div>
+          </div>
+
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre">
+    <div class="ps-contenu">
+      <div class="ps-ban__grille ps-ban__grille--seul">
+
+        <div class="ps-ban__texte">
+          <h2 class="ps-t1 ps-ban__titre"><span>Votre question mérite une vraie réponse</span></h2>
+          <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener noreferrer">
+            <span>Demander une démonstration</span>
+            <span class="ps-invisible"><span>, ouvre un nouvel onglet</span></span>
+            <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="104" height="22"></a>
+      <p>Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</p>
+      <p>Esplanade Simone Veil 1, 4000 Liège, Belgique<br>BCE et TVA BE 1037.102.719</p>
+      <p class="contact"><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a><a href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">Prismia sur LinkedIn</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="Pied de page"><div><h4>Méthode</h4><ul><li><a href="methode-entretiens.html">Mener les entretiens</a></li><li><a href="methode-comprendre.html">Comprendre votre fonctionnement</a></li><li><a href="methode-cible.html">Identifier les opportunités IA</a></li><li><a href="methode-agents.html">Créer et déployer vos agents IA</a></li><li><a href="cas-usage.html">Cas d'usage par industrie</a></li><li><a href="offre.html">Offre</a></li></ul></div><div><h4>Entreprise</h4><ul><li><a href="cas-clients.html">Cas clients</a></li><li><a href="faq.html">Questions fréquentes</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="partenariats.html">Partenariats</a></li><li><a href="presse.html">Presse</a></li><li><a href="contact.html">Contact</a></li><li><a href="carriere.html">Carrière</a></li></ul></div><div><h4>Confiance et légal</h4><ul><li><a href="conformite-rgpd.html">Conformité RGPD</a></li><li><a href="conformite-ai-act.html">Conformité AI Act</a></li><li><a href="conformite-souverainete.html">Souveraineté des données</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="cookies.html">Politique cookies</a></li><li><a href="conditions-intervention.html">Conditions d'intervention</a></li></ul></div></nav>
+    <div class="foot-base"><span>© 2026 Prismia SRL. Tous droits réservés.</span><span>Accord de sous-traitance article&nbsp;28</span><span>Information des personnes, article&nbsp;50</span><span>Données de mission stockées dans l'Union européenne</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a></div>
+
+<script src="assets/base.js" defer></script>
+<script src="assets/chrome.js" defer></script>
+<script src="assets/main.js" defer></script>
+</body>
+</html>

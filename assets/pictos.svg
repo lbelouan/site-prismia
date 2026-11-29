@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+
+
+
+<symbol id="pi-fleche-droite" viewBox="0 0 24 24"><path d="M4.5 12h14.5M13.5 6.5 19 12l-5.5 5.5"/></symbol>
+<symbol id="pi-fleche-gauche" viewBox="0 0 24 24"><path d="M19.5 12H5M10.5 6.5 5 12l5.5 5.5"/></symbol>
+<symbol id="pi-fleche-bas" viewBox="0 0 24 24"><path d="M12 4.5v15M6 13.5l6 6 6-6"/></symbol>
+<symbol id="pi-fleche-sortante" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+<symbol id="pi-chevron-bas" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+<symbol id="pi-chevron-droite" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+<symbol id="pi-chevron-gauche" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+<symbol id="pi-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="pi-moins" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="pi-coche" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+<symbol id="pi-croix" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="pi-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="pi-recherche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+<symbol id="pi-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.7 3 13.3 0 17M12 3.5c-3 3.7-3 13.3 0 17"/></symbol>
+<symbol id="pi-lecture" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m10 8.5 6.5 3.5-6.5 3.5z"/></symbol>
+
+
+<symbol id="pi-micro" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21M8.5 21h7"/></symbol>
+<symbol id="pi-orbe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M4.3 9.3c5 2.2 10.4 2.2 15.4 0M4.3 14.7c5-2.2 10.4-2.2 15.4 0"/></symbol>
+<symbol id="pi-processus" viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="5" rx="1.5"/><rect x="15" y="4" width="6" height="5" rx="1.5"/><rect x="9" y="15" width="6" height="5" rx="1.5"/><path d="M9 6.5h6M6 9v4a1.5 1.5 0 0 0 1.5 1.5H9M18 9v4a1.5 1.5 0 0 1-1.5 1.5H15"/></symbol>
+<symbol id="pi-reseau" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="4.2" r="1.8"/><circle cx="18.8" cy="16" r="1.8"/><circle cx="5.2" cy="16" r="1.8"/><path d="M12 8.8V6M14.8 13.7l2.4 1.4M9.2 13.7l-2.4 1.4"/></symbol>
+<symbol id="pi-donnees" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M19 12c0 1.7-3.1 3-7 3s-7-1.3-7-3"/></symbol>
+<symbol id="pi-equipe" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="16.8" cy="9.5" r="2.4"/><path d="M15.4 14.4a4.8 4.8 0 0 1 5.1 5.1"/></symbol>
+<symbol id="pi-document" viewBox="0 0 24 24"><path d="M6.5 2.5H14l4.5 4.5v13.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-17a1 1 0 0 1 1-1Z"/><path d="M14 2.5V7h4.5M9 12.5h6M9 16.5h4"/></symbol>
+<symbol id="pi-opportunite" viewBox="0 0 24 24"><path d="m11 3 1.8 4.9L17.7 9.7l-4.9 1.8L11 16.4 9.2 11.5 4.3 9.7l4.9-1.8z"/><path d="m18.3 15.6.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></symbol>
+<symbol id="pi-agent" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="13" rx="3"/><path d="M12 3.6V7M9.5 12.5V14M14.5 12.5V14M9.5 16.5h5"/><circle cx="12" cy="3" r="1.1"/></symbol>
+<symbol id="pi-couches" viewBox="0 0 24 24"><path d="m12 3 8.5 4.5L12 12 3.5 7.5z"/><path d="M3.5 12 12 16.5 20.5 12M3.5 16.5 12 21l8.5-4.5"/></symbol>
+<symbol id="pi-maillon" viewBox="0 0 24 24"><path d="M10.2 13.8a4.4 4.4 0 0 0 6.3 0l2.5-2.6a4.4 4.4 0 0 0-6.3-6.2l-1.4 1.4"/><path d="M13.8 10.2a4.4 4.4 0 0 0-6.3 0L5 12.8a4.4 4.4 0 0 0 6.3 6.2l1.4-1.4"/></symbol>
+<symbol id="pi-conversation" viewBox="0 0 24 24"><path d="M4.5 4.5h15A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h-1A1.5 1.5 0 0 1 3 15V6a1.5 1.5 0 0 1 1.5-1.5Z"/><path d="M7.5 9h9M7.5 12.5h5.5"/></symbol>
+
+
+<symbol id="pi-bouclier" viewBox="0 0 24 24"><path d="m12 2.8 7.5 3v6.1c0 4.5-3.1 8.1-7.5 9.3-4.4-1.2-7.5-4.8-7.5-9.3V5.8z"/></symbol>
+<symbol id="pi-bouclier-coche" viewBox="0 0 24 24"><path d="m12 2.8 7.5 3v6.1c0 4.5-3.1 8.1-7.5 9.3-4.4-1.2-7.5-4.8-7.5-9.3V5.8z"/><path d="m8.7 11.8 2.4 2.4 4.2-4.6"/></symbol>
+<symbol id="pi-cadenas" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.5v2.4"/></symbol>
+<symbol id="pi-balance" viewBox="0 0 24 24"><path d="M12 5.8v13.7M7 19.5h10M5 8.5h14"/><path d="M5 8.5 2.8 13.4a2.6 2.6 0 0 0 4.4 0zM19 8.5l-2.2 4.9a2.6 2.6 0 0 0 4.4 0z"/><circle cx="12" cy="4.4" r="1.1"/></symbol>
+
+
+<symbol id="pi-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.8v5.4l3.5 2.1"/></symbol>
+<symbol id="pi-calendrier" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2"/></symbol>
+<symbol id="pi-graphique" viewBox="0 0 24 24"><path d="M4 20h16M7.5 20v-6M12 20V7.5M16.5 20v-9"/></symbol>
+<symbol id="pi-cible" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="pi-reglages" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 12h3M11 12h9M4 17h7M15 17h5"/><circle cx="16" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="13" cy="17" r="2.2"/></symbol>
+
+
+<symbol id="pi-industrie" viewBox="0 0 24 24"><path d="M3.5 20.5V10.3l5.3 3.2v-3.2l5.3 3.2V5.5h5.4v15z"/><path d="M3.5 20.5h17M8.8 17.5h1.6M14.1 17.5h1.6"/></symbol>
+<symbol id="pi-immeuble" viewBox="0 0 24 24"><path d="M5 20.5V4.5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v16M14 9.5h4a1 1 0 0 1 1 1v10"/><path d="M3.5 20.5h17M8 7.5h3M8 11.5h3M8 15.5h3M16 13h1.5M16 16.5h1.5"/></symbol>
+<symbol id="pi-commerce" viewBox="0 0 24 24"><path d="M3.5 7.5h17l-1.4 11.2a1.5 1.5 0 0 1-1.5 1.3H6.4a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8.5 10V6.8a3.5 3.5 0 0 1 7 0V10"/></symbol>
+
+
+<symbol id="pi-citation" viewBox="0 0 24 24"><path d="M9.6 6.2C6.6 7.7 5 10.2 5 13.2c0 2.3 1.4 4 3.4 4 1.9 0 3.2-1.3 3.2-3.1 0-1.8-1.2-3-2.9-3h-.5c.4-1.7 1.4-3 3-3.8z"/><path d="M19.1 6.2c-3 1.5-4.6 4-4.6 7 0 2.3 1.4 4 3.4 4 1.9 0 3.2-1.3 3.2-3.1 0-1.8-1.2-3-2.9-3h-.5c.4-1.7 1.4-3 3-3.8z"/></symbol>
+<symbol id="pi-etoile" viewBox="0 0 24 24"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9z"/></symbol>
+</svg>

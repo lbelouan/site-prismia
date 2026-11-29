@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Act · Prismia</title>
+<meta name="description" content="Le volet AI Act des missions Prismia : information des personnes interviewées, classement à risque limité du système d'entretien, supervision humaine.">
+
+<meta name="theme-color" content="#FAF9F7">
+<link rel="canonical" href="https://www.prismia.be/conformite-ai-act">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="AI Act · Prismia">
+<meta property="og:locale" content="fr_BE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:description" content="Le volet AI Act des missions Prismia : information des personnes interviewées, classement à risque limité du système d'entretien, supervision humaine.">
+<meta property="og:url" content="https://www.prismia.be/conformite-ai-act">
+<meta property="og:image" content="https://www.prismia.be/assets/social/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prismia, cabinet de diagnostic et de déploiement de l'intelligence artificielle.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Act · Prismia">
+<meta name="twitter:description" content="Le volet AI Act des missions Prismia : information des personnes interviewées, classement à risque limité du système d'entretien, supervision humaine.">
+<meta name="twitter:image" content="https://www.prismia.be/assets/social/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="assets/langue.js?v=20260921093905"></script>
+<link rel="preload" href="assets/fonts/Inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Inter-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Newsreader-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/design-system.css?v=20260921093905">
+<script defer src="assets/base.js?v=20260921093905"></script>
+</head>
+<body>
+
+<a class="ps-saut" href="#contenu">
+  <span class="lang-fr">Aller au contenu</span><span class="lang-en">Skip to content</span>
+</a>
+
+<nav id="navigation" class="ps-nav" aria-label="Navigation principale">
+  <div class="ps-contenu ps-nav__interieur">
+
+    <a href="index.html" class="ps-rangee" style="gap:var(--e-3)" aria-label="Prismia">
+      <img src="assets/logos/prismia/vectoriel/marque_prismia_violet.svg" alt="" width="26" height="22" decoding="async"><span class="ps-logo__mot">Prismia</span>
+    </a>
+
+    <div class="ps-nav__liens">
+
+      <div class="ps-nav__item" data-menu>
+        <button class="ps-nav__lien" aria-expanded="false" aria-controls="menu-methode" type="button">
+          <span class="lang-fr">Méthode</span><span class="lang-en">Method</span>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-chevron-bas"/></svg>
+        </button>
+        <div class="ps-menu" id="menu-methode" hidden>
+          <a class="ps-menu__item" href="methode-entretiens.html">
+            <strong><span class="lang-fr">Mener les entretiens</span><span class="lang-en">Run the interviews</span></strong>
+            <span><span class="lang-fr">Note de cadrage, lien d'entretien nominatif par collaborateur, relevé des tâches et des blocages</span><span class="lang-en">Scoping note, one named interview link per employee, record of tasks and blocking points</span></span>
+          </a>
+          <a class="ps-menu__item" href="methode-comprendre.html">
+            <strong><span class="lang-fr">Comprendre votre fonctionnement</span><span class="lang-en">Understand how the work runs</span></strong>
+            <span><span class="lang-fr">Cartographie des processus, cartographie du système d'information, maturité des données</span><span class="lang-en">Process mapping, information system map, data maturity</span></span>
+          </a>
+          <a class="ps-menu__item" href="methode-cible.html">
+            <strong><span class="lang-fr">Identifier les opportunités IA</span><span class="lang-en">Identify your AI opportunities</span></strong>
+            <span><span class="lang-fr">Portefeuille d'opportunités chiffrées, matrice impact/effort, feuille de route</span><span class="lang-en">Costed opportunity portfolio, impact/effort matrix, roadmap</span></span>
+          </a>
+          <a class="ps-menu__item" href="methode-agents.html">
+            <strong><span class="lang-fr">Créer et déployer vos agents IA</span><span class="lang-en">Build and deploy your AI agents</span></strong>
+            <span><span class="lang-fr">Cahier des charges, arbitrage build ou buy, agents en production</span><span class="lang-en">Specifications, build or buy call, agents in production</span></span>
+          </a>
+        </div>
+      </div>
+            <a class="ps-nav__lien" href="cas-usage.html"><span class="lang-fr">Cas d'usage</span><span class="lang-en">Use cases</span></a>
+
+      <div class="ps-nav__item" data-menu>
+        <button class="ps-nav__lien" aria-expanded="false" aria-controls="menu-secteurs" type="button">
+          <span class="lang-fr">Secteurs</span><span class="lang-en">Sectors</span>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-chevron-bas"/></svg>
+        </button>
+        <div class="ps-menu" id="menu-secteurs" hidden>
+          <a class="ps-menu__item" href="secteur-industrie-energie.html">
+            <strong><span class="lang-fr">Industrie, énergie et construction</span><span class="lang-en">Industry, energy and construction</span></strong>
+            </a>
+          <a class="ps-menu__item" href="secteur-conseil-services.html">
+            <strong><span class="lang-fr">Conseil et services aux entreprises</span><span class="lang-en">Consulting and business services</span></strong>
+            </a>
+          <a class="ps-menu__item" href="secteur-commerce-logistique.html">
+            <strong><span class="lang-fr">Commerce, distribution et logistique</span><span class="lang-en">Retail, distribution and logistics</span></strong>
+            </a>
+          <a class="ps-menu__item" href="secteur-finance-assurance.html">
+            <strong><span class="lang-fr">Finance et assurance</span><span class="lang-en">Finance and insurance</span></strong>
+            </a>
+          <a class="ps-menu__item" href="secteur-sante-formation.html">
+            <strong><span class="lang-fr">Santé, formation et économie sociale</span><span class="lang-en">Health, education and social economy</span></strong>
+            </a>
+          <a class="ps-menu__item" href="secteur-technologie.html">
+            <strong><span class="lang-fr">Technologie et logiciel</span><span class="lang-en">Technology and software</span></strong>
+            </a>
+        </div>
+      </div>
+      <a class="ps-nav__lien" href="cas-clients.html"><span class="lang-fr">Cas clients</span><span class="lang-en">Client stories</span></a>
+      <button class="ps-langue" type="button" aria-label="Switch to English">
+        <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-globe"/></svg>
+        <span data-langue-valeur>EN</span>
+      </button>
+    </div>
+
+    <div class="ps-rangee" style="gap:var(--e-3)">
+      <button class="ps-langue" type="button" aria-label="Switch to English">
+        <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-globe"/></svg>
+        <span data-langue-valeur>EN</span>
+      </button>
+      <a class="ps-bouton ps-bouton--principal"
+         href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia"
+         target="_blank" rel="noopener">
+        <span class="ps-seul-large"><span class="lang-fr">Obtenir une démonstration</span><span class="lang-en">Get a demo</span></span>
+        <span class="ps-seul-etroit"><span class="lang-fr">Démo</span><span class="lang-en">Demo</span></span>
+        <span class="ps-bouton__pastille" aria-hidden="true">
+          <svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg>
+        </span>
+      </a>
+      <button class="ps-bouton ps-bouton--discret" data-burger type="button" aria-expanded="false" aria-label="Menu">
+        <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-menu"/></svg>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<main id="contenu">
+<div id="conf-aia">
+
+<style>
+#conf-aia .aia-hero{align-items:center;}
+#conf-aia .aia-hero__texte{--mesure:46ch;}
+#conf-aia .aia-hero__vue{min-inline-size:0;}
+#conf-aia .ps-pile > .ps-entete + *{margin-block-start:0;}
+@media (max-width:1279px){
+  #conf-aia .aia-hero > .ps-col-6{grid-column:span 12;}
+  #conf-aia .aia-hero__vue{order:-1;}
+  #conf-aia .aia-hero__vue > .aia-etoile{max-inline-size:720px;margin-inline:auto;}
+}
+@media (max-width:767px){
+  #conf-aia .aia-hero__vue{order:0;}
+  #conf-aia .aia-hero__vue > .aia-etoile{max-inline-size:none;}
+}
+
+#conf-aia .aia-article{border-block-start:1px solid var(--filet);padding-block-start:var(--e-8);}
+/* Rythme vertical de l'article. Le numéro reste collé à son titre, le texte
+   s'en détache, un tableau de définitions et un encadré prennent plus d'air. */
+#conf-aia .aia-article{gap:var(--e-2);}
+#conf-aia .aia-article > h2{margin-block-start:0;}
+#conf-aia .aia-article > p{margin-block-start:var(--e-3);}
+#conf-aia .aia-article > dl,#conf-aia .aia-article > div{margin-block-start:var(--e-5);}
+#conf-aia .aia-article > dl + p,#conf-aia .aia-article > div + p{margin-block-start:var(--e-5);}
+
+#conf-aia .ps-paire{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--e-8) var(--e-10);align-items:start;
+}
+#conf-aia .ps-paire > div{border-block-start:1px solid var(--filet);padding-block-start:var(--e-5);}
+@media (max-width:860px){
+  #conf-aia .ps-paire{grid-template-columns:1fr;gap:var(--e-6);}
+}
+
+#conf-aia .aia-note{border-inline-start:3px solid var(--accent);padding-inline-start:var(--e-5);}
+
+#conf-aia .aia-schema{margin:0;display:flex;flex-direction:column;gap:var(--e-4);}
+#conf-aia .aia-schema__dessin{inline-size:100%;block-size:auto;display:block;}
+#conf-aia .aia-schema__dessin text{
+  font-family:var(--f-texte);font-size:13px;font-weight:var(--g-appui);
+}
+#conf-aia .aia-schema__dessin text.aia-noyau{font-size:13px;}
+#conf-aia .aia-schema__dessin text.aia-acteur{font-size:12px;}
+#conf-aia .aia-archi__dessin text.aia-legende{font-size:11px;font-weight:var(--g-normal);}
+#conf-aia .aia-etoile__dessin text.aia-legende{font-size:12px;font-weight:var(--g-normal);}
+#conf-aia .aia-schema__dessin text.aia-cadre{
+  font-family:var(--f-mono);font-size:12px;font-weight:var(--g-normal);letter-spacing:.12em;
+}
+#conf-aia .aia-schema__liste{display:none;}
+#conf-aia .aia-schema__liste li{
+  border:1px solid var(--filet);border-inline-start:4px solid var(--accent);
+  border-radius:var(--r-sm);background:var(--fond-surface);
+  padding:var(--e-4);font-size:var(--fs-petit);line-height:var(--lh-serre);
+  color:var(--texte-second);
+}
+#conf-aia .aia-schema__liste li strong{color:var(--texte);}
+@media (max-width:1023px){
+  #conf-aia .aia-archi__dessin{display:none;}
+  #conf-aia .aia-archi .aia-schema__liste{
+    display:flex;flex-direction:column;gap:var(--e-3);
+    list-style:none;margin:0;padding:0;
+  }
+}
+@media (max-width:767px){
+  #conf-aia .aia-etoile__dessin{display:none;}
+  #conf-aia .aia-etoile .aia-schema__liste{
+    display:flex;flex-direction:column;gap:var(--e-3);
+    list-style:none;margin:0;padding:0;
+  }
+}
+
+#conf-aia .aia-garanties{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--e-6) var(--e-10);
+}
+#conf-aia .aia-garanties li{display:flex;gap:var(--e-3);align-items:flex-start;}
+@media (max-width:860px){
+  #conf-aia .aia-garanties{grid-template-columns:1fr;}
+}
+</style>
+
+
+  <section class="ps-section ps-section--lavande ps-section--plein-ecran">
+    <div class="ps-contenu">
+      <div class="ps-grille aia-hero">
+        <div class="ps-col-6 ps-pile aia-hero__texte">
+          <div class="ps-entete">
+            <span class="ps-surtitre"><span class="lang-fr">Conformité · volet 2 sur 3</span><span class="lang-en">Compliance · panel 2 of 3</span></span>
+            <h1><span class="lang-fr">Personne ne parle à une IA sans le savoir.</span><span class="lang-en">Nobody talks to an AI without knowing it.</span></h1>
+            <p class="ps-chapeau">
+              <span class="lang-fr">Notre méthode fait dialoguer un système d'IA avec chaque collaborateur du périmètre.</span><span class="lang-en">Our method has an AI system talk to every employee in scope.</span>
+            </p>
+          </div>
+          <ul class="ps-rangee">
+            <li class="ps-pastille ps-pastille--accent">
+              <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+              <span><span class="lang-fr">Règlement (UE) 2024/1689</span><span class="lang-en">Regulation (EU) 2024/1689</span></span>
+            </li>
+            <li class="ps-pastille ps-pastille--accent">
+              <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+              <span><span class="lang-fr">Information des personnes, article 50</span><span class="lang-en">Notice to individuals, Article 50</span></span>
+            </li>
+            <li class="ps-pastille ps-pastille--accent">
+              <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+              <span><span class="lang-fr">Système d'entretien à risque limité</span><span class="lang-en">Limited-risk interview system</span></span>
+            </li>
+          </ul>
+          <p class="ps-mini">
+            <span class="lang-fr">Dernière mise à jour : 20 septembre 2026</span><span class="lang-en">Last updated: 20 September 2026</span>
+          </p>
+        </div>
+        <div class="ps-col-6 aia-hero__vue">
+      <figure class="aia-schema aia-etoile">
+        <svg class="aia-schema__dessin aia-etoile__dessin" viewBox="0 0 660 460" role="img" aria-labelledby="aia-etoile-t aia-etoile-d">
+          <title id="aia-etoile-t">Ce qui qualifie le système d'IA d'une mission : son niveau de risque, la transparence, la supervision humaine, l'enregistrement des événements et la littératie des utilisateurs.</title>
+          <desc id="aia-etoile-d">Un noyau nommé Système d'IA de la mission, relié en pointillés à cinq blocs : Risque limité, Transparence au titre de l'article 50, Supervision humaine par relecture consultant, Journal des événements attaché au régime à haut risque, Littératie en IA.</desc>
+          <line x1="281" y1="202" x2="160" y2="108" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="379" y1="202" x2="500" y2="108" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="268" y1="240" x2="224" y2="240" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="392" y1="240" x2="436" y2="240" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="330" y1="302" x2="330" y2="372" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <circle cx="330" cy="240" r="62" fill="var(--fond-lavande-fort)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text class="lang-fr aia-noyau" x="330" y="235" fill="var(--texte)" text-anchor="middle">Système d'IA</text>
+          <text class="lang-en aia-noyau" x="330" y="235" fill="var(--texte)" text-anchor="middle">The engagement</text>
+          <text class="lang-fr aia-noyau" x="330" y="253" fill="var(--texte)" text-anchor="middle">de la mission</text>
+          <text class="lang-en aia-noyau" x="330" y="253" fill="var(--texte)" text-anchor="middle">AI system</text>
+          <rect x="14" y="44" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="lang-fr aia-titre" x="28" y="70" fill="var(--texte)">Risque limité</text>
+          <text class="lang-en aia-titre" x="28" y="70" fill="var(--texte)">Limited risk</text>
+          <text class="lang-fr aia-legende" x="28" y="90" fill="var(--texte-second)">(notre système d'entretien)</text>
+          <text class="lang-en aia-legende" x="28" y="90" fill="var(--texte-second)">(our interview system)</text>
+          <rect x="436" y="44" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="lang-fr aia-titre" x="450" y="70" fill="var(--texte)">Transparence</text>
+          <text class="lang-en aia-titre" x="450" y="70" fill="var(--texte)">Transparency</text>
+          <text class="lang-fr aia-legende" x="450" y="90" fill="var(--texte-second)">(article 50)</text>
+          <text class="lang-en aia-legende" x="450" y="90" fill="var(--texte-second)">(Article 50)</text>
+          <rect x="14" y="208" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="lang-fr aia-titre" x="28" y="234" fill="var(--texte)">Supervision humaine</text>
+          <text class="lang-en aia-titre" x="28" y="234" fill="var(--texte)">Human oversight</text>
+          <text class="lang-fr aia-legende" x="28" y="254" fill="var(--texte-second)">(relecture consultant)</text>
+          <text class="lang-en aia-legende" x="28" y="254" fill="var(--texte-second)">(consultant review)</text>
+          <rect x="436" y="208" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="lang-fr aia-titre" x="450" y="234" fill="var(--texte)">Journal des événements</text>
+          <text class="lang-en aia-titre" x="450" y="234" fill="var(--texte)">Event logging</text>
+          <text class="lang-fr aia-legende" x="450" y="254" fill="var(--texte-second)">(régime à haut risque)</text>
+          <text class="lang-en aia-legende" x="450" y="254" fill="var(--texte-second)">(high-risk regime)</text>
+          <rect x="225" y="372" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="lang-fr aia-titre" x="239" y="398" fill="var(--texte)">Littératie en IA</text>
+          <text class="lang-en aia-titre" x="239" y="398" fill="var(--texte)">AI literacy</text>
+          <text class="lang-fr aia-legende" x="239" y="418" fill="var(--texte-second)">(depuis le 2 février 2025)</text>
+          <text class="lang-en aia-legende" x="239" y="418" fill="var(--texte-second)">(since 2 February 2025)</text>
+          <circle cx="220" cy="155" r="3" fill="var(--accent)" stroke="none"/>
+          <circle cx="440" cy="155" r="3" fill="var(--accent)" stroke="none"/>
+          <circle cx="246" cy="240" r="3" fill="var(--accent)" stroke="none"/>
+          <circle cx="414" cy="240" r="3" fill="var(--accent)" stroke="none"/>
+          <circle cx="330" cy="337" r="3" fill="var(--accent)" stroke="none"/>
+        </svg>
+        <ul class="aia-schema__liste">
+          <li>
+            <strong><span class="lang-fr">Système d'IA de la mission</span><span class="lang-en">The engagement AI system</span></strong>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Risque limité</span><span class="lang-en">Limited risk</span></strong>
+            <span class="lang-fr"> (notre système d'entretien)</span><span class="lang-en"> (our interview system)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Transparence</span><span class="lang-en">Transparency</span></strong>
+            <span class="lang-fr"> (article 50)</span><span class="lang-en"> (Article 50)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Supervision humaine</span><span class="lang-en">Human oversight</span></strong>
+            <span class="lang-fr"> (relecture consultant)</span><span class="lang-en"> (consultant review)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Journal des événements</span><span class="lang-en">Event logging</span></strong>
+            <span class="lang-fr"> (régime à haut risque)</span><span class="lang-en"> (high-risk regime)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Littératie en IA</span><span class="lang-en">AI literacy</span></strong>
+            <span class="lang-fr"> (depuis le 2 février 2025)</span><span class="lang-en"> (since 2 February 2025)</span>
+          </li>
+        </ul>
+      </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--blanc">
+    <div class="ps-contenu ps-contenu--medium ps-pile ps-pile--bloc">
+
+      <nav class="ps-carte ps-carte--creme ps-carte--compacte" aria-labelledby="sommaire-titre">
+        <h2 class="ps-t5" id="sommaire-titre"><span class="lang-fr">Sommaire</span><span class="lang-en">Contents</span></h2>
+        <ol class="ps-grille">
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#texte">01&#160;· <span class="lang-fr">Le texte qui s'applique</span><span class="lang-en">The text that applies</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#information">02&#160;· <span class="lang-fr">L'information des personnes interviewées</span><span class="lang-en">The notice given to interviewees</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#risque-limite">03&#160;· <span class="lang-fr">Notre système relève du risque limité</span><span class="lang-en">Our system falls under limited risk</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#haut-risque">04&#160;· <span class="lang-fr">Le haut risque concerne vos cas d'usage</span><span class="lang-en">High risk concerns your use cases</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#supervision">05&#160;· <span class="lang-fr">La supervision humaine</span><span class="lang-en">Human oversight</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#echeances">06&#160;· <span class="lang-fr">Les échéances du règlement</span><span class="lang-en">The regulation's deadlines</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#equipes">07&#160;· <span class="lang-fr">Les équipes montent en compétence</span><span class="lang-en">Teams build the skills</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#livrables">08&#160;· <span class="lang-fr">Ce qui est remis au client</span><span class="lang-en">What the client receives</span></a></li>
+        </ol>
+      </nav>
+
+      <article class="ps-pile aia-article" id="texte">
+        <span class="ps-surtitre">01</span>
+        <h2 class="ps-t3"><span class="lang-fr">Le texte qui s'applique</span><span class="lang-en">The text that applies</span></h2>
+        <p class="ps-texte">
+          <span class="lang-fr">Le Règlement (UE) 2024/1689, appelé AI Act, encadre la mise sur le marché et l'usage des systèmes d'intelligence artificielle dans l'Union européenne. Il classe les systèmes par niveau de risque et attache des obligations différentes à chaque niveau.</span><span class="lang-en">Regulation (EU) 2024/1689, known as the AI Act, governs how artificial intelligence systems are placed on the market and used within the European Union. It sorts systems by level of risk and attaches different obligations to each level.</span>
+        </p>
+        <p class="ps-texte">
+          <span class="lang-fr">Deux rôles coexistent pendant une mission. Prismia SRL fournit un système d'IA d'entretien. Le client, lui, déploie ou envisage de déployer ses propres systèmes d'IA sur ses métiers. Les obligations ne sont pas les mêmes des deux côtés, et cette page distingue les deux.</span><span class="lang-en">Two roles coexist during an engagement. Prismia SRL supplies an AI interview system. The client deploys, or considers deploying, its own AI systems across its business. The obligations differ on each side, and this page keeps the two apart.</span>
+        </p>
+      </article>
+
+      <article class="ps-pile aia-article" id="information">
+        <span class="ps-surtitre">02</span>
+        <h2 class="ps-t3"><span class="lang-fr">L'information des personnes interviewées</span><span class="lang-en">The notice given to interviewees</span></h2>
+        <p class="ps-texte">
+          <span class="lang-fr">Chaque collaborateur interviewé est informé de manière claire qu'il dialogue avec un système d'IA, comme le prévoit l'article 50 du règlement. Le système ne se présente jamais comme une personne et ne laisse aucune ambiguïté sur sa nature.</span><span class="lang-en">Every interviewed employee is clearly informed that they are talking to an AI system, as Article 50 of the regulation requires. The system never presents itself as a person and leaves no ambiguity about what it is.</span>
+        </p>
+        <p class="ps-texte">
+          <span class="lang-fr">Prismia remet au client, avant le lancement des entretiens, un kit d'information destiné aux personnes interviewées ; le client le diffuse. L'information sur la nature du système est ensuite rappelée au début de chaque entretien. Elle précise aussi ce que devient le contenu de l'entretien et à quel niveau les résultats seront restitués.</span><span class="lang-en">Before interviews start, Prismia hands the client an information pack for the people to be interviewed; the client circulates it. The notice about the nature of the system is then repeated at the start of every interview. It also states what becomes of the interview content and at which level the findings will be reported.</span>
+        </p>
+      </article>
+
+      <article class="ps-pile aia-article" id="risque-limite">
+        <span class="ps-surtitre">03</span>
+        <h2 class="ps-t3"><span class="lang-fr">Notre système relève du risque limité</span><span class="lang-en">Our system falls under limited risk</span></h2>
+        <p class="ps-texte">
+          <span class="lang-fr">Le système d'entretien de Prismia relève de la catégorie à risque limité, sous réserve du respect par le client des restrictions d'usage inscrites au contrat. Ce classement découle de ce que le système ne fait pas, et ces limites sont inscrites dans notre modèle de protection des données comme dans nos documents contractuels.</span><span class="lang-en">Prismia's interview system falls under the limited-risk category, subject to the client observing the restrictions on use set out in the contract. That classification follows from what the system does not do, and those limits are written into our data protection model and into our contractual documents alike.</span>
+        </p>
+        <dl class="ps-paire">
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span class="lang-fr">Aucune notation sociale</span><span class="lang-en">No social scoring</span></dt>
+            <dd class="ps-texte"><span class="lang-fr">Le système ne note ni ne classe les personnes. Il décrit des processus, des tâches et des outils.</span><span class="lang-en">The system neither scores nor ranks people. It describes processes, tasks and tools.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span class="lang-fr">Aucune identification biométrique</span><span class="lang-en">No biometric identification</span></dt>
+            <dd class="ps-texte"><span class="lang-fr">Aucune donnée biométrique n'est collectée, ni image, ni empreinte vocale exploitée à des fins d'identification.</span><span class="lang-en">No biometric data is collected: no image, and no voice print used for identification purposes.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span class="lang-fr">Aucune décision automatisée à effet juridique</span><span class="lang-en">No automated decision with legal effect</span></dt>
+            <dd class="ps-texte"><span class="lang-fr">Le système ne produit aucune décision relative à l'emploi, à la rémunération ou à la carrière. Utiliser ses données à cette fin est contractuellement interdit.</span><span class="lang-en">The system produces no decision concerning employment, pay or career. Using its data for that purpose is contractually prohibited.</span></dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="ps-pile aia-article" id="haut-risque">
+        <span class="ps-surtitre">04</span>
+        <h2 class="ps-t3"><span class="lang-fr">Le haut risque concerne vos cas d'usage</span><span class="lang-en">High risk concerns your use cases</span></h2>
+        <p class="ps-texte">
+          <span class="lang-fr">Le régime à haut risque du règlement vise des usages comme le recrutement, la notation des personnes, l'accès au crédit ou la sécurité des produits. Il impose une documentation technique, une gestion des risques, une supervision humaine formalisée et un enregistrement des événements.</span><span class="lang-en">The regulation's high-risk regime targets uses such as recruitment, scoring of individuals, access to credit, or product safety. It requires technical documentation, risk management, formalised human oversight and event logging.</span>
+        </p>
+        <div class="aia-note">
+          <p class="ps-petit">
+            <span class="lang-fr">Ce régime ne qualifie pas le produit de Prismia, qui relève du risque limité tant que les restrictions d'usage contractuelles sont respectées. Il sert pendant le diagnostic : quand nous priorisons vos cas d'usage, ceux qui tomberaient sous le haut risque sont identifiés comme tels, avec la charge de conformité qu'ils entraînent. C'est un critère de priorisation, pas une caractéristique de notre système.</span><span class="lang-en">That regime does not describe the Prismia product, which falls under limited risk for as long as the contractual restrictions on use are observed. It is used during the diagnostic: when we prioritise your use cases, the ones that would fall under high risk are flagged as such, along with the compliance burden they carry. It is a prioritisation criterion, not a property of our system.</span>
+          </p>
+        </div>
+      </article>
+
+      <article class="ps-pile aia-article" id="supervision">
+        <span class="ps-surtitre">05</span>
+        <h2 class="ps-t3"><span class="lang-fr">La supervision humaine</span><span class="lang-en">Human oversight</span></h2>
+        <p class="ps-texte">
+          <span class="lang-fr">L'IA collecte, structure et propose. La décision reste humaine. Chaque livrable est revu par les consultants Prismia avant d'être remis au client, et aucune conclusion ne part sans cette relecture.</span><span class="lang-en">The AI collects, structures and suggests. The decision stays human. Every deliverable is reviewed by Prismia consultants before it reaches the client, and no conclusion goes out without that review.</span>
+        </p>
+        <p class="ps-texte">
+          <span class="lang-fr">Sur les contenus produits avec l'assistance d'une IA, les prestations de Prismia restent soumises à une obligation de moyens. C'est écrit dans les conditions d'intervention, à l'article consacré à l'exécution des prestations.</span><span class="lang-en">For content produced with AI assistance, Prismia's services remain under a best-efforts obligation. That is written into the terms of engagement, in the article on performance of services.</span>
+        </p>
+      </article>
+
+      <article class="ps-pile aia-article" id="echeances">
+        <span class="ps-surtitre">06</span>
+        <h2 class="ps-t3"><span class="lang-fr">Les échéances du règlement</span><span class="lang-en">The regulation's deadlines</span></h2>
+        <p class="ps-texte">
+          <span class="lang-fr">Ces dates sont celles du texte européen, elles ne sont pas propres à Prismia. Elles sont rappelées ici parce qu'elles pèsent sur le calendrier de nos clients.</span><span class="lang-en">These dates come from the European text; they are not specific to Prismia. They are recalled here because they weigh on our clients' own timelines.</span>
+        </p>
+        <dl class="ps-paire">
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span class="lang-fr">2 février 2025</span><span class="lang-en">2 February 2025</span></dt>
+            <dd class="ps-texte"><span class="lang-fr">Entrée en vigueur de l'obligation de littératie en intelligence artificielle pour les organisations qui déploient ces systèmes.</span><span class="lang-en">The AI literacy obligation takes effect for organisations deploying such systems.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span class="lang-fr">2 août 2026</span><span class="lang-en">2 August 2026</span></dt>
+            <dd class="ps-texte"><span class="lang-fr">Entrée en application du régime applicable aux systèmes à haut risque.</span><span class="lang-en">The regime applicable to high-risk systems becomes applicable.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span class="lang-fr">Sanctions prévues par le texte</span><span class="lang-en">Penalties set by the text</span></dt>
+            <dd class="ps-texte"><span class="lang-fr">Jusqu'à 35 millions d'euros ou 7 % du chiffre d'affaires mondial annuel pour les pratiques interdites par l'article 5 du règlement, le montant le plus élevé des deux étant retenu. Les autres manquements relèvent de plafonds inférieurs.</span><span class="lang-en">Up to 35 million euros or 7 % of total worldwide annual turnover for the practices prohibited by Article 5 of the regulation, whichever amount is higher. Other breaches carry lower caps.</span></dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="ps-pile aia-article" id="equipes">
+        <span class="ps-surtitre">07</span>
+        <h2 class="ps-t3"><span class="lang-fr">Les équipes montent en compétence</span><span class="lang-en">Teams build the skills</span></h2>
+        <p class="ps-texte">
+          <span class="lang-fr">Une entreprise ne change pas de méthode contre ses équipes. Nos missions sont conçues pour augmenter les collaborateurs : documenter leur savoir-faire, le leur rendre sous une forme utilisable, et leur laisser la main sur les outils construits pendant la mission.</span><span class="lang-en">A company does not change how it works against its own teams. Our engagements are designed to augment employees: to document their know-how, give it back to them in a usable form, and leave them in control of the tools built during the engagement.</span>
+        </p>
+        <p class="ps-texte">
+          <span class="lang-fr">C'est aussi ce que demande l'obligation de littératie en intelligence artificielle rappelée plus haut : une organisation qui déploie ces systèmes doit s'assurer que les personnes qui les utilisent savent ce qu'elles manipulent. La formation continue fait partie de l'offre pour cette raison.</span><span class="lang-en">That is also what the AI literacy obligation recalled above requires: an organisation deploying such systems must make sure the people using them understand what they are handling. Continuous training is part of the offer for that reason.</span>
+        </p>
+      </article>
+
+      <article class="ps-pile aia-article" id="livrables">
+        <span class="ps-surtitre">08</span>
+        <h2 class="ps-t3"><span class="lang-fr">Ce qui est remis au client</span><span class="lang-en">What the client receives</span></h2>
+        <p class="ps-texte">
+          <span class="lang-fr">Le diagnostic rend une cartographie des processus, un portefeuille d'opportunités chiffré et une feuille de route. Chaque opportunité retenue porte son niveau de risque au sens de l'AI Act, pour que la priorisation tienne compte de la charge de conformité et pas seulement du gain attendu.</span><span class="lang-en">The diagnostic delivers a process map, a costed opportunity portfolio and a roadmap. Each opportunity retained carries its AI Act risk level, so that prioritisation reflects the compliance burden and not only the expected gain.</span>
+        </p>
+        <p class="ps-texte">
+          <span class="lang-fr">Les engagements de cette page sont repris dans les documents contractuels d'une mission : conditions d'intervention, contrat de mission et accord de sous-traitance.</span><span class="lang-en">The commitments on this page are restated in the contractual documents of an engagement: terms of engagement, engagement contract and processing agreement.</span>
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--creme">
+    <div class="ps-contenu">
+      <div class="ps-entete">
+        <span class="ps-surtitre"><span class="lang-fr">De la classification aux obligations</span><span class="lang-en">From classification to obligations</span></span>
+        <h2><span class="lang-fr">Le niveau de risque commande les obligations, et la décision reste humaine</span><span class="lang-en">The risk level drives the obligations, and the decision stays human</span></h2>
+        <p class="ps-chapeau"><span class="lang-fr">Le système d'entretien de Prismia relève du risque limité.</span><span class="lang-en">Prismia's interview system falls under limited risk.</span></p>
+      </div>
+      <figure class="aia-schema aia-archi">
+        <svg class="aia-schema__dessin aia-archi__dessin" viewBox="0 0 1040 400" role="img" aria-labelledby="aia-archi-t aia-archi-d">
+          <title id="aia-archi-t">La chaîne de classification et d'obligations, du système d'IA vers son niveau de risque puis vers les obligations qui en découlent.</title>
+          <desc id="aia-archi-d">Le collaborateur interviewé entre dans le périmètre du Règlement (UE) 2024/1689. Le système d'IA reçoit son niveau de risque, ici le risque limité, dont découlent les obligations d'information des personnes. Les livrables sont relus avant remise, sous la supervision humaine posée à l'extérieur du cadre. Un flux en pointillé mène aux cas d'usage du client.</desc>
+          <defs>
+            <marker id="aia-fleche" viewBox="0 0 6 6" refX="5.5" refY="3" markerWidth="6" markerHeight="6" orient="auto">
+              <path fill="var(--c-taupe)" stroke="none" d="M0 0 L6 3 L0 6 z"/>
+            </marker>
+          </defs>
+          <rect x="192" y="20" width="700" height="344" rx="12" fill="var(--fond-lavande)" stroke="var(--filet-mauve)" stroke-width="1"/>
+          <text class="lang-fr aia-cadre" x="216" y="348" fill="var(--texte-second)">RÈGLEMENT (UE) 2024/1689</text>
+          <text class="lang-en aia-cadre" x="216" y="348" fill="var(--texte-second)">REGULATION (EU) 2024/1689</text>
+          <rect x="216" y="72" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="216" y="72" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="lang-fr aia-titre" x="232" y="102" fill="var(--texte)">Système d'IA</text>
+          <text class="lang-en aia-titre" x="232" y="102" fill="var(--texte)">AI system</text>
+          <text class="lang-fr aia-legende" x="232" y="124" fill="var(--texte-second)">(entretien des</text>
+          <text class="lang-en aia-legende" x="232" y="124" fill="var(--texte-second)">(employee</text>
+          <text class="lang-fr aia-legende" x="232" y="140" fill="var(--texte-second)">collaborateurs)</text>
+          <text class="lang-en aia-legende" x="232" y="140" fill="var(--texte-second)">interviews)</text>
+          <rect x="444" y="72" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="444" y="72" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="lang-fr aia-titre" x="460" y="102" fill="var(--texte)">Niveau de risque</text>
+          <text class="lang-en aia-titre" x="460" y="102" fill="var(--texte)">Risk level</text>
+          <text class="lang-fr aia-legende" x="460" y="124" fill="var(--texte-second)">(risque limité)</text>
+          <text class="lang-en aia-legende" x="460" y="124" fill="var(--texte-second)">(limited risk)</text>
+          <rect x="672" y="72" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="672" y="72" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="lang-fr aia-titre" x="688" y="102" fill="var(--texte)">Obligations</text>
+          <text class="lang-en aia-titre" x="688" y="102" fill="var(--texte)">Obligations</text>
+          <text class="lang-fr aia-legende" x="688" y="124" fill="var(--texte-second)">(information des</text>
+          <text class="lang-en aia-legende" x="688" y="124" fill="var(--texte-second)">(notice to individuals,</text>
+          <text class="lang-fr aia-legende" x="688" y="140" fill="var(--texte-second)">personnes, article 50)</text>
+          <text class="lang-en aia-legende" x="688" y="140" fill="var(--texte-second)">Article 50)</text>
+          <rect x="672" y="218" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="672" y="218" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="lang-fr aia-titre" x="688" y="248" fill="var(--texte)">Livrables</text>
+          <text class="lang-en aia-titre" x="688" y="248" fill="var(--texte)">Deliverables</text>
+          <text class="lang-fr aia-legende" x="688" y="270" fill="var(--texte-second)">(relus avant remise)</text>
+          <text class="lang-en aia-legende" x="688" y="270" fill="var(--texte-second)">(reviewed before hand-over)</text>
+          <rect x="216" y="218" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="216" y="218" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="lang-fr aia-titre" x="232" y="248" fill="var(--texte)">Vos cas d'usage</text>
+          <text class="lang-en aia-titre" x="232" y="248" fill="var(--texte)">Your use cases</text>
+          <text class="lang-fr aia-legende" x="232" y="270" fill="var(--texte-second)">(niveau de risque porté</text>
+          <text class="lang-en aia-legende" x="232" y="270" fill="var(--texte-second)">(risk level carried</text>
+          <text class="lang-fr aia-legende" x="232" y="286" fill="var(--texte-second)">au portefeuille)</text>
+          <text class="lang-en aia-legende" x="232" y="286" fill="var(--texte-second)">into the portfolio)</text>
+          <rect x="8" y="96" width="168" height="52" rx="26" fill="var(--c-encre)" stroke="none"/>
+          <text class="lang-fr aia-acteur" x="92" y="120" fill="var(--texte-sur-encre)" text-anchor="middle">Collaborateur</text>
+          <text class="lang-en aia-acteur" x="92" y="120" fill="var(--texte-sur-encre)" text-anchor="middle">Interviewed</text>
+          <text class="lang-fr aia-acteur" x="92" y="138" fill="var(--texte-sur-encre)" text-anchor="middle">interviewé</text>
+          <text class="lang-en aia-acteur" x="92" y="138" fill="var(--texte-sur-encre)" text-anchor="middle">employee</text>
+          <rect x="908" y="244" width="124" height="48" rx="24" fill="var(--c-encre)" stroke="none"/>
+          <text class="lang-fr aia-acteur" x="970" y="266" fill="var(--texte-sur-encre)" text-anchor="middle">Supervision</text>
+          <text class="lang-en aia-acteur" x="970" y="266" fill="var(--texte-sur-encre)" text-anchor="middle">Human</text>
+          <text class="lang-fr aia-acteur" x="970" y="282" fill="var(--texte-sur-encre)" text-anchor="middle">humaine</text>
+          <text class="lang-en aia-acteur" x="970" y="282" fill="var(--texte-sur-encre)" text-anchor="middle">oversight</text>
+          <path d="M180 122 L212 122" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#aia-fleche)"/>
+          <path d="M416 122 L440 122" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#aia-fleche)"/>
+          <path d="M644 122 L668 122" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#aia-fleche)"/>
+          <path d="M770 176 L770 214" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#aia-fleche)"/>
+          <path d="M666 268 L418 268" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#aia-fleche)"/>
+          <path d="M904 268 L876 268" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#aia-fleche)"/>
+        </svg>
+        <ol class="aia-schema__liste">
+          <li>
+            <strong><span class="lang-fr">Collaborateur interviewé</span><span class="lang-en">Interviewed employee</span></strong>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Système d'IA</span><span class="lang-en">AI system</span></strong>
+            <span class="lang-fr"> (entretien des collaborateurs)</span><span class="lang-en"> (employee interviews)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Niveau de risque</span><span class="lang-en">Risk level</span></strong>
+            <span class="lang-fr"> (risque limité)</span><span class="lang-en"> (limited risk)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Obligations</span><span class="lang-en">Obligations</span></strong>
+            <span class="lang-fr"> (information des personnes, article 50)</span><span class="lang-en"> (notice to individuals, Article 50)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Livrables</span><span class="lang-en">Deliverables</span></strong>
+            <span class="lang-fr"> (relus avant remise)</span><span class="lang-en"> (reviewed before hand-over)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Vos cas d'usage</span><span class="lang-en">Your use cases</span></strong>
+            <span class="lang-fr"> (niveau de risque porté au portefeuille)</span><span class="lang-en"> (risk level carried into the portfolio)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Supervision humaine</span><span class="lang-en">Human oversight</span></strong>
+          </li>
+        </ol>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--papier">
+    <div class="ps-contenu">
+      <div class="ps-entete">
+        <span class="ps-surtitre"><span class="lang-fr">En résumé</span><span class="lang-en">In brief</span></span>
+        <h2><span class="lang-fr">Six points sur l'application de l'AI Act à une mission</span><span class="lang-en">Six points on how the AI Act applies to an engagement</span></h2>
+      </div>
+      <div class="ps-grille">
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-balance"/></svg>
+            <h3 class="ps-t4"><span class="lang-fr">Règlement (UE) 2024/1689</span><span class="lang-en">Regulation (EU) 2024/1689</span></h3>
+            <p class="ps-texte"><span class="lang-fr">Il encadre la mise sur le marché et l'usage des systèmes d'intelligence artificielle, les classe par niveau de risque et attache des obligations à chaque niveau.</span><span class="lang-en">It governs how artificial intelligence systems are placed on the market and used, sorts them by level of risk and attaches obligations to each level.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-conversation"/></svg>
+            <h3 class="ps-t4"><span class="lang-fr">Information des personnes</span><span class="lang-en">Notice to individuals</span></h3>
+            <p class="ps-texte"><span class="lang-fr">Chaque collaborateur interviewé sait qu'il dialogue avec un système d'IA. L'information est donnée dans l'invitation, puis rappelée au début de l'échange.</span><span class="lang-en">Every interviewed employee knows they are talking to an AI system. The notice is given in the invitation, then repeated at the start of the conversation.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-cible"/></svg>
+            <h3 class="ps-t4"><span class="lang-fr">Risque limité</span><span class="lang-en">Limited risk</span></h3>
+            <p class="ps-texte"><span class="lang-fr">Aucune notation sociale, aucune identification biométrique, aucune décision automatisée à effet juridique. Ces limites sont contractuelles.</span><span class="lang-en">No social scoring, no biometric identification, no automated decision with legal effect. Those limits are contractual.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-equipe"/></svg>
+            <h3 class="ps-t4"><span class="lang-fr">Supervision humaine</span><span class="lang-en">Human oversight</span></h3>
+            <p class="ps-texte"><span class="lang-fr">L'IA collecte, structure et propose. Chaque livrable est revu par les consultants Prismia avant d'être remis au client.</span><span class="lang-en">The AI collects, structures and suggests. Every deliverable is reviewed by Prismia consultants before it reaches the client.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-opportunite"/></svg>
+            <h3 class="ps-t4"><span class="lang-fr">Vos cas d'usage</span><span class="lang-en">Your use cases</span></h3>
+            <p class="ps-texte"><span class="lang-fr">Chaque opportunité retenue porte son niveau de risque au sens de l'AI Act, pour que la priorisation tienne compte de la charge de conformité.</span><span class="lang-en">Each opportunity retained carries its AI Act risk level, so that prioritisation reflects the compliance burden.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-lecture"/></svg>
+            <h3 class="ps-t4"><span class="lang-fr">Littératie en IA</span><span class="lang-en">AI literacy</span></h3>
+            <p class="ps-texte"><span class="lang-fr">L'obligation de littératie en intelligence artificielle s'applique aux organisations qui déploient ces systèmes. La formation continue fait partie de l'offre pour cette raison.</span><span class="lang-en">The artificial intelligence literacy obligation applies to organisations deploying such systems. Continuous training is part of the offer for that reason.</span></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--encre ps-section--serre">
+    <div class="ps-contenu">
+      <ul class="aia-garanties">
+        <li>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+          <span class="ps-texte"><span class="lang-fr">Chaque collaborateur interviewé est informé qu'il dialogue avec un système d'IA.</span><span class="lang-en">Every interviewed employee is informed that they are talking to an AI system.</span></span>
+        </li>
+        <li>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+          <span class="ps-texte"><span class="lang-fr">Le système ne produit aucune décision relative à l'emploi, à la rémunération ou à la carrière.</span><span class="lang-en">The system produces no decision concerning employment, pay or career.</span></span>
+        </li>
+        <li>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+          <span class="ps-texte"><span class="lang-fr">Chaque livrable est revu par les consultants Prismia avant d'être remis au client.</span><span class="lang-en">Every deliverable is reviewed by Prismia consultants before it reaches the client.</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre ps-ban">
+    <div class="ps-contenu">
+      <div class="ps-ban__grille ps-ban__grille--seul">
+        <div class="ps-ban__texte">
+          <h2 class="ps-t1 ps-ban__titre"><span class="lang-fr">Chaque cas d'usage est classé avant d'être outillé</span><span class="lang-en">Every use case is classified before it is built</span></h2>
+          <a class="ps-bouton ps-bouton--principal ps-bouton--grand"
+             href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia"
+             target="_blank" rel="noopener noreferrer">
+            <span class="lang-fr">Demander une démonstration</span><span class="lang-en">Request a demo</span>
+            <span class="ps-invisible"><span class="lang-fr">, ouvre un nouvel onglet</span><span class="lang-en">, opens in a new tab</span></span>
+            <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer id="pied" class="ps-section ps-section--encre ps-section--serre">
+
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+
+  <div class="ps-contenu">
+
+    <div class="pied__grille">
+
+      <div class="pied__identite">
+        <a href="index.html" aria-label="Prismia">
+          <img class="pied__logo" src="assets/logos/prismia/vectoriel/logo_prismia_blanc.svg"
+               alt="Prismia" width="104" height="22" loading="lazy" decoding="async">
+        </a>
+        <p class="ps-petit">
+          <span class="lang-fr">Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</span><span class="lang-en">Prismia SRL, an AI consultancy based in Belgium: we map how a company actually works, then build the agents that take that work on.</span>
+        </p>
+        <address class="pied__coordonnees ps-mini">
+          <span><span class="lang-fr">Esplanade Simone Veil 1, 4000 Liège, Belgique</span><span class="lang-en">Esplanade Simone Veil 1, 4000 Liège, Belgium</span></span>
+          <span><span class="lang-fr">BCE et TVA BE 1037.102.719</span><span class="lang-en">Company and VAT number BE 1037.102.719</span></span>
+          <a class="pied__lien" href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a>
+        </address>
+        <a class="ps-lien" href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">
+          <span class="lang-fr">Prismia sur LinkedIn</span><span class="lang-en">Prismia on LinkedIn</span>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-fleche-sortante"/></svg>
+        </a>
+      </div>
+
+      <nav class="pied__colonne" aria-labelledby="pied-methode">
+        <p class="pied__titre" id="pied-methode"><span class="lang-fr">Méthode</span><span class="lang-en">Method</span></p>
+        <div class="pied__liens">
+          <a class="pied__lien" href="methode-entretiens.html"><span class="lang-fr">Mener les entretiens</span><span class="lang-en">Run the interviews</span></a>
+          <a class="pied__lien" href="methode-comprendre.html"><span class="lang-fr">Comprendre votre fonctionnement</span><span class="lang-en">Understand how the work runs</span></a>
+          <a class="pied__lien" href="methode-cible.html"><span class="lang-fr">Identifier les opportunités IA</span><span class="lang-en">Identify your AI opportunities</span></a>
+          <a class="pied__lien" href="methode-agents.html"><span class="lang-fr">Créer et déployer vos agents IA</span><span class="lang-en">Build and deploy your AI agents</span></a>
+          <a class="pied__lien" href="cas-usage.html"><span class="lang-fr">Cas d'usage par industrie</span><span class="lang-en">Use cases by industry</span></a>
+        </div>
+      </nav>
+
+
+      <nav class="pied__colonne" aria-labelledby="pied-entreprise">
+        <p class="pied__titre" id="pied-entreprise"><span class="lang-fr">Entreprise</span><span class="lang-en">Company</span></p>
+        <div class="pied__liens">
+          <a class="pied__lien" href="faq.html"><span class="lang-fr">Questions fréquentes</span><span class="lang-en">Frequently asked questions</span></a>
+          <a class="pied__lien" href="glossaire.html"><span class="lang-fr">Glossaire</span><span class="lang-en">Glossary</span></a>
+          <a class="pied__lien" href="partenariats.html"><span class="lang-fr">Partenariats</span><span class="lang-en">Partnerships</span></a>
+          <a class="pied__lien" href="presse.html"><span class="lang-fr">Presse</span><span class="lang-en">Press</span></a>
+          <a class="pied__lien" href="contact.html"><span class="lang-fr">Contact</span><span class="lang-en">Contact</span></a>
+        </div>
+      </nav>
+
+      <nav class="pied__colonne" aria-labelledby="pied-legal">
+        <p class="pied__titre" id="pied-legal"><span class="lang-fr">Confiance et légal</span><span class="lang-en">Trust and legal</span></p>
+        <div class="pied__liens">
+          <a class="pied__lien" href="conformite-rgpd.html"><span class="lang-fr">Conformité RGPD</span><span class="lang-en">GDPR compliance</span></a>
+          <a class="pied__lien" href="conformite-ai-act.html"><span class="lang-fr">Conformité AI Act</span><span class="lang-en">AI Act compliance</span></a>
+          <a class="pied__lien" href="conformite-souverainete.html"><span class="lang-fr">Souveraineté des données</span><span class="lang-en">Data sovereignty</span></a>
+          <a class="pied__lien" href="mentions-legales.html"><span class="lang-fr">Mentions légales</span><span class="lang-en">Legal notice</span></a>
+          <a class="pied__lien" href="confidentialite.html"><span class="lang-fr">Politique de confidentialité</span><span class="lang-en">Privacy policy</span></a>
+          <a class="pied__lien" href="cookies.html"><span class="lang-fr">Politique cookies</span><span class="lang-en">Cookie policy</span></a>
+          <a class="pied__lien" href="conditions-intervention.html"><span class="lang-fr">Conditions d'intervention</span><span class="lang-en">Terms of engagement</span></a>
+        </div>
+      </nav>
+
+    </div>
+
+    <div class="pied__bas">
+      <p class="ps-mini">
+        <span class="lang-fr">&copy; 2026 Prismia SRL. Tous droits réservés.</span><span class="lang-en">&copy; 2026 Prismia SRL. All rights reserved.</span>
+      </p>
+      <ul class="pied__conformite">
+        <li class="ps-pastille">
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-bouclier-coche"/></svg>
+          <span class="lang-fr">Accord de sous-traitance article 28</span><span class="lang-en">Article 28 processing agreement</span>
+        </li>
+        <li class="ps-pastille">
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-balance"/></svg>
+          <span class="lang-fr">Information des personnes, article 50</span><span class="lang-en">Article 50 notice to participants</span>
+        </li>
+        <li class="ps-pastille">
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-donnees"/></svg>
+          <span class="lang-fr">Données de mission stockées dans l'Union européenne</span><span class="lang-en">Engagement data stored in the European Union</span>
+        </li>
+      </ul>
+      <button class="ps-langue" type="button" aria-label="Switch to English">
+        <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-globe"/></svg>
+        <span data-langue-valeur>EN</span>
+      </button>
+    </div>
+
+  </div>
+
+</footer>
+
+</body>
+</html>

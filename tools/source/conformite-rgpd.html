@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RGPD · Prismia</title>
+<meta name="description" content="Le volet RGPD des missions Prismia : rôles, sous-traitants, durées de conservation, droits des personnes, accord de sous-traitance type.">
+
+<meta name="theme-color" content="#FAF9F7">
+<link rel="canonical" href="https://www.prismia.be/conformite-rgpd">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="RGPD · Prismia">
+<meta property="og:locale" content="fr_BE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:description" content="Le volet RGPD des missions Prismia : rôles, sous-traitants, durées de conservation, droits des personnes, accord de sous-traitance type.">
+<meta property="og:url" content="https://www.prismia.be/conformite-rgpd">
+<meta property="og:image" content="https://www.prismia.be/assets/social/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prismia, cabinet de diagnostic et de déploiement de l'intelligence artificielle.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RGPD · Prismia">
+<meta name="twitter:description" content="Le volet RGPD des missions Prismia : rôles, sous-traitants, durées de conservation, droits des personnes, accord de sous-traitance type.">
+<meta name="twitter:image" content="https://www.prismia.be/assets/social/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="assets/langue.js?v=20260921093905"></script>
+<link rel="preload" href="assets/fonts/Inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Inter-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Newsreader-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/design-system.css?v=20260921093905">
+<script defer src="assets/base.js?v=20260921093905"></script>
+</head>
+<body>
+
+<a class="ps-saut" href="#contenu">
+  <span class="lang-fr">Aller au contenu</span><span class="lang-en">Skip to content</span>
+</a>
+
+<nav id="navigation" class="ps-nav" aria-label="Navigation principale">
+  <div class="ps-contenu ps-nav__interieur">
+
+    <a href="index.html" class="ps-rangee" style="gap:var(--e-3)" aria-label="Prismia">
+      <img src="assets/logos/prismia/vectoriel/marque_prismia_violet.svg" alt="" width="26" height="22" decoding="async"><span class="ps-logo__mot">Prismia</span>
+    </a>
+
+    <div class="ps-nav__liens">
+
+      <div class="ps-nav__item" data-menu>
+        <button class="ps-nav__lien" aria-expanded="false" aria-controls="menu-methode" type="button">
+          <span class="lang-fr">Méthode</span><span class="lang-en">Method</span>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-chevron-bas"/></svg>
+        </button>
+        <div class="ps-menu" id="menu-methode" hidden>
+          <a class="ps-menu__item" href="methode-entretiens.html">
+            <strong><span class="lang-fr">Mener les entretiens</span><span class="lang-en">Run the interviews</span></strong>
+            <span><span class="lang-fr">Note de cadrage, lien d'entretien nominatif par collaborateur, relevé des tâches et des blocages</span><span class="lang-en">Scoping note, one named interview link per employee, record of tasks and blocking points</span></span>
+          </a>
+          <a class="ps-menu__item" href="methode-comprendre.html">
+            <strong><span class="lang-fr">Comprendre votre fonctionnement</span><span class="lang-en">Understand how the work runs</span></strong>
+            <span><span class="lang-fr">Cartographie des processus, cartographie du système d'information, maturité des données</span><span class="lang-en">Process mapping, information system map, data maturity</span></span>
+          </a>
+          <a class="ps-menu__item" href="methode-cible.html">
+            <strong><span class="lang-fr">Identifier les opportunités IA</span><span class="lang-en">Identify your AI opportunities</span></strong>
+            <span><span class="lang-fr">Portefeuille d'opportunités chiffrées, matrice impact/effort, feuille de route</span><span class="lang-en">Costed opportunity portfolio, impact/effort matrix, roadmap</span></span>
+          </a>
+          <a class="ps-menu__item" href="methode-agents.html">
+            <strong><span class="lang-fr">Créer et déployer vos agents IA</span><span class="lang-en">Build and deploy your AI agents</span></strong>
+            <span><span class="lang-fr">Cahier des charges, arbitrage build ou buy, agents en production</span><span class="lang-en">Specifications, build or buy call, agents in production</span></span>
+          </a>
+        </div>
+      </div>
+            <a class="ps-nav__lien" href="cas-usage.html"><span class="lang-fr">Cas d'usage</span><span class="lang-en">Use cases</span></a>
+
+      <div class="ps-nav__item" data-menu>
+        <button class="ps-nav__lien" aria-expanded="false" aria-controls="menu-secteurs" type="button">
+          <span class="lang-fr">Secteurs</span><span class="lang-en">Sectors</span>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-chevron-bas"/></svg>
+        </button>
+        <div class="ps-menu" id="menu-secteurs" hidden>
+          <a class="ps-menu__item" href="secteur-industrie-energie.html">
+            <strong><span class="lang-fr">Industrie, énergie et construction</span><span class="lang-en">Industry, energy and construction</span></strong>
+            </a>
+          <a class="ps-menu__item" href="secteur-conseil-services.html">
+            <strong><span class="lang-fr">Conseil et services aux entreprises</span><span class="lang-en">Consulting and business services</span></strong>
+            </a>
+          <a class="ps-menu__item" href="secteur-commerce-logistique.html">
+            <strong><span class="lang-fr">Commerce, distribution et logistique</span><span class="lang-en">Retail, distribution and logistics</span></strong>
+            </a>
+          <a class="ps-menu__item" href="secteur-finance-assurance.html">
+            <strong><span class="lang-fr">Finance et assurance</span><span class="lang-en">Finance and insurance</span></strong>
+            </a>
+          <a class="ps-menu__item" href="secteur-sante-formation.html">
+            <strong><span class="lang-fr">Santé, formation et économie sociale</span><span class="lang-en">Health, education and social economy</span></strong>
+            </a>
+          <a class="ps-menu__item" href="secteur-technologie.html">
+            <strong><span class="lang-fr">Technologie et logiciel</span><span class="lang-en">Technology and software</span></strong>
+            </a>
+        </div>
+      </div>
+      <a class="ps-nav__lien" href="cas-clients.html"><span class="lang-fr">Cas clients</span><span class="lang-en">Client stories</span></a>
+      <button class="ps-langue" type="button" aria-label="Switch to English">
+        <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-globe"/></svg>
+        <span data-langue-valeur>EN</span>
+      </button>
+    </div>
+
+    <div class="ps-rangee" style="gap:var(--e-3)">
+      <button class="ps-langue" type="button" aria-label="Switch to English">
+        <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-globe"/></svg>
+        <span data-langue-valeur>EN</span>
+      </button>
+      <a class="ps-bouton ps-bouton--principal"
+         href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia"
+         target="_blank" rel="noopener">
+        <span class="ps-seul-large"><span class="lang-fr">Obtenir une démonstration</span><span class="lang-en">Get a demo</span></span>
+        <span class="ps-seul-etroit"><span class="lang-fr">Démo</span><span class="lang-en">Demo</span></span>
+        <span class="ps-bouton__pastille" aria-hidden="true">
+          <svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg>
+        </span>
+      </a>
+      <button class="ps-bouton ps-bouton--discret" data-burger type="button" aria-expanded="false" aria-label="Menu">
+        <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-menu"/></svg>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<main id="contenu">
+<div id="conf-rgpd">
+
+<style>
+#conf-rgpd .rgpd-hero{align-items:center;}
+#conf-rgpd .rgpd-hero__texte{--mesure:46ch;}
+#conf-rgpd .rgpd-hero__vue{min-inline-size:0;}
+#conf-rgpd .ps-pile > .ps-entete + *{margin-block-start:0;}
+@media (max-width:1279px){
+  #conf-rgpd .rgpd-hero > .ps-col-6{grid-column:span 12;}
+  #conf-rgpd .rgpd-hero__vue{order:-1;}
+  #conf-rgpd .rgpd-hero__vue > .rgpd-etoile{max-inline-size:720px;margin-inline:auto;}
+}
+@media (max-width:767px){
+  #conf-rgpd .rgpd-hero__vue{order:0;}
+  #conf-rgpd .rgpd-hero__vue > .rgpd-etoile{max-inline-size:none;}
+}
+
+#conf-rgpd .rgpd-article{border-block-start:1px solid var(--filet);padding-block-start:var(--e-8);}
+/* Rythme vertical de l'article. Le numéro reste collé à son titre, le texte
+   s'en détache, un tableau de définitions et un encadré prennent plus d'air. */
+#conf-rgpd .rgpd-article{gap:var(--e-2);}
+#conf-rgpd .rgpd-article > h2{margin-block-start:0;}
+#conf-rgpd .rgpd-article > p{margin-block-start:var(--e-3);}
+#conf-rgpd .rgpd-article > dl,#conf-rgpd .rgpd-article > div{margin-block-start:var(--e-5);}
+#conf-rgpd .rgpd-article > dl + p,#conf-rgpd .rgpd-article > div + p{margin-block-start:var(--e-5);}
+
+#conf-rgpd .ps-paire{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--e-8) var(--e-10);align-items:start;
+}
+#conf-rgpd .ps-paire > div{border-block-start:1px solid var(--filet);padding-block-start:var(--e-5);}
+@media (max-width:860px){
+  #conf-rgpd .ps-paire{grid-template-columns:1fr;gap:var(--e-6);}
+}
+
+#conf-rgpd .rgpd-note{border-inline-start:3px solid var(--accent);padding-inline-start:var(--e-5);}
+
+#conf-rgpd .rgpd-schema{margin:0;display:flex;flex-direction:column;gap:var(--e-4);}
+#conf-rgpd .rgpd-schema__dessin{inline-size:100%;block-size:auto;display:block;}
+#conf-rgpd .rgpd-schema__dessin text{
+  font-family:var(--f-texte);font-size:13px;font-weight:var(--g-appui);
+}
+#conf-rgpd .rgpd-schema__dessin text.rgpd-noyau{font-size:13px;}
+#conf-rgpd .rgpd-schema__dessin text.rgpd-acteur{font-size:12px;}
+#conf-rgpd .rgpd-archi__dessin text.rgpd-legende{font-size:11px;font-weight:var(--g-normal);}
+#conf-rgpd .rgpd-etoile__dessin text.rgpd-legende{font-size:12px;font-weight:var(--g-normal);}
+#conf-rgpd .rgpd-schema__dessin text.rgpd-cadre{
+  font-family:var(--f-mono);font-size:12px;font-weight:var(--g-normal);letter-spacing:.12em;
+}
+#conf-rgpd .rgpd-schema__liste{display:none;}
+#conf-rgpd .rgpd-schema__liste li{
+  border:1px solid var(--filet);border-inline-start:4px solid var(--accent);
+  border-radius:var(--r-sm);background:var(--fond-surface);
+  padding:var(--e-4);font-size:var(--fs-petit);line-height:var(--lh-serre);
+  color:var(--texte-second);
+}
+#conf-rgpd .rgpd-schema__liste li strong{color:var(--texte);}
+@media (max-width:1023px){
+  #conf-rgpd .rgpd-archi__dessin{display:none;}
+  #conf-rgpd .rgpd-archi .rgpd-schema__liste{
+    display:flex;flex-direction:column;gap:var(--e-3);
+    list-style:none;margin:0;padding:0;
+  }
+}
+@media (max-width:767px){
+  #conf-rgpd .rgpd-etoile__dessin{display:none;}
+  #conf-rgpd .rgpd-etoile .rgpd-schema__liste{
+    display:flex;flex-direction:column;gap:var(--e-3);
+    list-style:none;margin:0;padding:0;
+  }
+}
+
+#conf-rgpd .rgpd-garanties{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--e-6) var(--e-10);
+}
+#conf-rgpd .rgpd-garanties li{display:flex;gap:var(--e-3);align-items:flex-start;}
+@media (max-width:860px){
+  #conf-rgpd .rgpd-garanties{grid-template-columns:1fr;}
+}
+</style>
+
+
+  <section class="ps-section ps-section--lavande ps-section--plein-ecran">
+    <div class="ps-contenu">
+      <div class="ps-grille rgpd-hero">
+        <div class="ps-col-6 ps-pile rgpd-hero__texte">
+          <div class="ps-entete">
+            <span class="ps-surtitre"><span class="lang-fr">Conformité · volet 1 sur 3</span><span class="lang-en">Compliance · panel 1 of 3</span></span>
+            <h1><span class="lang-fr">Le client décide, Prismia SRL exécute.</span><span class="lang-en">The client decides, Prismia SRL carries out.</span></h1>
+            <p class="ps-chapeau">
+              <span class="lang-fr">Pendant une mission, les données appartiennent au client et ne servent qu'à la mission.</span><span class="lang-en">During an engagement, the data belongs to the client and serves the engagement only.</span>
+            </p>
+          </div>
+          <ul class="ps-rangee">
+            <li class="ps-pastille ps-pastille--accent">
+              <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+              <span><span class="lang-fr">Règlement (UE) 2016/679</span><span class="lang-en">Regulation (EU) 2016/679</span></span>
+            </li>
+            <li class="ps-pastille ps-pastille--accent">
+              <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+              <span><span class="lang-fr">Sous-traitant, article 28</span><span class="lang-en">Processor, Article 28</span></span>
+            </li>
+            <li class="ps-pastille ps-pastille--accent">
+              <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+              <span><span class="lang-fr">Accord de sous-traitance type sur demande</span><span class="lang-en">Standard processing agreement on request</span></span>
+            </li>
+          </ul>
+          <p class="ps-mini">
+            <span class="lang-fr">Dernière mise à jour : 20 septembre 2026</span><span class="lang-en">Last updated: 20 September 2026</span>
+          </p>
+        </div>
+        <div class="ps-col-6 rgpd-hero__vue">
+      <figure class="rgpd-schema rgpd-etoile">
+        <svg class="rgpd-schema__dessin rgpd-etoile__dessin" viewBox="0 0 660 460" role="img" aria-labelledby="rgpd-etoile-t rgpd-etoile-d">
+          <title id="rgpd-etoile-t">Les cinq responsabilités attachées à une donnée de mission : l'accès, la durée de conservation, ce qui est signé, qui la reçoit, et les droits des personnes.</title>
+          <desc id="rgpd-etoile-d">Un noyau nommé Données de mission, relié en pointillés à cinq blocs : Qui y accède, Combien de temps, Ce qui est signé, Qui les reçoit, Droits des personnes.</desc>
+          <line x1="281" y1="202" x2="160" y2="108" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="379" y1="202" x2="500" y2="108" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="268" y1="240" x2="224" y2="240" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="392" y1="240" x2="436" y2="240" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="330" y1="302" x2="330" y2="372" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <circle cx="330" cy="240" r="62" fill="var(--fond-lavande-fort)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text class="lang-fr rgpd-noyau" x="330" y="235" fill="var(--texte)" text-anchor="middle">Données</text>
+          <text class="lang-en rgpd-noyau" x="330" y="235" fill="var(--texte)" text-anchor="middle">Engagement</text>
+          <text class="lang-fr rgpd-noyau" x="330" y="253" fill="var(--texte)" text-anchor="middle">de mission</text>
+          <text class="lang-en rgpd-noyau" x="330" y="253" fill="var(--texte)" text-anchor="middle">data</text>
+          <rect x="14" y="44" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="lang-fr rgpd-titre" x="28" y="70" fill="var(--texte)">Qui y accède</text>
+          <text class="lang-en rgpd-titre" x="28" y="70" fill="var(--texte)">Who reaches it</text>
+          <text class="lang-fr rgpd-legende" x="28" y="90" fill="var(--texte-second)">(personnes habilitées)</text>
+          <text class="lang-en rgpd-legende" x="28" y="90" fill="var(--texte-second)">(authorised people)</text>
+          <rect x="436" y="44" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="lang-fr rgpd-titre" x="450" y="70" fill="var(--texte)">Combien de temps</text>
+          <text class="lang-en rgpd-titre" x="450" y="70" fill="var(--texte)">How long it lives</text>
+          <text class="lang-fr rgpd-legende" x="450" y="90" fill="var(--texte-second)">(30 jours, puis les sauvegardes)</text>
+          <text class="lang-en rgpd-legende" x="450" y="90" fill="var(--texte-second)">(30 days, then backup purge)</text>
+          <rect x="14" y="208" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="lang-fr rgpd-titre" x="28" y="234" fill="var(--texte)">Ce qui est signé</text>
+          <text class="lang-en rgpd-titre" x="28" y="234" fill="var(--texte)">What is signed</text>
+          <text class="lang-fr rgpd-legende" x="28" y="254" fill="var(--texte-second)">(article 28 du RGPD)</text>
+          <text class="lang-en rgpd-legende" x="28" y="254" fill="var(--texte-second)">(Article 28 GDPR)</text>
+          <rect x="436" y="208" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="lang-fr rgpd-titre" x="450" y="234" fill="var(--texte)">Qui les reçoit</text>
+          <text class="lang-en rgpd-titre" x="450" y="234" fill="var(--texte)">Who receives it</text>
+          <text class="lang-fr rgpd-legende" x="450" y="254" fill="var(--texte-second)">(sous-traitants listés)</text>
+          <text class="lang-en rgpd-legende" x="450" y="254" fill="var(--texte-second)">(listed sub-processors)</text>
+          <rect x="225" y="372" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="lang-fr rgpd-titre" x="239" y="398" fill="var(--texte)">Droits des personnes</text>
+          <text class="lang-en rgpd-titre" x="239" y="398" fill="var(--texte)">Rights of individuals</text>
+          <text class="lang-fr rgpd-legende" x="239" y="418" fill="var(--texte-second)">(articles 15 à 22)</text>
+          <text class="lang-en rgpd-legende" x="239" y="418" fill="var(--texte-second)">(Articles 15 to 22)</text>
+          <circle cx="220" cy="155" r="3" fill="var(--accent)" stroke="none"/>
+          <circle cx="440" cy="155" r="3" fill="var(--accent)" stroke="none"/>
+          <circle cx="246" cy="240" r="3" fill="var(--accent)" stroke="none"/>
+          <circle cx="414" cy="240" r="3" fill="var(--accent)" stroke="none"/>
+          <circle cx="330" cy="337" r="3" fill="var(--accent)" stroke="none"/>
+        </svg>
+        <ul class="rgpd-schema__liste">
+          <li>
+            <strong><span class="lang-fr">Données de mission</span><span class="lang-en">Engagement data</span></strong>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Qui y accède</span><span class="lang-en">Who reaches it</span></strong>
+            <span class="lang-fr"> (personnes habilitées)</span><span class="lang-en"> (authorised people)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Combien de temps</span><span class="lang-en">How long it lives</span></strong>
+            <span class="lang-fr"> (30 jours, puis purge des sauvegardes)</span><span class="lang-en"> (30 days, then backup purge)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Ce qui est signé</span><span class="lang-en">What is signed</span></strong>
+            <span class="lang-fr"> (article 28 du RGPD)</span><span class="lang-en"> (Article 28 GDPR)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Qui les reçoit</span><span class="lang-en">Who receives it</span></strong>
+            <span class="lang-fr"> (sous-traitants listés)</span><span class="lang-en"> (listed sub-processors)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Droits des personnes</span><span class="lang-en">Rights of individuals</span></strong>
+            <span class="lang-fr"> (articles 15 à 22)</span><span class="lang-en"> (Articles 15 to 22)</span>
+          </li>
+        </ul>
+      </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--blanc">
+    <div class="ps-contenu ps-contenu--medium ps-pile ps-pile--bloc">
+
+      <nav class="ps-carte ps-carte--creme ps-carte--compacte" aria-labelledby="sommaire-titre">
+        <h2 class="ps-t5" id="sommaire-titre"><span class="lang-fr">Sommaire</span><span class="lang-en">Contents</span></h2>
+        <ol class="ps-grille">
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#roles">01&#160;· <span class="lang-fr">Qui est responsable, qui est sous-traitant</span><span class="lang-en">Who is controller, who is processor</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#traitements">02&#160;· <span class="lang-fr">Ce que Prismia traite pendant une mission</span><span class="lang-en">What Prismia processes during an engagement</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#sous-traitants">03&#160;· <span class="lang-fr">Les sous-traitants ultérieurs</span><span class="lang-en">Sub-processors</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#durees">04&#160;· <span class="lang-fr">Durées de conservation et suppression</span><span class="lang-en">Retention periods and deletion</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#droits">05&#160;· <span class="lang-fr">Les droits des personnes</span><span class="lang-en">Rights of data subjects</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#securite">06&#160;· <span class="lang-fr">Sécurité technique</span><span class="lang-en">Technical security</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#site">07&#160;· <span class="lang-fr">Ce que ce site collecte</span><span class="lang-en">What this website collects</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#dpa">08&#160;· <span class="lang-fr">L'accord de sous-traitance type</span><span class="lang-en">The standard processing agreement</span></a></li>
+        </ol>
+      </nav>
+
+      <article class="ps-pile rgpd-article" id="roles">
+        <span class="ps-surtitre">01</span>
+        <h2 class="ps-t3"><span class="lang-fr">Qui est responsable, qui est sous-traitant</span><span class="lang-en">Who is controller, who is processor</span></h2>
+        <p class="ps-texte">
+          <span class="lang-fr">Pour les traitements liés à une mission de conseil, l'entretien des collaborateurs compris, le client agit en qualité de responsable de traitement et Prismia en qualité de sous-traitant au sens de l'article 28 du Règlement (UE) 2016/679.</span><span class="lang-en">For processing carried out during a consulting engagement, including employee interviews, the client acts as data controller and Prismia acts as processor within the meaning of Article 28 of Regulation (EU) 2016/679.</span>
+        </p>
+        <p class="ps-texte">
+          <span class="lang-fr">Concrètement, cela veut dire trois choses. Prismia traite les données uniquement sur instructions documentées du client. Prismia tient un registre de ces traitements. Prismia ne traite jamais ces données pour ses propres finalités, ne les cède pas, ne les loue pas et ne les commercialise pas.</span><span class="lang-en">In practice, that means three things. Prismia processes data only on the client's documented instructions. Prismia keeps a record of that processing. Prismia never processes the data for its own purposes, and does not sell, rent or otherwise commercialise it.</span>
+        </p>
+        <p class="ps-texte">
+          <span class="lang-fr">Prismia conserve la libre utilisation des méthodes, des techniques et de l'expérience professionnelle acquises au cours d'une mission. Cette réserve de savoir-faire exclut toute information confidentielle du client, toute donnée à caractère personnel, tout élément permettant de réidentifier une personne, toute information d'affaires et toute mention du nom du client.</span><span class="lang-en">Prismia retains the free use of the methods, techniques and professional experience acquired during an engagement. That know-how reservation excludes all confidential client information, all personal data, anything that would allow a person to be re-identified, all business information and any mention of the client's name.</span>
+        </p>
+      </article>
+
+      <article class="ps-pile rgpd-article" id="traitements">
+        <span class="ps-surtitre">02</span>
+        <h2 class="ps-t3"><span class="lang-fr">Ce que Prismia traite pendant une mission</span><span class="lang-en">What Prismia processes during an engagement</span></h2>
+        <p class="ps-texte">
+          <span class="lang-fr">Le diagnostic repose sur des entretiens conduits avec les collaborateurs du périmètre. Les données traitées sont celles de ces entretiens : identité professionnelle de la personne, description des processus, des tâches et des outils qu'elle utilise.</span><span class="lang-en">The diagnostic is built on interviews with the employees in scope. The data processed is the data from those interviews: the person's professional identity, and a description of the processes, tasks and tools they work with.</span>
+        </p>
+        <p class="ps-texte">
+          <span class="lang-fr">Seules les données nécessaires à la mission sont traitées. Rien n'est collecté au motif que cela pourrait servir plus tard.</span><span class="lang-en">Only the data the engagement requires is processed. Nothing is collected on the grounds that it might come in handy later.</span>
+        </p>
+        <p class="ps-texte">
+          <span class="lang-fr">Deux garde-fous encadrent ce traitement, et ils sont contractuels, pas déclaratifs.</span><span class="lang-en">Two safeguards frame that processing, and they are contractual rather than declarative.</span>
+        </p>
+        <dl class="ps-paire">
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span class="lang-fr">Accès restreint</span><span class="lang-en">Restricted access</span></dt>
+            <dd class="ps-texte"><span class="lang-fr">Seules les personnes autorisées, soumises à une obligation de confidentialité, accèdent aux données d'entretien. Les données sont séparées d'un client à l'autre, avec un contrôle de propriété à chaque accès.</span><span class="lang-en">Only authorised people, bound by a duty of confidentiality, can reach interview data. Data is separated from one client to the next, with an ownership check on every access.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span class="lang-fr">Jamais d'évaluation individuelle</span><span class="lang-en">Never individual assessment</span></dt>
+            <dd class="ps-texte"><span class="lang-fr">Utiliser la plateforme, les données d'entretien ou les livrables pour évaluer la performance d'un collaborateur, fonder une décision relative à l'emploi ou surveiller quelqu'un est interdit. La restitution se fait au niveau des processus et des équipes, jamais au niveau d'une personne.</span><span class="lang-en">Using the platform, the interview data or the deliverables to assess an employee's performance, ground an employment decision or monitor anyone is prohibited. Findings are reported at the level of processes and teams, never at the level of an individual.</span></dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="ps-pile rgpd-article" id="sous-traitants">
+        <span class="ps-surtitre">03</span>
+        <h2 class="ps-t3"><span class="lang-fr">Les sous-traitants ultérieurs</span><span class="lang-en">Sub-processors</span></h2>
+        <p class="ps-texte">
+          <span class="lang-fr">Prismia impose à ses sous-traitants ultérieurs les mêmes obligations que celles qu'elle accepte du client. La liste est courte, et elle figure dans l'accord de sous-traitance remis avant la signature. Les entités contractantes et les pièces justificatives correspondantes sont communiquées à première demande.</span><span class="lang-en">Prismia imposes on its sub-processors the same obligations it accepts from the client. The list is short, and it is set out in the processing agreement handed over before signature. The contracting entities and the supporting documents are provided on first request.</span>
+        </p>
+        <dl class="ps-paire">
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5">OVHcloud</dt>
+            <dd class="ps-texte"><span class="lang-fr">Hébergement des données de mission, sur une infrastructure localisée en France, répartie sur deux datacenters distincts pour la production et pour les sauvegardes. OVHcloud est certifié ISO/IEC 27001, ISO/IEC 27701, ISO/IEC 27017 et ISO/IEC 27018. Ces certifications sont celles de l'hébergeur, et non de Prismia.</span><span class="lang-en">Hosting of engagement data, on infrastructure located in France, spread across two separate datacentres, one for production and one for backups. OVHcloud is certified to ISO/IEC 27001, ISO/IEC 27701, ISO/IEC 27017 and ISO/IEC 27018. Those certifications belong to the hosting provider, not to Prismia.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span class="lang-fr">Deux fournisseurs de modèles de langage</span><span class="lang-en">Two language model providers</span></dt>
+            <dd class="ps-texte"><span class="lang-fr">L'un conduit l'entretien conversationnel, l'autre analyse et structure les contenus recueillis. Leurs traitements sont exécutés sur leur propre infrastructure, hors de l'Union européenne. Ces transmissions sont des transferts au sens du chapitre V du RGPD, encadrés par les clauses contractuelles types de la décision d'exécution (UE) 2021/914, dans le module applicable entre sous-traitant et sous-traitant ultérieur. Leurs conditions contractuelles excluent expressément l'utilisation des données transmises aux fins d'entraînement, de ré-entraînement, d'affinage ou d'amélioration de leurs modèles, et la transmission comme la conservation des requêtes sont limitées à ce qui est nécessaire au fonctionnement du service. Leurs noms figurent dans l'accord de sous-traitance remis au client avant la signature.</span><span class="lang-en">One conducts the conversational interview, the other analyses and structures the content collected. Their processing runs on their own infrastructure, outside the European Union. Those transmissions are transfers within the meaning of Chapter V of the GDPR, framed by the standard contractual clauses of Implementing Decision (EU) 2021/914, in the module that applies between a processor and a sub-processor. Their contractual terms expressly exclude any use of the data sent to them to train, retrain, fine-tune or improve their models, and both the transmission and the retention of requests are limited to what running the service requires. Their names are set out in the processing agreement handed to the client before signature.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5">Cal.com</dt>
+            <dd class="ps-texte"><span class="lang-fr">Ce prestataire relève du site, et non d'une mission. Planification des rendez-vous commerciaux, et rien d'autre. Ce prestataire n'accède à aucune donnée de mission.</span><span class="lang-en">This provider belongs to the website, not to an engagement. Scheduling of sales meetings, and nothing else. That provider has access to no engagement data.</span></dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="ps-pile rgpd-article" id="durees">
+        <span class="ps-surtitre">04</span>
+        <h2 class="ps-t3"><span class="lang-fr">Durées de conservation et suppression</span><span class="lang-en">Retention periods and deletion</span></h2>
+        <dl class="ps-paire">
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span class="lang-fr">Données de mission</span><span class="lang-en">Engagement data</span></dt>
+            <dd class="ps-texte"><span class="lang-fr">Les données et les livrables sont restitués dans un format structuré et exploitable, puis les données sont supprimées dans un délai maximum de 30 jours à compter du terme du contrat, sauvegardes mensuelles comprises. Les copies présentes dans les sauvegardes quotidiennes sont purgées par rotation dans un délai maximum de 30 jours supplémentaires. Les journaux applicatifs sont conservés 12 mois glissants à des fins de sécurité et de traçabilité. La suppression donne lieu à la remise d'un certificat écrit de destruction.</span><span class="lang-en">Data and deliverables are returned in a structured, usable format, then the data is deleted within a maximum of 30 days from the end of the contract, monthly backups included. Copies held in the daily backups are purged by rotation within a maximum of 30 further days. Application logs are kept for a rolling 12 months for security and traceability. Once deletion is complete, a written certificate of destruction is issued.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span class="lang-fr">Échanges avec des prospects</span><span class="lang-en">Exchanges with prospects</span></dt>
+            <dd class="ps-texte"><span class="lang-fr">Conservés au plus 3 ans après votre dernier contact, puis supprimés ou anonymisés.</span><span class="lang-en">Kept for at most 3 years after your last contact, then deleted or anonymised.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span class="lang-fr">Relation contractuelle et documents comptables</span><span class="lang-en">Contractual relationship and accounting records</span></dt>
+            <dd class="ps-texte"><span class="lang-fr">Conservés pendant la durée du contrat, puis dix ans à compter de la fin de la relation, conformément aux obligations comptables et fiscales belges.</span><span class="lang-en">Kept for the duration of the contract, then ten years from the end of the relationship, in accordance with Belgian accounting and tax obligations.</span></dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="ps-pile rgpd-article" id="droits">
+        <span class="ps-surtitre">05</span>
+        <h2 class="ps-t3"><span class="lang-fr">Les droits des personnes</span><span class="lang-en">Rights of data subjects</span></h2>
+        <p class="ps-texte">
+          <span class="lang-fr">Les articles 15 à 22 du RGPD ouvrent un droit d'accès, de rectification, d'effacement, de limitation du traitement, de portabilité et d'opposition.</span><span class="lang-en">Articles 15 to 22 of the GDPR give a right of access, rectification, erasure, restriction of processing, portability and objection.</span>
+        </p>
+        <p class="ps-texte">
+          <span class="lang-fr">Sur une mission, ces demandes s'adressent au client, qui est responsable de traitement. Prismia l'assiste sous 10 jours ouvrés et exporte les données concernées dans un format structuré et lisible par machine.</span><span class="lang-en">On an engagement, those requests go to the client, who is the data controller. Prismia assists within 10 business days and exports the data concerned in a structured, machine-readable format.</span>
+        </p>
+        <p class="ps-texte">
+          <span class="lang-fr">Pour les données que Prismia traite pour son propre compte, celles de ce site et des échanges commerciaux, écrivez à <a class="ps-lien ps-lien--sourd" href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a>. La réponse arrive dans les meilleurs délais et au plus tard dans un mois.</span><span class="lang-en">For the data Prismia processes on its own account, that of this website and of business exchanges, write to <a class="ps-lien ps-lien--sourd" href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a>. An answer comes as soon as possible, and within one month at the latest.</span>
+        </p>
+        <div class="rgpd-note">
+          <p class="ps-petit">
+            <span class="lang-fr">Une réclamation peut être introduite auprès de l'Autorité de protection des données, rue de la Presse 35, 1000 Bruxelles, <a class="ps-lien ps-lien--sourd" href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">autoriteprotectiondonnees.be</a>.</span><span class="lang-en">A complaint may be lodged with the Belgian Data Protection Authority, rue de la Presse 35, 1000 Brussels, <a class="ps-lien ps-lien--sourd" href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">autoriteprotectiondonnees.be</a>.</span>
+          </p>
+        </div>
+      </article>
+
+      <article class="ps-pile rgpd-article" id="securite">
+        <span class="ps-surtitre">06</span>
+        <h2 class="ps-t3"><span class="lang-fr">Sécurité technique</span><span class="lang-en">Technical security</span></h2>
+        <dl class="ps-paire">
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span class="lang-fr">Chiffrement</span><span class="lang-en">Encryption</span></dt>
+            <dd class="ps-texte"><span class="lang-fr">TLS 1.2 ou supérieur en transit, sauvegardes chiffrées au repos en AES-256.</span><span class="lang-en">TLS 1.2 or above in transit, backups encrypted at rest with AES-256.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span class="lang-fr">Comptes</span><span class="lang-en">Accounts</span></dt>
+            <dd class="ps-texte"><span class="lang-fr">Mots de passe hachés avec bcrypt.</span><span class="lang-en">Passwords hashed with bcrypt.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span class="lang-fr">Cloisonnement</span><span class="lang-en">Isolation</span></dt>
+            <dd class="ps-texte"><span class="lang-fr">Séparation des données entre clients, et séparation des environnements de développement, de préproduction et de production.</span><span class="lang-en">Separation of data between clients, and separation of the development, staging and production environments.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span class="lang-fr">Durcissement</span><span class="lang-en">Hardening</span></dt>
+            <dd class="ps-texte"><span class="lang-fr">Politique de sécurité du contenu et transport strict, posés par en-têtes HTTP.</span><span class="lang-en">Content security policy and strict transport security, set through HTTP headers.</span></dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="ps-pile rgpd-article" id="site">
+        <span class="ps-surtitre">07</span>
+        <h2 class="ps-t3"><span class="lang-fr">Ce que ce site collecte</span><span class="lang-en">What this website collects</span></h2>
+        <p class="ps-texte">
+          <span class="lang-fr">Consulter ce site ne demande aucun compte et ne dépose aucun cookie de suivi. Des données personnelles n'arrivent chez Prismia que si vous choisissez de prendre contact : prise de rendez-vous via Cal.com, ou email envoyé directement.</span><span class="lang-en">Browsing this website requires no account and sets no tracking cookies. Personal data reaches Prismia only if you choose to get in touch: a booking made through Cal.com, or an email sent directly.</span>
+        </p>
+        <p class="ps-texte">
+          <span class="lang-fr">Trois bases légales couvrent ces traitements : l'exécution de mesures précontractuelles prises à votre demande (art. 6.1.b), l'intérêt légitime de Prismia à développer son activité (art. 6.1.f), et l'obligation légale en matière de comptabilité et de facturation (art. 6.1.c).</span><span class="lang-en">Three legal bases cover that processing: performance of pre-contractual steps taken at your request (Art. 6(1)(b)), Prismia's legitimate interest in developing its business (Art. 6(1)(f)), and the legal obligation relating to accounting and invoicing (Art. 6(1)(c)).</span>
+        </p>
+        <p class="ps-texte">
+          <span class="lang-fr">Aucune donnée sensible n'est collectée par ce site, aucun profilage n'est réalisé, et rien n'est transmis à des tiers à des fins publicitaires. Cal.com peut traiter des données en dehors de l'Union européenne ; ce transfert est encadré par les garanties du chapitre V du RGPD. Les données de mission sont stockées dans l'Union européenne ; les traitements assistés par intelligence artificielle sont exécutés hors de l'Union, sous clauses contractuelles types, comme l'explique le volet souveraineté.</span><span class="lang-en">This website collects no special-category data, carries out no profiling, and shares nothing with third parties for advertising purposes. Cal.com may process data outside the European Union; that transfer is governed by the safeguards of Chapter V of the GDPR. Engagement data is stored within the European Union; processing assisted by artificial intelligence runs outside the Union, under standard contractual clauses, as the sovereignty panel explains.</span>
+        </p>
+        <p class="ps-texte">
+          <span class="lang-fr">Le détail complet, identité du responsable de traitement comprise, figure dans la <a class="ps-lien ps-lien--sourd" href="confidentialite.html">politique de confidentialité</a>.</span><span class="lang-en">The full detail, including the identity of the data controller, is in the <a class="ps-lien ps-lien--sourd" href="confidentialite.html">privacy policy</a>.</span>
+        </p>
+      </article>
+
+      <article class="ps-pile rgpd-article" id="dpa">
+        <span class="ps-surtitre">08</span>
+        <h2 class="ps-t3"><span class="lang-fr">L'accord de sous-traitance type</span><span class="lang-en">The standard processing agreement</span></h2>
+        <p class="ps-texte">
+          <span class="lang-fr">Un accord de traitement des données conforme à l'article 28 du RGPD est signé avant le démarrage de chaque mission. Il porte les engagements relatifs aux données de mission et les rend opposables pour votre périmètre. En cas de divergence avec cette page, c'est lui qui fait foi.</span><span class="lang-en">A data processing agreement compliant with Article 28 GDPR is signed before each engagement starts. It carries the commitments relating to engagement data and makes them enforceable for your own scope. If it differs from this page, the agreement prevails.</span>
+        </p>
+        <p class="ps-texte">
+          <span class="lang-fr">Le modèle est communiqué sur demande, avant toute signature, avec la liste complète des sous-traitants ultérieurs. Votre direction des systèmes d'information ou votre délégué à la protection des données peut le relire et demander des ajustements.</span><span class="lang-en">The template is provided on request, ahead of any signature, together with the full list of sub-processors. Your IT department or your data protection officer can review it and ask for adjustments.</span>
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--creme">
+    <div class="ps-contenu">
+      <div class="ps-entete">
+        <span class="ps-surtitre"><span class="lang-fr">Le cycle de vie de la donnée</span><span class="lang-en">The data life cycle</span></span>
+        <h2><span class="lang-fr">Ce qui est collecté, traité, restitué, conservé puis supprimé</span><span class="lang-en">What is collected, processed, reported back, retained and then deleted</span></h2>
+        <p class="ps-chapeau"><span class="lang-fr">Le client donne les instructions, Prismia les exécute et rend compte.</span><span class="lang-en">The client gives the instructions, Prismia carries them out and reports back.</span></p>
+      </div>
+      <figure class="rgpd-schema rgpd-archi">
+        <svg class="rgpd-schema__dessin rgpd-archi__dessin" viewBox="0 0 1040 400" role="img" aria-labelledby="rgpd-archi-t rgpd-archi-d">
+          <title id="rgpd-archi-t">Le cycle de vie d'une donnée de mission : collecte, traitement, restitution, conservation puis suppression.</title>
+          <desc id="rgpd-archi-d">Le responsable de traitement, c'est à dire le client, ouvre le cycle. La collecte se fait en entretien, le traitement suit ses instructions documentées, la restitution se fait au niveau des processus et des équipes, la conservation dure le temps du contrat, puis la suppression intervient sous 30 jours, la purge des sauvegardes quotidiennes prenant 30 jours de plus. Un flux en pointillé mène au sous-traitant ultérieur.</desc>
+          <defs>
+            <marker id="rgpd-fleche" viewBox="0 0 6 6" refX="5.5" refY="3" markerWidth="6" markerHeight="6" orient="auto">
+              <path fill="var(--c-taupe)" stroke="none" d="M0 0 L6 3 L0 6 z"/>
+            </marker>
+          </defs>
+          <rect x="192" y="20" width="700" height="344" rx="12" fill="var(--fond-lavande)" stroke="var(--filet-mauve)" stroke-width="1"/>
+          <text class="lang-fr rgpd-cadre" x="216" y="348" fill="var(--texte-second)">SOUS-TRAITANCE ARTICLE 28</text>
+          <text class="lang-en rgpd-cadre" x="216" y="348" fill="var(--texte-second)">ARTICLE 28 PROCESSING</text>
+          <rect x="216" y="72" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="216" y="72" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="lang-fr rgpd-titre" x="232" y="102" fill="var(--texte)">Collecte</text>
+          <text class="lang-en rgpd-titre" x="232" y="102" fill="var(--texte)">Collection</text>
+          <text class="lang-fr rgpd-legende" x="232" y="124" fill="var(--texte-second)">(entretiens du</text>
+          <text class="lang-en rgpd-legende" x="232" y="124" fill="var(--texte-second)">(interviews</text>
+          <text class="lang-fr rgpd-legende" x="232" y="140" fill="var(--texte-second)">périmètre)</text>
+          <text class="lang-en rgpd-legende" x="232" y="140" fill="var(--texte-second)">in scope)</text>
+          <rect x="444" y="72" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="444" y="72" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="lang-fr rgpd-titre" x="460" y="102" fill="var(--texte)">Traitement</text>
+          <text class="lang-en rgpd-titre" x="460" y="102" fill="var(--texte)">Processing</text>
+          <text class="lang-fr rgpd-legende" x="460" y="124" fill="var(--texte-second)">(sur instructions</text>
+          <text class="lang-en rgpd-legende" x="460" y="124" fill="var(--texte-second)">(on documented</text>
+          <text class="lang-fr rgpd-legende" x="460" y="140" fill="var(--texte-second)">documentées)</text>
+          <text class="lang-en rgpd-legende" x="460" y="140" fill="var(--texte-second)">instructions)</text>
+          <rect x="672" y="72" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="672" y="72" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="lang-fr rgpd-titre" x="688" y="102" fill="var(--texte)">Restitution</text>
+          <text class="lang-en rgpd-titre" x="688" y="102" fill="var(--texte)">Reporting back</text>
+          <text class="lang-fr rgpd-legende" x="688" y="124" fill="var(--texte-second)">(processus et équipes,</text>
+          <text class="lang-en rgpd-legende" x="688" y="124" fill="var(--texte-second)">(processes and teams,</text>
+          <text class="lang-fr rgpd-legende" x="688" y="140" fill="var(--texte-second)">jamais une personne)</text>
+          <text class="lang-en rgpd-legende" x="688" y="140" fill="var(--texte-second)">never a person)</text>
+          <rect x="672" y="218" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="672" y="218" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="lang-fr rgpd-titre" x="688" y="248" fill="var(--texte)">Conservation</text>
+          <text class="lang-en rgpd-titre" x="688" y="248" fill="var(--texte)">Retention</text>
+          <text class="lang-fr rgpd-legende" x="688" y="270" fill="var(--texte-second)">(durée du contrat)</text>
+          <text class="lang-en rgpd-legende" x="688" y="270" fill="var(--texte-second)">(for the contract's term)</text>
+          <rect x="216" y="218" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="216" y="218" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="lang-fr rgpd-titre" x="232" y="248" fill="var(--texte)">Suppression</text>
+          <text class="lang-en rgpd-titre" x="232" y="248" fill="var(--texte)">Deletion</text>
+          <text class="lang-fr rgpd-legende" x="232" y="270" fill="var(--texte-second)">(30 jours, certificat</text>
+          <text class="lang-en rgpd-legende" x="232" y="270" fill="var(--texte-second)">(30 days, certificate</text>
+          <text class="lang-fr rgpd-legende" x="232" y="286" fill="var(--texte-second)">de destruction)</text>
+          <text class="lang-en rgpd-legende" x="232" y="286" fill="var(--texte-second)">of destruction)</text>
+          <rect x="8" y="96" width="168" height="52" rx="26" fill="var(--c-encre)" stroke="none"/>
+          <text class="lang-fr rgpd-acteur" x="92" y="120" fill="var(--texte-sur-encre)" text-anchor="middle">Responsable</text>
+          <text class="lang-en rgpd-acteur" x="92" y="120" fill="var(--texte-sur-encre)" text-anchor="middle">Data</text>
+          <text class="lang-fr rgpd-acteur" x="92" y="138" fill="var(--texte-sur-encre)" text-anchor="middle">de traitement</text>
+          <text class="lang-en rgpd-acteur" x="92" y="138" fill="var(--texte-sur-encre)" text-anchor="middle">controller</text>
+          <rect x="908" y="244" width="124" height="48" rx="24" fill="var(--c-encre)" stroke="none"/>
+          <text class="lang-fr rgpd-acteur" x="970" y="266" fill="var(--texte-sur-encre)" text-anchor="middle">Sous-traitant</text>
+          <text class="lang-en rgpd-acteur" x="970" y="266" fill="var(--texte-sur-encre)" text-anchor="middle">Sub-</text>
+          <text class="lang-fr rgpd-acteur" x="970" y="282" fill="var(--texte-sur-encre)" text-anchor="middle">ultérieur</text>
+          <text class="lang-en rgpd-acteur" x="970" y="282" fill="var(--texte-sur-encre)" text-anchor="middle">processor</text>
+          <path d="M180 122 L212 122" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#rgpd-fleche)"/>
+          <path d="M416 122 L440 122" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#rgpd-fleche)"/>
+          <path d="M644 122 L668 122" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#rgpd-fleche)"/>
+          <path d="M770 176 L770 214" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#rgpd-fleche)"/>
+          <path d="M666 268 L418 268" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#rgpd-fleche)"/>
+          <path d="M872 268 L904 268" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#rgpd-fleche)"/>
+        </svg>
+        <ol class="rgpd-schema__liste">
+          <li>
+            <strong><span class="lang-fr">Responsable de traitement</span><span class="lang-en">Data controller</span></strong>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Collecte</span><span class="lang-en">Collection</span></strong>
+            <span class="lang-fr"> (entretiens du périmètre)</span><span class="lang-en"> (interviews in scope)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Traitement</span><span class="lang-en">Processing</span></strong>
+            <span class="lang-fr"> (sur instructions documentées)</span><span class="lang-en"> (on documented instructions)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Restitution</span><span class="lang-en">Reporting back</span></strong>
+            <span class="lang-fr"> (processus et équipes, jamais une personne)</span><span class="lang-en"> (processes and teams, never a person)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Conservation</span><span class="lang-en">Retention</span></strong>
+            <span class="lang-fr"> (durée du contrat)</span><span class="lang-en"> (for the contract's term)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Suppression</span><span class="lang-en">Deletion</span></strong>
+            <span class="lang-fr"> (30 jours, certificat de destruction)</span><span class="lang-en"> (30 days, certificate of destruction)</span>
+          </li>
+          <li>
+            <strong><span class="lang-fr">Sous-traitant ultérieur</span><span class="lang-en">Sub- processor</span></strong>
+          </li>
+        </ol>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--papier">
+    <div class="ps-contenu">
+      <div class="ps-entete">
+        <span class="ps-surtitre"><span class="lang-fr">En résumé</span><span class="lang-en">In brief</span></span>
+        <h2><span class="lang-fr">Six points sur le traitement des données de mission</span><span class="lang-en">Six points on the processing of engagement data</span></h2>
+      </div>
+      <div class="ps-grille">
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-balance"/></svg>
+            <h3 class="ps-t4"><span class="lang-fr">Sous-traitant, article 28</span><span class="lang-en">Processor, Article 28</span></h3>
+            <p class="ps-texte"><span class="lang-fr">Le client agit en qualité de responsable de traitement et Prismia en qualité de sous-traitant, au sens du Règlement (UE) 2016/679.</span><span class="lang-en">The client acts as data controller and Prismia acts as processor, within the meaning of Regulation (EU) 2016/679.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-conversation"/></svg>
+            <h3 class="ps-t4"><span class="lang-fr">Ce qui est traité</span><span class="lang-en">What is processed</span></h3>
+            <p class="ps-texte"><span class="lang-fr">L'identité professionnelle de la personne interviewée et la description des processus, des tâches et des outils qu'elle utilise. Rien de plus.</span><span class="lang-en">The interviewed person's professional identity and a description of the processes, tasks and tools they work with. Nothing more.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-equipe"/></svg>
+            <h3 class="ps-t4"><span class="lang-fr">Aucune évaluation individuelle</span><span class="lang-en">No individual assessment</span></h3>
+            <p class="ps-texte"><span class="lang-fr">La restitution se fait au niveau des processus et des équipes. Employer les données d'entretien pour évaluer un collaborateur est contractuellement interdit.</span><span class="lang-en">Findings are reported at the level of processes and teams. Using interview data to assess an employee is contractually prohibited.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-horloge"/></svg>
+            <h3 class="ps-t4"><span class="lang-fr">Durées de conservation</span><span class="lang-en">Retention periods</span></h3>
+            <p class="ps-texte"><span class="lang-fr">Les données et les livrables sont restitués dans un format structuré et exploitable, puis les données sont supprimées dans un délai maximum de 30 jours à compter du terme du contrat, sauvegardes mensuelles comprises. Les copies présentes dans les sauvegardes quotidiennes sont purgées par rotation dans un délai maximum de 30 jours supplémentaires. Les journaux applicatifs sont conservés 12 mois glissants à des fins de sécurité et de traçabilité. La suppression donne lieu à la remise d'un certificat écrit de destruction.</span><span class="lang-en">Data and deliverables are returned in a structured, usable format, then the data is deleted within a maximum of 30 days from the end of the contract, monthly backups included. Copies held in the daily backups are purged by rotation within a maximum of 30 further days. Application logs are kept for a rolling 12 months for security and traceability. Once deletion is complete, a written certificate of destruction is issued.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-maillon"/></svg>
+            <h3 class="ps-t4"><span class="lang-fr">Sous-traitants ultérieurs</span><span class="lang-en">Sub-processors</span></h3>
+            <p class="ps-texte"><span class="lang-fr">Une liste courte, communiquée en entier avant la signature, soumise aux mêmes obligations que celles que Prismia accepte du client.</span><span class="lang-en">A short list, provided in full before signature, bound by the same obligations Prismia accepts from the client.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-document"/></svg>
+            <h3 class="ps-t4"><span class="lang-fr">Droits des personnes</span><span class="lang-en">Rights of data subjects</span></h3>
+            <p class="ps-texte"><span class="lang-fr">Accès, rectification, effacement, limitation, portabilité, opposition. Prismia assiste le responsable de traitement sous 10 jours ouvrés.</span><span class="lang-en">Access, rectification, erasure, restriction, portability, objection. Prismia assists the data controller within 10 business days.</span></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--encre ps-section--serre">
+    <div class="ps-contenu">
+      <ul class="rgpd-garanties">
+        <li>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+          <span class="ps-texte"><span class="lang-fr">Prismia traite les données uniquement sur instructions documentées du client.</span><span class="lang-en">Prismia processes data only on the client's documented instructions.</span></span>
+        </li>
+        <li>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+          <span class="ps-texte"><span class="lang-fr">Les données et les livrables sont supprimés dans les 30 jours du terme du contrat, la purge des sauvegardes quotidiennes prenant 30 jours de plus.</span><span class="lang-en">Data and deliverables are deleted within 30 days of the end of the contract, with the daily backups taking 30 further days to purge.</span></span>
+        </li>
+        <li>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+          <span class="ps-texte"><span class="lang-fr">L'accord de sous-traitance type est communiqué sur demande, avant toute signature.</span><span class="lang-en">The standard processing agreement is provided on request, ahead of any signature.</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre ps-ban">
+    <div class="ps-contenu">
+      <div class="ps-ban__grille ps-ban__grille--seul">
+        <div class="ps-ban__texte">
+          <h2 class="ps-t1 ps-ban__titre"><span class="lang-fr">Vos données ont une date de fin</span><span class="lang-en">Your data has an end date</span></h2>
+          <a class="ps-bouton ps-bouton--principal ps-bouton--grand"
+             href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia"
+             target="_blank" rel="noopener noreferrer">
+            <span class="lang-fr">Demander une démonstration</span><span class="lang-en">Request a demo</span>
+            <span class="ps-invisible"><span class="lang-fr">, ouvre un nouvel onglet</span><span class="lang-en">, opens in a new tab</span></span>
+            <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer id="pied" class="ps-section ps-section--encre ps-section--serre">
+
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+
+  <div class="ps-contenu">
+
+    <div class="pied__grille">
+
+      <div class="pied__identite">
+        <a href="index.html" aria-label="Prismia">
+          <img class="pied__logo" src="assets/logos/prismia/vectoriel/logo_prismia_blanc.svg"
+               alt="Prismia" width="104" height="22" loading="lazy" decoding="async">
+        </a>
+        <p class="ps-petit">
+          <span class="lang-fr">Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</span><span class="lang-en">Prismia SRL, an AI consultancy based in Belgium: we map how a company actually works, then build the agents that take that work on.</span>
+        </p>
+        <address class="pied__coordonnees ps-mini">
+          <span><span class="lang-fr">Esplanade Simone Veil 1, 4000 Liège, Belgique</span><span class="lang-en">Esplanade Simone Veil 1, 4000 Liège, Belgium</span></span>
+          <span><span class="lang-fr">BCE et TVA BE 1037.102.719</span><span class="lang-en">Company and VAT number BE 1037.102.719</span></span>
+          <a class="pied__lien" href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a>
+        </address>
+        <a class="ps-lien" href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">
+          <span class="lang-fr">Prismia sur LinkedIn</span><span class="lang-en">Prismia on LinkedIn</span>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-fleche-sortante"/></svg>
+        </a>
+      </div>
+
+      <nav class="pied__colonne" aria-labelledby="pied-methode">
+        <p class="pied__titre" id="pied-methode"><span class="lang-fr">Méthode</span><span class="lang-en">Method</span></p>
+        <div class="pied__liens">
+          <a class="pied__lien" href="methode-entretiens.html"><span class="lang-fr">Mener les entretiens</span><span class="lang-en">Run the interviews</span></a>
+          <a class="pied__lien" href="methode-comprendre.html"><span class="lang-fr">Comprendre votre fonctionnement</span><span class="lang-en">Understand how the work runs</span></a>
+          <a class="pied__lien" href="methode-cible.html"><span class="lang-fr">Identifier les opportunités IA</span><span class="lang-en">Identify your AI opportunities</span></a>
+          <a class="pied__lien" href="methode-agents.html"><span class="lang-fr">Créer et déployer vos agents IA</span><span class="lang-en">Build and deploy your AI agents</span></a>
+          <a class="pied__lien" href="cas-usage.html"><span class="lang-fr">Cas d'usage par industrie</span><span class="lang-en">Use cases by industry</span></a>
+        </div>
+      </nav>
+
+
+      <nav class="pied__colonne" aria-labelledby="pied-entreprise">
+        <p class="pied__titre" id="pied-entreprise"><span class="lang-fr">Entreprise</span><span class="lang-en">Company</span></p>
+        <div class="pied__liens">
+          <a class="pied__lien" href="faq.html"><span class="lang-fr">Questions fréquentes</span><span class="lang-en">Frequently asked questions</span></a>
+          <a class="pied__lien" href="glossaire.html"><span class="lang-fr">Glossaire</span><span class="lang-en">Glossary</span></a>
+          <a class="pied__lien" href="partenariats.html"><span class="lang-fr">Partenariats</span><span class="lang-en">Partnerships</span></a>
+          <a class="pied__lien" href="presse.html"><span class="lang-fr">Presse</span><span class="lang-en">Press</span></a>
+          <a class="pied__lien" href="contact.html"><span class="lang-fr">Contact</span><span class="lang-en">Contact</span></a>
+        </div>
+      </nav>
+
+      <nav class="pied__colonne" aria-labelledby="pied-legal">
+        <p class="pied__titre" id="pied-legal"><span class="lang-fr">Confiance et légal</span><span class="lang-en">Trust and legal</span></p>
+        <div class="pied__liens">
+          <a class="pied__lien" href="conformite-rgpd.html"><span class="lang-fr">Conformité RGPD</span><span class="lang-en">GDPR compliance</span></a>
+          <a class="pied__lien" href="conformite-ai-act.html"><span class="lang-fr">Conformité AI Act</span><span class="lang-en">AI Act compliance</span></a>
+          <a class="pied__lien" href="conformite-souverainete.html"><span class="lang-fr">Souveraineté des données</span><span class="lang-en">Data sovereignty</span></a>
+          <a class="pied__lien" href="mentions-legales.html"><span class="lang-fr">Mentions légales</span><span class="lang-en">Legal notice</span></a>
+          <a class="pied__lien" href="confidentialite.html"><span class="lang-fr">Politique de confidentialité</span><span class="lang-en">Privacy policy</span></a>
+          <a class="pied__lien" href="cookies.html"><span class="lang-fr">Politique cookies</span><span class="lang-en">Cookie policy</span></a>
+          <a class="pied__lien" href="conditions-intervention.html"><span class="lang-fr">Conditions d'intervention</span><span class="lang-en">Terms of engagement</span></a>
+        </div>
+      </nav>
+
+    </div>
+
+    <div class="pied__bas">
+      <p class="ps-mini">
+        <span class="lang-fr">&copy; 2026 Prismia SRL. Tous droits réservés.</span><span class="lang-en">&copy; 2026 Prismia SRL. All rights reserved.</span>
+      </p>
+      <ul class="pied__conformite">
+        <li class="ps-pastille">
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-bouclier-coche"/></svg>
+          <span class="lang-fr">Accord de sous-traitance article 28</span><span class="lang-en">Article 28 processing agreement</span>
+        </li>
+        <li class="ps-pastille">
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-balance"/></svg>
+          <span class="lang-fr">Information des personnes, article 50</span><span class="lang-en">Article 50 notice to participants</span>
+        </li>
+        <li class="ps-pastille">
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-donnees"/></svg>
+          <span class="lang-fr">Données de mission stockées dans l'Union européenne</span><span class="lang-en">Engagement data stored in the European Union</span>
+        </li>
+      </ul>
+      <button class="ps-langue" type="button" aria-label="Switch to English">
+        <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-globe"/></svg>
+        <span data-langue-valeur>EN</span>
+      </button>
+    </div>
+
+  </div>
+
+</footer>
+
+</body>
+</html>

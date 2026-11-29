@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gilance, cas client · Prismia</title>
+<meta name="description" content="Dix semaines entre la signature d&#x27;un diagnostic IA et la mise en service du premier agent : dix-sept processus cartographiés, trente et une solutions chiffrées, un agent analyste en production.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.prismia.be/cas/gilance">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="Gilance, cas client · Prismia">
+<meta property="og:description" content="Dix semaines entre la signature d&#x27;un diagnostic IA et la mise en service du premier agent : dix-sept processus cartographiés, trente et une solutions chiffrées, un agent analyste en production.">
+<meta property="og:url" content="https://www.prismia.be/cas/gilance">
+<link rel="icon" href="../assets/favicon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/ds.css">
+<style>
+  /* Le releve chiffre, section creme entre le papier et l encre. Le fond doit deborder l ecran, sinon la couleur du
+     dessus et celle du dessous se lisent dans la meme vue. Le reglage
+     passe par le padding, symetrique, et non par une hauteur minimale :
+     une hauteur minimale gagne des que le padding est plus petit qu elle
+     et la consigne cesse d avoir un effet visible.
+     Contenu mesure 564 px, plus deux fois 184 px, soit 932 px. */
+  @media (min-width:1024px) and (min-height:700px){
+    #releve.ps-section{padding-block:calc(var(--section-y) + var(--e-14));}
+  }
+  </style>
+<style>
+  /* La citation tenait dans la moitie gauche d un fond pleine largeur. Son
+     attribution, qui etait dessous, passe a droite : c est la matiere de la
+     section elle-meme, pas un ornement ajoute pour remplir. */
+  @media (min-width:1024px){
+    #parole .ps-citation{
+      display:grid;
+      grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);
+      gap:var(--e-16);
+      align-items:start;
+      max-inline-size:none;
+    }
+    #parole .ps-citation__auteur{
+      flex-direction:column;align-items:flex-start;gap:var(--e-2);
+    }
+  }
+  </style>
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/chrome.css">
+<link rel="stylesheet" href="../assets/theme.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://www.prismia.be/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cas d'usage et secteurs",
+      "item": "https://www.prismia.be/cas-usage"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Gilance",
+      "item": "https://www.prismia.be/cas/gilance"
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Gilance, cas client",
+  "description": "Dix semaines entre la signature d'un diagnostic IA et la mise en service du premier agent : dix-sept processus cartographiés, trente et une solutions chiffrées, un agent analyste en production.",
+  "url": "https://www.prismia.be/cas/gilance",
+  "image": "https://www.prismia.be/assets/cas/cas-commerce-specialise.webp",
+  "inLanguage": "fr",
+  "publisher": {
+    "@id": "https://www.prismia.be/#organization"
+  }
+}</script>
+</head>
+<body class="sub page-cas">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="logo" href="../index.html" aria-label="Prismia, accueil"><img src="../assets/logos/logo-prismia.svg" alt="Prismia" width="109" height="23"></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-methode">Méthode<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu" id="menu-methode"><a href="../methode-entretiens.html"><span class="k">01</span><span><b>Mener les entretiens</b><small>Note de cadrage, lien d&#x27;entretien nominatif par collaborateur, relevé des tâches et des blocages</small></span></a><a href="../methode-comprendre.html"><span class="k">02</span><span><b>Comprendre votre fonctionnement</b><small>Cartographie des processus, cartographie du système d&#x27;information, maturité des données</small></span></a><a href="../methode-cible.html"><span class="k">03</span><span><b>Identifier les opportunités IA</b><small>Portefeuille d&#x27;opportunités chiffrées, matrice impact/effort, feuille de route</small></span></a><a href="../methode-agents.html"><span class="k">04</span><span><b>Créer et déployer vos agents IA</b><small>Cahier des charges, arbitrage build ou buy, agents en production</small></span></a></div>
+    </div>
+    <a class="nav-link" href="../cas-usage.html">Cas d'usage</a>
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-secteurs">Secteurs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu menu-simple" id="menu-secteurs"><a href="../secteur-industrie-energie.html"><span><b>Industrie, énergie et construction</b></span></a><a href="../secteur-conseil-services.html"><span><b>Conseil et services aux entreprises</b></span></a><a href="../secteur-commerce-logistique.html"><span><b>Commerce, distribution et logistique</b></span></a><a href="../secteur-finance-assurance.html"><span><b>Finance et assurance</b></span></a><a href="../secteur-sante-formation.html"><span><b>Santé, formation et économie sociale</b></span></a><a href="../secteur-technologie.html"><span><b>Technologie et logiciel</b></span></a></div>
+    </div>
+    <a class="nav-link" href="../cas-clients.html">Cas clients</a>
+    <a class="nav-link" href="../offre.html">Offre</a>
+    <a class="nav-link" href="../carriere.html">Carrière</a>
+    <a class="btn nav-cta" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a>
+  </nav>
+  <div class="top-actions">
+    <a class="btn btn-sm" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Démo</a>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenu">
+
+<section class="ps-section ps-section--lavande-fort ps-section--ample">
+  <div class="ps-contenu fic-hero">
+    <div class="fic-hero__texte">
+      <a class="ps-lien" href="../cas-clients.html">
+        <svg class="ps-picto" aria-hidden="true"><use href="../assets/pictos.svg#pi-fleche-gauche"/></svg>
+        <span>Tous les cas clients</span>
+      </a>
+      <div class="ps-entete">
+        <span class="ps-surtitre"><span>Cas client</span></span>
+        <h1><span>Du diagnostic à un agent en production en dix semaines</span></h1>
+        <p class="ps-chapeau ps-mesure"><span>Gilance, maison belge de maroquinerie et de bagagerie, une quinzaine de boutiques.</span></p>
+      </div>
+      <dl class="fic-meta">
+        <div class="fic-meta__ligne"><dt><span>Secteur</span></dt><dd><span>Commerce spécialisé</span></dd></div><div class="fic-meta__ligne"><dt><span>Périmètre</span></dt><dd><span>Périmètre de la mission : l'équipe administrative, sept personnes interviewées</span></dd></div><div class="fic-meta__ligne"><dt><span>Durée</span></dt><dd><span>Dix semaines, de la signature à la mise en service</span></dd></div>
+      </dl>
+    </div>
+    <figure class="fic-visuel">
+      <span class="fic-visuel__cadre"><img class="fic-visuel__image" src="../assets/cas/cas-commerce-specialise.webp" srcset="../assets/cas/cas-commerce-specialise.webp 1x, ../assets/cas/cas-commerce-specialise@2x.webp 2x" alt="Etabli de maroquinerie : pieces de cuir decoupees et outils poses sur le plan de travail." width="1200" height="800" loading="lazy" decoding="async"></span>
+    </figure>
+  </div>
+</section>
+
+<section class="ps-section">
+  <div class="ps-contenu">
+    <div class="ps-entete">
+      <h2><span>Le point de départ</span></h2>
+    </div>
+    <div class="fic-colonnes">
+      <div class="fic-colonne">
+        <h3 class="fic-colonne__titre"><span>Un ERP que personne ne pouvait interroger</span></h3>
+        <p class="ps-texte"><span>Toute l'activité des boutiques remonte dans un ERP développé sur mesure, mais personne ne pouvait lui poser une question sans repasser par un export et un tableur. Le réassort et les transferts entre magasins se décidaient au jugé, sur des chiffres reconstitués à la main.</span></p>
+      </div>
+      <div class="fic-colonne">
+        <h3 class="fic-colonne__titre"><span>Un poste clé sur le point de se libérer</span></h3>
+        <p class="ps-texte"><span>Un poste clé de l'administration allait se libérer sans être remplacé, et avec lui une partie des procédures qui n'existaient que dans la tête de celui qui les tenait. La direction voulait savoir ce qui, dans ce travail, pouvait être repris par une machine, et ce qui devait rester chez quelqu'un.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ps-section ps-section--creme">
+  <div class="ps-contenu">
+    <div class="ps-entete">
+      <h2><span>Ce que nous avons fait</span></h2>
+      <p class="ps-texte ps-mesure"><span>Chaque personne du bureau a été interviewée individuellement par l'agent d'entretien, du dirigeant aux fonctions logistiques, sept entretiens au total. Le croisement a donné dix-sept processus cartographiés, onze zones de friction transverses et une carte du système d'information de vingt-six briques, l'ERP maison au centre.</span></p>
+      <p class="ps-texte ps-mesure"><span>La restitution a eu lieu à la mi-juillet, avec un portefeuille de trente et une solutions chiffrées et un classement des dix premières. Le dirigeant a engagé une première vague de trois développements dans la foulée. L'ERP n'exposant pas d'interface de programmation, nous avons ouvert une base miroir alimentée chaque nuit plutôt que d'attendre une ouverture qui n'allait pas venir.</span></p>
+    </div>
+
+    <figure class="fic-figure fic-corps">
+      <figcaption class="fic-figure__titre"><span>Le circuit d'une question de vente ou de stock</span></figcaption>
+      <div class="fic-meca">
+        <ol class="fic-meca__liste">
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang" aria-hidden="true"></span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="none" aria-hidden="true" focusable="false"><rect x="4" y="4" width="8" height="8" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__etiquette"><span>Le dirigeant</span></span>
+            </span>
+          </li>
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang">01</span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait fic-meca__trait--differe"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.5" fill="var(--fic-meca-fond)" stroke="currentColor" stroke-width="1"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__nom"><span>L'ERP maison</span></span>
+              <span class="fic-meca__marque"><span>Copie différée, une fois par nuit</span></span>
+            </span>
+            <span class="fic-meca__note"><span>Aucune interface de programmation, donc rien à interroger directement.</span></span>
+          </li>
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang">02</span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.5" fill="var(--fic-meca-fond)" stroke="currentColor" stroke-width="1"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__nom"><span>La base miroir</span></span>
+            </span>
+            <span class="fic-meca__note"><span>Une copie alimentée chaque nuit, ouverte à la lecture.</span></span>
+          </li>
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang">03</span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.5" fill="var(--fic-meca-fond)" stroke="currentColor" stroke-width="1"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__nom"><span>L'agent analyste</span></span>
+            </span>
+            <span class="fic-meca__note"><span>Il reçoit la question en langage naturel et va chercher dans la base miroir.</span></span>
+          </li>
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang">04</span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait fic-meca__trait--fin"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="none" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.5" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__nom"><span>La réponse</span></span>
+            </span>
+            <span class="fic-meca__note"><span>Ventes, stock et transferts, rendus en langage naturel, sans export ni tableur.</span></span>
+          </li>
+        </ol>
+        <p class="fic-meca__pied">
+          <span class="fic-meca__perimetre"><span>Dispositif installé chez Gilance</span></span>
+          <span class="fic-meca__legende">
+            <span class="fic-meca__flux"><svg class="fic-meca__flux-trait" viewbox="0 0 28 10" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M1 5h19" fill="none" stroke="currentColor"/><path d="M19 1.5 27 5 19 8.5Z" fill="currentColor" stroke="none"/></svg><span><span>Flux immédiat</span></span></span>
+            <span class="fic-meca__flux"><svg class="fic-meca__flux-trait" viewbox="0 0 28 10" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M1 5h19" fill="none" stroke="currentColor" stroke-dasharray="3 4"/><path d="M19 1.5 27 5 19 8.5Z" fill="currentColor" stroke="none"/></svg><span><span>Flux différé</span></span></span>
+          </span>
+        </p>
+      </div>
+      <p class="fic-figure__source"><span>Schéma du dispositif livré, repris de la note de mise en service.</span></p>
+    </figure>
+  </div>
+</section>
+
+<section class="ps-section">
+  <div class="ps-contenu fic-bande fic-bande--figure-fin">
+    <div class="fic-bande__texte">
+      <h2><span>Ce que ça donne</span></h2>
+      <p class="ps-texte"><span>Dix semaines séparent la signature du diagnostic de la mise en service du premier agent. Le dirigeant pose ses questions de vente et de stock directement, sans passer par un export.</span></p>
+      <p class="ps-texte"><span>Les deux développements suivants ont été engagés ensuite, puis une deuxième vague en septembre.</span></p>
+    </div>
+    <figure class="fic-bande__figure fic-figure">
+      <figcaption class="fic-figure__titre"><span>Les 243 étapes de travail, une fois classées</span></figcaption>
+      <div class="fic-part">
+        <p class="fic-part__total">
+          <span class="fic-part__total-valeur"><span>243</span></span>
+          <span class="fic-part__total-lib"><span>étapes de travail relevées au fil des sept entretiens</span></span>
+        </p>
+        <div class="fic-part__ruban">
+          <svg class="fic-part__pas" style="--part:42" viewbox="0 0 10 10" preserveaspectratio="none" aria-hidden="true" focusable="false"><rect width="10" height="10" fill="var(--c-mauve-600)"/></svg>
+          <svg class="fic-part__pas" style="--part:33" viewbox="0 0 10 10" preserveaspectratio="none" aria-hidden="true" focusable="false"><rect width="10" height="10" fill="var(--c-mauve-300)"/></svg>
+          <svg class="fic-part__pas" style="--part:24" viewbox="0 0 10 10" preserveaspectratio="none" aria-hidden="true" focusable="false"><rect width="10" height="10" fill="var(--c-mauve-100)"/></svg>
+        </div>
+        <ul class="fic-part__legende">
+          <li class="fic-part__entree">
+            <svg class="fic-part__jeton" viewbox="0 0 10 10" preserveaspectratio="none" aria-hidden="true" focusable="false"><rect width="10" height="10" fill="var(--c-mauve-600)"/></svg>
+            <span class="fic-part__entree-valeur"><span>42 %</span></span>
+            <span class="fic-part__entree-lib"><span>Automatisable, la machine peut faire l'étape</span></span>
+          </li>
+          <li class="fic-part__entree">
+            <svg class="fic-part__jeton" viewbox="0 0 10 10" preserveaspectratio="none" aria-hidden="true" focusable="false"><rect width="10" height="10" fill="var(--c-mauve-300)"/></svg>
+            <span class="fic-part__entree-valeur"><span>33 %</span></span>
+            <span class="fic-part__entree-lib"><span>Assistée, la décision reste chez la personne</span></span>
+          </li>
+          <li class="fic-part__entree">
+            <svg class="fic-part__jeton" viewbox="0 0 10 10" preserveaspectratio="none" aria-hidden="true" focusable="false"><rect width="10" height="10" fill="var(--c-mauve-100)"/></svg>
+            <span class="fic-part__entree-valeur"><span>24 %</span></span>
+            <span class="fic-part__entree-lib"><span>Humaine, l'étape ne se délègue pas</span></span>
+          </li>
+        </ul>
+      </div>
+      <p class="fic-figure__source"><span>Classement des 243 étapes de travail relevées lors des sept entretiens, restitution de juillet 2026.</span></p>
+    </figure>
+  </div>
+</section>
+
+<section id="releve" class="ps-section ps-section--creme">
+
+  
+
+  <div class="ps-contenu">
+    <div class="ps-entete">
+      <h2><span>Le relevé</span></h2>
+      <p class="ps-texte ps-mesure"><span>Chaque chiffre de cette fiche est accompagné de ce qui le produit.</span></p>
+    </div>
+    <dl class="fic-releve fic-corps">
+      <div class="fic-chiffre">
+        <dt class="fic-chiffre__libelle">
+          <span class="fic-chiffre__texte"><span>Processus cartographiés à partir de sept entretiens</span></span>
+          <span class="fic-chiffre__provenance"><span>Décompte de la cartographie de processus de la plateforme de restitution, construite à partir de sept entretiens individuels et revue en complétude le 13 juillet 2026.</span></span>
+        </dt>
+        <dd class="fic-chiffre__valeur"><span>17</span></dd>
+      </div>
+      <div class="fic-chiffre">
+        <dt class="fic-chiffre__libelle">
+          <span class="fic-chiffre__texte"><span>Solutions chiffrées, dont un classement des dix premières</span></span>
+          <span class="fic-chiffre__provenance"><span>Portefeuille de solutions de la restitution de juillet 2026, dont les dix premières ont été classées sur sept critères.</span></span>
+        </dt>
+        <dd class="fic-chiffre__valeur"><span>31</span></dd>
+      </div>
+      <div class="fic-chiffre">
+        <dt class="fic-chiffre__libelle">
+          <span class="fic-chiffre__texte"><span>Des 243 étapes de travail relevées sont classées automatisables</span></span>
+          <span class="fic-chiffre__provenance"><span>Classement des 243 étapes de travail relevées en entretien : 42 % automatisable, 33 % assistée, 24 % humaine.</span></span>
+        </dt>
+        <dd class="fic-chiffre__valeur"><span>42 %</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section id="parole" class="ps-section ps-section--encre ps-section--serre">
+  
+  <div class="ps-contenu">
+    <figure class="ps-citation fic-citation">
+      <blockquote class="ps-citation__texte"><span>Pour l'instant, nous sommes dans la partie évaluation. Le respect du délai, la précision dans le compte rendu et surtout nous obtenons immédiatement une faisabilité fiable et concrète.</span></blockquote>
+      <figcaption class="ps-citation__auteur">
+        <span class="ps-citation__identite">
+          <span class="ps-citation__nom">Jean Bernard Lecocq</span>
+          <span class="ps-citation__fonction"><span>Gilance</span></span>
+        </span>
+        <span class="ps-mini"><span>Avis Trustpilot du 13 juillet 2026, 5 étoiles sur 5</span></span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre">
+  <div class="ps-contenu">
+    <div class="ps-ban__grille">
+
+      <div class="ps-ban__texte">
+        <h2 class="ps-t1 ps-ban__titre"><span>Dix semaines, de la signature à l'agent</span></h2>
+        <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener noreferrer">
+          <span>Parler de votre situation</span>
+          <span class="ps-invisible"><span>, ouvre un nouvel onglet</span></span>
+          <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="../assets/pictos.svg#pi-fleche-droite"/></svg></span>
+        </a>
+      </div>
+
+      <figure class="ps-ban__figure">
+        <svg class="ps-ban__dessin" viewbox="0 0 264 176" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">
+          <rect class="ps-ban__dessin--surface" x="4" y="12" width="58" height="28" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="4" y="62" width="58" height="28" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="4" y="112" width="58" height="28" rx="3"/>
+          <path class="ps-ban__dessin--sourd" d="M14 26h26" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M14 76h26" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M14 126h26" fill="none"/>
+          <path d="M62 26H88V88" fill="none"/>
+          <path d="M62 76H88" fill="none"/>
+          <path d="M62 126H88V88" fill="none"/>
+          <circle class="ps-ban__dessin--surface" cx="94" cy="88" r="6"/>
+          <path d="M100 88h20" fill="none"/>
+          <path d="M116 84l4 4-4 4" fill="none"/>
+          <rect class="ps-ban__dessin--surface" x="128" y="54" width="130" height="68" rx="4"/>
+          <path d="M142 74h62" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M142 88h80" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M142 100h46" fill="none"/>
+          <path class="ps-ban__dessin--sourd" stroke-dasharray="3 4" d="M193 122v30H33v-12" fill="none"/>
+          <circle class="ps-ban__dessin--point" cx="33" cy="140" r="2.6"/>
+        </svg>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="../index.html" aria-label="Prismia, accueil"><img src="../assets/logos/logo-prismia.svg" alt="Prismia" width="104" height="22"></a>
+      <p>Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</p>
+      <p>Esplanade Simone Veil 1, 4000 Liège, Belgique<br>BCE et TVA BE 1037.102.719</p>
+      <p class="contact"><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a><a href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">Prismia sur LinkedIn</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="Pied de page"><div><h4>Méthode</h4><ul><li><a href="../methode-entretiens.html">Mener les entretiens</a></li><li><a href="../methode-comprendre.html">Comprendre votre fonctionnement</a></li><li><a href="../methode-cible.html">Identifier les opportunités IA</a></li><li><a href="../methode-agents.html">Créer et déployer vos agents IA</a></li><li><a href="../cas-usage.html">Cas d'usage par industrie</a></li><li><a href="../offre.html">Offre</a></li></ul></div><div><h4>Entreprise</h4><ul><li><a href="../cas-clients.html">Cas clients</a></li><li><a href="../faq.html">Questions fréquentes</a></li><li><a href="../glossaire.html">Glossaire</a></li><li><a href="../partenariats.html">Partenariats</a></li><li><a href="../presse.html">Presse</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../carriere.html">Carrière</a></li></ul></div><div><h4>Confiance et légal</h4><ul><li><a href="../conformite-rgpd.html">Conformité RGPD</a></li><li><a href="../conformite-ai-act.html">Conformité AI Act</a></li><li><a href="../conformite-souverainete.html">Souveraineté des données</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li><li><a href="../confidentialite.html">Politique de confidentialité</a></li><li><a href="../cookies.html">Politique cookies</a></li><li><a href="../conditions-intervention.html">Conditions d'intervention</a></li></ul></div></nav>
+    <div class="foot-base"><span>© 2026 Prismia SRL. Tous droits réservés.</span><span>Accord de sous-traitance article&nbsp;28</span><span>Information des personnes, article&nbsp;50</span><span>Données de mission stockées dans l'Union européenne</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a></div>
+
+<script src="../assets/base.js" defer></script>
+<script src="../assets/chrome.js" defer></script>
+<script src="../assets/main.js" defer></script>
+</body>
+</html>

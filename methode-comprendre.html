@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comprendre votre fonctionnement · Prismia</title>
+<meta name="description" content="Étape 2 de la méthode Prismia : les entretiens croisés reconstituent les processus, la cartographie du système d&#x27;information, les chaînes de données et les zones de friction.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.prismia.be/methode-comprendre">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="Comprendre votre fonctionnement · Prismia">
+<meta property="og:description" content="Étape 2 de la méthode Prismia : les entretiens croisés reconstituent les processus, la cartographie du système d&#x27;information, les chaînes de données et les zones de friction.">
+<meta property="og:url" content="https://www.prismia.be/methode-comprendre">
+<link rel="icon" href="assets/favicon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ds.css">
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/theme.css">
+
+</head>
+<body class="sub page-methode">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="logo" href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="109" height="23"></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-methode">Méthode<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu" id="menu-methode"><a href="methode-entretiens.html"><span class="k">01</span><span><b>Mener les entretiens</b><small>Note de cadrage, lien d&#x27;entretien nominatif par collaborateur, relevé des tâches et des blocages</small></span></a><a href="methode-comprendre.html"><span class="k">02</span><span><b>Comprendre votre fonctionnement</b><small>Cartographie des processus, cartographie du système d&#x27;information, maturité des données</small></span></a><a href="methode-cible.html"><span class="k">03</span><span><b>Identifier les opportunités IA</b><small>Portefeuille d&#x27;opportunités chiffrées, matrice impact/effort, feuille de route</small></span></a><a href="methode-agents.html"><span class="k">04</span><span><b>Créer et déployer vos agents IA</b><small>Cahier des charges, arbitrage build ou buy, agents en production</small></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-usage.html">Cas d'usage</a>
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-secteurs">Secteurs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu menu-simple" id="menu-secteurs"><a href="secteur-industrie-energie.html"><span><b>Industrie, énergie et construction</b></span></a><a href="secteur-conseil-services.html"><span><b>Conseil et services aux entreprises</b></span></a><a href="secteur-commerce-logistique.html"><span><b>Commerce, distribution et logistique</b></span></a><a href="secteur-finance-assurance.html"><span><b>Finance et assurance</b></span></a><a href="secteur-sante-formation.html"><span><b>Santé, formation et économie sociale</b></span></a><a href="secteur-technologie.html"><span><b>Technologie et logiciel</b></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-clients.html">Cas clients</a>
+    <a class="nav-link" href="offre.html">Offre</a>
+    <a class="nav-link" href="carriere.html">Carrière</a>
+    <a class="btn nav-cta" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a>
+  </nav>
+  <div class="top-actions">
+    <a class="btn btn-sm" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Démo</a>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenu">
+
+<section id="etape" class="ps-section ps-section--lavande ps-section--plein-ecran ps-section--prisme">
+  <div class="ps-contenu">
+
+    <div class="ps-etape-entete">
+
+      <div class="ps-etape-entete__texte">
+
+        <div class="ps-etape-rang">
+          <span class="ps-etape-rang__numero" aria-hidden="true">02</span>
+          <span class="ps-etape-rang__libelle"><span>La méthode Prismia</span></span>
+        </div>
+
+        <h1 class="ps-etape-entete__titre"><span>Comprendre votre fonctionnement</span></h1>
+
+        <p class="ps-chapeau ps-etape-entete__objet">
+          <span>Des centaines d'agents IA croisent les entretiens de l'étape précédente et reconstituent le travail réel : les processus, les outils, la circulation des données et les endroits où ça coince.</span>
+        </p>
+
+        <a class="ps-lien" href="index.html#methode">
+          <span>Les quatre étapes de la méthode</span>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-fleche-droite"/></svg>
+        </a>
+
+      </div>
+
+      <div class="ps-etape-recu">
+        <p class="ps-etape-recu__titre"><span>Ce que vous recevez</span></p>
+        <ul class="ps-etape-recu__liste">
+          <li class="ps-etape-recu__item ps-etape-recu__item--a">
+            <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-processus"/></svg>
+            <span>
+              <span class="ps-etape-recu__nom"><span>Cartographie des processus</span></span>
+            </span>
+          </li>
+          <li class="ps-etape-recu__item ps-etape-recu__item--b">
+            <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-reseau"/></svg>
+            <span>
+              <span class="ps-etape-recu__nom"><span>Cartographie du système d'information</span></span>
+            </span>
+          </li>
+          <li class="ps-etape-recu__item ps-etape-recu__item--c">
+            <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-maillon"/></svg>
+            <span>
+              <span class="ps-etape-recu__nom"><span>Chaînes de données</span></span>
+            </span>
+          </li>
+          <li class="ps-etape-recu__item ps-etape-recu__item--d">
+            <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-cible"/></svg>
+            <span>
+              <span class="ps-etape-recu__nom"><span>Référentiel des zones de friction</span></span>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="deroule" class="ps-section ps-section--blanc">
+  <div class="ps-contenu">
+
+    <div class="ps-entete">
+      <span class="ps-surtitre"><span>Le déroulé</span></span>
+      <h2><span>Cinq lectures de la même matière</span></h2>
+      <p class="ps-chapeau"><span>Aucune de ces cartes n'est relevée dans un outil. Toutes sont reconstituées à partir de ce que les équipes ont décrit, puis recoupées les unes contre les autres.</span></p>
+    </div>
+
+    <div class="ps-etape-suite">
+
+      <div class="story-body">
+      <div class="stage">
+        <div class="device" data-state="1">
+          <div class="dev-top"><span class="live">Comprendre votre fonctionnement</span><span class="dev-count" id="devCount">Temps 1 / 5</span></div>
+          <div class="screen"><div class="scr on"><video muted playsinline loop preload="metadata" poster="assets/produit/anim/etape2-cartographie-20260920-poster.webp" width="1240" height="1140" aria-label="Cartographie d&#x27;un processus de facturation parcourue du déclencheur à l&#x27;événement de fin : quatre couloirs d&#x27;acteurs, chaque tâche avec son outil et sa charge mensuelle, les points de douleur signalés."><source src="assets/produit/anim/etape2-cartographie-20260920.webm" type="video/webm"><source src="assets/produit/anim/etape2-cartographie-20260920.mp4" type="video/mp4"></video></div><div class="scr"><video muted playsinline loop preload="none" poster="assets/produit/anim/e2-cartographie-si-20260920-poster.webp" width="1240" height="754" aria-label="Carte du système d&#x27;information : les outils placés autour de l&#x27;ERP, et les flux qui les relient. Trois nœuds sont survolés l&#x27;un après l&#x27;autre et révèlent leurs raccordements."><source src="assets/produit/anim/e2-cartographie-si-20260920.webm" type="video/webm"><source src="assets/produit/anim/e2-cartographie-si-20260920.mp4" type="video/mp4"></video></div><div class="scr"><video muted playsinline loop preload="none" poster="assets/produit/anim/e2-si-par-process-20260920-poster.webp" width="1240" height="734" aria-label="Les outils d&#x27;un processus posés dans l&#x27;ordre des étapes : à chaque étape l&#x27;outil employé, et le passage de l&#x27;un à l&#x27;autre au fil du processus."><source src="assets/produit/anim/e2-si-par-process-20260920.webm" type="video/webm"><source src="assets/produit/anim/e2-si-par-process-20260920.mp4" type="video/mp4"></video></div><div class="scr"><video muted playsinline loop preload="none" poster="assets/produit/anim/e2-chaine-donnees-v2-20260920-poster.webp" width="1240" height="1372" aria-label="La chaîne d&#x27;une donnée, en colonnes : les sources amont, la saisie, le coeur ERP, puis les applications et les stockages en aval."><source src="assets/produit/anim/e2-chaine-donnees-v2-20260920.webm" type="video/webm"><source src="assets/produit/anim/e2-chaine-donnees-v2-20260920.mp4" type="video/mp4"></video></div><div class="scr"><video muted playsinline loop preload="none" poster="assets/produit/anim/e2-irritants-20260920-poster.webp" width="1240" height="736" aria-label="La carte des points douloureux relevés en entretien : les zones de friction et les tâches auxquelles elles sont rattachées."><source src="assets/produit/anim/e2-irritants-20260920.webm" type="video/webm"><source src="assets/produit/anim/e2-irritants-20260920.mp4" type="video/mp4"></video></div></div>
+          <p class="dev-cap" id="devLabel">Un processus d&#x27;une mission réelle, anonymisé. Le canevas vaut pour ce périmètre, il n&#x27;est transposé à aucun autre.</p>
+          <div class="dev-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <ol class="steps" data-mot="Temps"><li class="step on" data-s="1" data-label="Un processus d&#x27;une mission réelle, anonymisé. Le canevas vaut pour ce périmètre, il n&#x27;est transposé à aucun autre."><span class="n">Temps 1</span><h3><span>Les processus, couloir par couloir</span></h3><p><span>Des centaines d'agents IA lisent les entretiens les uns contre les autres et remontent le processus : les tâches dans l'ordre où elles arrivent, qui les tient, avec quel outil, en combien de temps, et où ça bloque.</span></p><p class="also"><span>Un canevas par processus du périmètre, avec ses couloirs, ses décisions et ses attentes. Le canevas se parcourt à son échelle de rendu, les intitulés de tâche restent lisibles.</span></p></li><li class="step" data-s="2" data-label="La carte du système d&#x27;information d&#x27;une mission réelle, anonymisée. Les progiciels de marché y restent nommés, ce sont des outils, pas des identités."><span class="n">Temps 2</span><h3><span>Les outils employés, et ce qui circule entre eux</span></h3><p><span>La même matière donne la carte du système d'information : les logiciels dont le travail dépend vraiment, ceux qui ne figurent sur aucun contrat, et les flux qui les relient autour de l'ERP.</span></p><p class="also"><span>Un fichier partagé ou un envoi par courriel compte comme un flux, puisqu'il en tient lieu. La carte se lit par nœud : celui qu'on survole montre tout ce qui s'y raccorde.</span></p></li><li class="step" data-s="3" data-label="Les outils d&#x27;un processus d&#x27;une mission réelle, anonymisée, dans l&#x27;ordre où le travail les emploie."><span class="n">Temps 3</span><h3><span>Quel outil sert à quelle étape</span></h3><p><span>La carte se relit ensuite processus par processus : à chaque étape son outil, et à chaque passage de l'un à l'autre, le moment précis où quelqu'un exporte, ressaisit ou recopie.</span></p><p class="also"><span>C'est cette lecture qui montre le coût des ruptures, là où la carte des outils seule ne montre que des liens. Un outil qui sert partout et un outil qui ne sert qu'une fois ne se traitent pas de la même façon.</span></p></li><li class="step" data-s="4" data-label="La chaîne d&#x27;une donnée sur une mission réelle, anonymisée : sources amont, saisie, coeur ERP, applications et stockages en aval."><span class="n">Temps 4</span><h3><span>Où vit chaque donnée, et par où elle passe</span></h3><p><span>Une donnée est suivie de bout en bout : ce qui la crée en amont, le système central qui la porte, et tout ce qui s'en sert en aval pour décider ou pour facturer.</span></p><p class="also"><span>La chaîne dit aussi où un tableur tient lieu de liaison entre deux logiciels. Une donnée sans source unique se voit tout de suite : elle arrive par deux chemins à la fois.</span></p></li><li class="step" data-s="5" data-label="Les zones de friction d&#x27;une mission réelle, anonymisées, rattachées aux tâches où elles se produisent."><span class="n">Temps 5</span><h3><span>La carte des points douloureux</span></h3><p><span>Chaque irritant cité en entretien est rattaché à la tâche où il se produit, puis regroupé avec ceux qui décrivent la même chose ailleurs. Il en sort des zones transverses, pas une liste de remarques.</span></p><p class="also"><span>Une zone porte les mots qui l'ont fait remonter, sans jamais nommer qui les a dits. Un irritant cité par une seule personne reste visible : il est situé, il n'est pas noyé.</span></p></li></ol>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="suite" class="ps-section ps-section--encre ps-section--serre">
+  <div class="ps-contenu">
+
+    <div class="ps-etape-suivante">
+      <div class="ps-etape-suivante__texte">
+        <span class="ps-surtitre"><span>Étape suivante</span></span>
+
+        <div class="ps-etape-rang">
+          <span class="ps-etape-rang__libelle"><span>Étape 3 sur 4</span></span>
+          <ul class="ps-etape-rang__piste" aria-hidden="true">
+            <li class="ps-etape-rang__pas est-atteint"></li>
+            <li class="ps-etape-rang__pas est-atteint"></li>
+            <li class="ps-etape-rang__pas est-atteint"></li>
+            <li class="ps-etape-rang__pas"></li>
+          </ul>
+        </div>
+
+        <h2 class="ps-etape-suivante__titre"><span>L'identification des opportunités IA</span></h2>
+        <p class="ps-texte ps-etape-suivante__phrase">
+          <span>Les points douloureux situés sur la carte deviennent des solutions instruites et chiffrées, et la matrice désigne lesquelles valent la peine.</span>
+        </p>
+      </div>
+
+      <div class="ps-etape-suivante__action">
+        <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="methode-cible.html">
+          <span>Lire l'étape 3</span>
+          <span class="ps-bouton__pastille" aria-hidden="true">
+            <svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre">
+  <div class="ps-contenu">
+    <div class="ps-ban__grille">
+
+      <div class="ps-ban__texte">
+        <h2 class="ps-t1 ps-ban__titre"><span>Votre fonctionnement, relevé et cartographié</span></h2>
+        <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener noreferrer">
+          <span>Demander une démonstration</span>
+          <span class="ps-invisible"><span>, ouvre un nouvel onglet</span></span>
+          <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+        </a>
+      </div>
+
+      <figure class="ps-ban__figure">
+        <svg class="ps-ban__dessin" viewbox="0 0 264 176" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">
+          <path class="ps-ban__dessin--sourd" d="M8 40h248"/>
+          <path class="ps-ban__dessin--sourd" d="M8 88h248"/>
+          <path class="ps-ban__dessin--sourd" d="M8 136h248"/>
+          <rect class="ps-ban__dessin--surface" x="20" y="29" width="34" height="22" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="84" y="29" width="34" height="22" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="148" y="29" width="34" height="22" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="20" y="77" width="34" height="22" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="112" y="77" width="34" height="22" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="176" y="77" width="34" height="22" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="52" y="125" width="34" height="22" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="116" y="125" width="34" height="22" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="208" y="125" width="34" height="22" rx="3"/>
+          <path d="M54 40h30"/>
+          <path d="M118 40h30"/>
+          <path d="M54 88h58"/>
+          <path d="M146 88h30"/>
+          <path d="M86 136h30"/>
+          <path d="M150 136h58"/>
+          <circle class="ps-ban__dessin--point" cx="129" cy="88" r="3.4"/>
+          <path class="ps-ban__dessin--sourd" stroke-dasharray="3 4" d="M129 92v40"/>
+        </svg>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="104" height="22"></a>
+      <p>Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</p>
+      <p>Esplanade Simone Veil 1, 4000 Liège, Belgique<br>BCE et TVA BE 1037.102.719</p>
+      <p class="contact"><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a><a href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">Prismia sur LinkedIn</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="Pied de page"><div><h4>Méthode</h4><ul><li><a href="methode-entretiens.html">Mener les entretiens</a></li><li><a href="methode-comprendre.html">Comprendre votre fonctionnement</a></li><li><a href="methode-cible.html">Identifier les opportunités IA</a></li><li><a href="methode-agents.html">Créer et déployer vos agents IA</a></li><li><a href="cas-usage.html">Cas d'usage par industrie</a></li><li><a href="offre.html">Offre</a></li></ul></div><div><h4>Entreprise</h4><ul><li><a href="cas-clients.html">Cas clients</a></li><li><a href="faq.html">Questions fréquentes</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="partenariats.html">Partenariats</a></li><li><a href="presse.html">Presse</a></li><li><a href="contact.html">Contact</a></li><li><a href="carriere.html">Carrière</a></li></ul></div><div><h4>Confiance et légal</h4><ul><li><a href="conformite-rgpd.html">Conformité RGPD</a></li><li><a href="conformite-ai-act.html">Conformité AI Act</a></li><li><a href="conformite-souverainete.html">Souveraineté des données</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="cookies.html">Politique cookies</a></li><li><a href="conditions-intervention.html">Conditions d'intervention</a></li></ul></div></nav>
+    <div class="foot-base"><span>© 2026 Prismia SRL. Tous droits réservés.</span><span>Accord de sous-traitance article&nbsp;28</span><span>Information des personnes, article&nbsp;50</span><span>Données de mission stockées dans l'Union européenne</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a></div>
+
+<script src="assets/base.js" defer></script>
+<script src="assets/chrome.js" defer></script>
+<script src="assets/main.js" defer></script>
+</body>
+</html>

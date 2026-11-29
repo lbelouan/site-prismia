@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deviens BDR chez Prismia</title>
+<meta name="description" content="Décroche des rendez-vous pour Prismia, à distance et en parallèle de tes études : de 50 à 200 € par rendez-vous. Rejoins la liste d'attente en 30 secondes.">
+<meta property="og:title" content="Deviens BDR chez Prismia">
+<meta property="og:description" content="De 50 à 200 € par rendez-vous décroché, à distance, en parallèle de tes études.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://carriere.prismia.be/">
+<meta property="og:image" content="https://carriere.prismia.be/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://carriere.prismia.be/">
+<link rel="icon" href="assets/favicon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Mona Sans (licence OFL), hébergée avec la page : aucune requête vers Google */
+@font-face{font-family:'Mona Sans';font-style:normal;font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url(assets/fonts/mona-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Mona Sans';font-style:normal;font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url(assets/fonts/mona-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --blanc:#fff; --encre:#000; --texte:#3a3a41; --doux:#74747c; --filet:#e8e8ec; --surface:#f4f4f6;
+  --violet:#6D29D9; --violet-clair:#B98CF0;
+  --f:'Mona Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  --g:20px; --max:1240px; --ease:cubic-bezier(.2,.8,.2,1);
+  --ombre:0 30px 60px -34px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--blanc);color:var(--texte);font:400 16px/1.55 var(--f);font-synthesis:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+em,i,q,cite,address{font-style:normal}
+img,svg,canvas{display:block}
+a{color:inherit}
+h1,h2,h3{color:var(--encre);margin:0;font-weight:720;font-stretch:115%;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(32px,3.1vw + 20px,62px);line-height:1;max-width:15ch}
+h3{font-weight:690;font-stretch:110%}
+.lead{font-size:clamp(17px,.45vw + 15.5px,20.5px);line-height:1.45;color:var(--texte);margin:0;max-width:34em}
+.money{font-weight:760;font-stretch:125%;color:var(--encre);letter-spacing:-.02em;white-space:nowrap}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
+.nw{white-space:nowrap}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:6px}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 28px;border-radius:999px;background:var(--encre);color:#fff;text-decoration:none;border:0;font:650 16px/1 var(--f);font-stretch:110%;letter-spacing:-.01em;cursor:pointer;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#26262b}
+.btn:active{transform:scale(.98)}
+.btn-sm{height:40px;padding:0 18px;font-size:14.5px}
+
+/* barre du haut */
+.joined .top .btn,.joined .dock{display:none!important}
+
+/* héros */
+.hero{position:relative;display:flex;flex-direction:column;padding:64px var(--g) 36px}
+.hero h1{font-size:clamp(36px,10.2vw,46px);line-height:.96;letter-spacing:-.04em;max-width:10em}
+.hero .lead{margin-top:14px}
+.lead-long{display:none}
+/* héros : les rendez-vous qui tombent */
+.feed{position:relative;order:-1;margin:0 calc(-1 * var(--g)) 18px;padding:4px var(--g) 0}
+.feed:after{content:'';position:absolute;top:-30%;bottom:-20%;right:0;width:70%;pointer-events:none;z-index:0;
+  background:radial-gradient(60% 50% at 100% 50%,rgba(109,41,217,.28),rgba(185,140,240,.12) 55%,rgba(255,255,255,0) 80%)}
+.feed-in{position:relative;z-index:1;max-width:420px;transition:transform .6s var(--ease)}
+.total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 12px}
+.total small{font-size:13px;color:var(--doux);font-weight:520}
+.total>span{display:inline-flex;align-items:baseline;font-weight:800;font-stretch:125%;letter-spacing:-.04em;font-size:30px;line-height:1;color:var(--encre)}
+.total .plus{color:var(--violet);margin-right:.06em}
+.total .eur{margin-left:.14em}
+.cards{--step:64px;position:relative;height:206px}
+.card{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:20px;background:#fff;
+  box-shadow:0 0 0 1px var(--filet),0 18px 34px -22px rgba(24,12,48,.3);transform-origin:50% 0;
+  transform:translateY(calc(var(--k,0) * var(--step))) scale(calc(1 - var(--k,0) * .045));opacity:calc(1 - var(--k,0) * .3);z-index:calc(10 - var(--k,0));
+  transition:transform .95s var(--ease),opacity .7s var(--ease)}
+.card.in{transform:translateY(-28px) scale(1.03);opacity:0;transition:none}
+.card.out{opacity:0!important}
+.card .ic{width:38px;height:38px;border-radius:12px;background:var(--encre);display:grid;place-items:center}
+.card .ic svg{width:19px;height:19px;display:block}
+.card .ct{min-width:0;line-height:1.25}
+.card .ct b{display:block;font-size:14.5px;font-weight:650;color:var(--encre)}
+.card .ct span{display:block;font-size:13.5px;color:var(--texte);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .ct small{display:block;font-size:12px;color:var(--doux);margin-top:1px}
+.card .amt{font-weight:780;font-stretch:125%;letter-spacing:-.02em;font-size:19px;color:var(--violet);white-space:nowrap}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px}
+.cta .note{font-size:15px;color:var(--doux)}
+.proof{display:flex;align-items:center;gap:14px;margin-top:30px;text-decoration:none;font-size:15px;color:var(--texte);line-height:1.35}
+.faces{display:flex;flex:none}
+.faces img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-9px;filter:grayscale(1) contrast(1.08)}
+.faces img:first-child{margin-left:0}
+
+/* l'histoire d'un rendez-vous */
+.story{padding:72px 0 24px}
+.story-body{position:relative;margin-top:8px}
+.stage{position:sticky;top:64px;z-index:3;height:min(380px,50svh);display:flex;align-items:center;justify-content:center;background:linear-gradient(#fff 90%,rgba(255,255,255,0))}
+.device{position:relative;width:300px;height:380px;flex:none;border-radius:34px;background:#000;color:#fff;overflow:hidden;box-shadow:var(--ombre);transform-origin:50% 50%}
+.scr{position:absolute;inset:0;padding:24px 22px;display:flex;flex-direction:column;opacity:0;transform:translateY(-10px);transition:opacity .16s linear,transform .3s var(--ease);pointer-events:none}
+.device[data-state="1"] .s1,.device[data-state="2"] .s2,.device[data-state="3"] .s3{opacity:1;transform:none;pointer-events:auto;transition:opacity .4s .24s,transform .6s .24s var(--ease)}
+.call-top,.cal-top,.paid-top{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:#a1a1aa}
+.live{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:500}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--violet-clair);box-shadow:0 0 0 0 rgba(185,140,240,.6);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(185,140,240,0)}100%{box-shadow:0 0 0 0 rgba(185,140,240,0)}}
+.timer{font-variant-numeric:tabular-nums;color:#d4d4d8}
+/* écran 1 : l'appel */
+.call-who{margin-top:auto;text-align:center}
+.call-ava{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;background:#1c1c1f;display:grid;place-items:center}
+.call-ava svg{width:28px;height:28px;stroke:#a1a1aa;fill:none;stroke-width:1.6}
+.call-who b{display:block;font-size:19px;font-weight:620;font-stretch:105%;letter-spacing:-.02em;color:#fff}
+.call-who span{display:block;font-size:14px;color:#a1a1aa;margin-top:3px}
+.wave{display:flex;align-items:center;justify-content:center;gap:3px;height:54px;margin:22px 0 auto}
+.wave i{display:block;width:3px;height:6px;border-radius:2px;background:#fff;transition:height .12s linear}
+.wave i:nth-child(n+27){background:#52525b}
+.call-btns{display:flex;justify-content:space-around;margin-top:22px}
+.call-btns span{width:52px;height:52px;border-radius:50%;background:#1c1c1f;display:grid;place-items:center}
+.call-btns span:last-child{background:#fff}
+.call-btns svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.call-btns span:last-child svg{stroke:#000}
+/* écran 2 : l'agenda */
+.cal-top b{font-size:19px;font-weight:650;font-stretch:105%;letter-spacing:-.02em;color:#fff}
+.cal{position:relative;display:grid;grid-template-columns:30px repeat(5,1fr);grid-template-rows:26px repeat(4,52px);margin-top:16px;font-size:11.5px;color:#8b8b93}
+.cal .d{text-align:center;font-weight:550;color:#d4d4d8}
+.cal .h{grid-column:1;transform:translateY(-7px)}
+.cal .row{grid-column:2/7;border-top:1px solid #2a2a2e}
+.ev{position:absolute;border-radius:8px;padding:5px 7px;font-size:11px;line-height:1.25;overflow:hidden}
+.ev.busy{background:#1c1c1f}
+.ev.rdv{background:var(--violet);color:#fff;font-weight:600;box-shadow:0 0 26px rgba(109,41,217,.75);transform:translateY(-26px) scale(.86);opacity:0;transition:transform .7s var(--ease),opacity .35s}
+.ev.rdv svg{width:13px;height:11px;fill:#fff;margin:1px 0 3px}
+.ev.rdv small{display:block;font-size:10px;font-weight:550;opacity:.92}
+.device[data-state="2"] .ev.rdv,.device[data-state="3"] .ev.rdv{transform:none;opacity:1;transition-delay:.45s}
+.accepted{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:550;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s var(--ease)}
+.accepted i{width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.accepted svg{width:12px;height:12px;stroke:#000;stroke-width:2.4;fill:none}
+.device[data-state="2"] .accepted{opacity:1;transform:none;transition-delay:1s}
+/* écran 3 : le paiement */
+.paid-top{justify-content:flex-start;gap:8px}
+.paid-top i{width:8px;height:8px;border-radius:50%;background:var(--violet-clair)}
+.amount{margin:auto 0 0;font-weight:800;font-stretch:125%;letter-spacing:-.045em;line-height:1;font-size:76px;color:#fff;display:flex;align-items:baseline}
+.amount .cur{font-size:.5em;margin-left:.12em;letter-spacing:0}
+.amount .plus{font-size:.6em;margin-right:.06em;color:var(--violet-clair)}
+.paid-for{font-size:14.5px;color:#d4d4d8;margin:10px 0 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-top:auto;border-radius:999px;background:#1c1c1f}
+.seg button{height:40px;border:0;border-radius:999px;background:transparent;font:550 14px var(--f);color:#d4d4d8;cursor:pointer;transition:background .25s,color .25s}
+.seg button[aria-pressed="true"]{background:#fff;color:#000}
+/* les étapes */
+.steps{list-style:none;margin:0;padding:0;position:relative;z-index:1}
+.step{min-height:50svh;padding:22px 0 0;max-width:30em}
+.step:last-child{min-height:40svh}
+.step .n{display:none}
+.step h3{font-size:clamp(27px,1.5vw + 21px,42px);line-height:1.02;margin-bottom:10px}
+.step p{margin:0;font-size:16.5px;line-height:1.5}
+.js .step{transition:opacity .45s}
+.js .step:not(.on){opacity:.28}
+
+/* records */
+.records{padding:72px 0}
+.records .lead{margin-top:14px;font-size:15.5px;color:var(--doux)}
+.rec-list{list-style:none;margin:26px 0 0;padding:0}
+.rec{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:18px;row-gap:8px;padding:16px 0;border-top:1px solid var(--filet)}
+.rec:last-child{border-bottom:1px solid var(--filet);grid-template-columns:1fr}
+.rec-n{font-weight:800;font-stretch:125%;letter-spacing:-.05em;line-height:.9;color:var(--encre);font-size:66px;display:flex;align-items:baseline;white-space:nowrap}
+.rec-n .sfx{color:var(--violet)}
+.rec-t{display:flex;flex-direction:column;gap:8px}
+.rec-t b{font-size:17.5px;font-weight:650;font-stretch:105%;letter-spacing:-.02em;color:var(--encre);line-height:1.2}
+.who{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--doux)}
+.who img{width:26px;height:26px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.who .faces img{width:26px;height:26px;border-width:1.5px;margin-left:-7px}
+.who .faces img:first-child{margin-left:0}
+.rec-note{margin:26px 0 0;font-size:clamp(20px,1.2vw + 15px,30px);line-height:1.2;font-weight:680;font-stretch:115%;letter-spacing:-.025em;color:var(--encre);max-width:30em;text-wrap:balance}
+/* compteur à rouleaux */
+.odo{display:inline-flex;align-items:baseline}
+.oc{display:inline-block;height:1em;line-height:1;overflow:hidden;text-align:center;letter-spacing:0;transition:width .6s var(--ease),margin .6s var(--ease)}
+.oc .os{display:flex;flex-direction:column;align-items:center;transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.oc .os span{display:block;height:1em;line-height:1}
+.odo .sp{display:inline-block;width:.24em}
+
+/* sales leaders */
+.leaders{padding:24px 0 72px}
+.leaders .lead{display:none}
+.people{display:grid;gap:22px;margin-top:26px}
+.person{display:grid;grid-template-columns:80px 1fr;gap:16px;align-items:start}
+.person img{width:80px;height:80px;border-radius:18px;object-fit:cover;filter:grayscale(1) contrast(1.1);box-shadow:0 0 0 1px var(--filet)}
+.person h3{font-size:22px;line-height:1.05}
+.person .role{font-size:14px;color:var(--texte);font-weight:550;margin:5px 0 6px}
+.person p{margin:0;font-size:15.5px}
+
+/* avis */
+.avis{padding:48px 0 72px;overflow:hidden}
+.marquee{margin-top:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline-offset:-3px}
+.marquee::-webkit-scrollbar{display:none}
+.track{display:flex;gap:12px;width:max-content;padding:0 var(--g)}
+.quote{margin:0;width:min(310px,80vw);flex:none;background:var(--surface);border-radius:22px;padding:22px 20px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;scroll-snap-align:start;scroll-margin-left:var(--g)}
+.quote p{margin:0;font-size:18.5px;line-height:1.36;font-weight:520;letter-spacing:-.02em;color:var(--encre)}
+.quote figcaption{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.3}
+.quote img{width:40px;height:40px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.08);pointer-events:none}
+.quote b{display:block;font-weight:600;color:var(--encre)}
+.quote figcaption span{color:var(--doux)}
+.drag-hint{margin:14px 0 0;font-size:14px;color:var(--doux)}
+
+/* inscription */
+.join{position:relative;padding:48px 0 64px;overflow:hidden}
+.side-light{position:absolute;top:0;bottom:0;right:0;width:min(60vw,560px);pointer-events:none;
+  background:radial-gradient(60% 46% at 100% 50%,rgba(109,41,217,.42),rgba(185,140,240,.18) 55%,rgba(255,255,255,0) 80%);opacity:0;transform:scaleX(.6);transition:opacity .5s,transform 1.2s var(--ease);transform-origin:100% 50%}
+.join.flash .side-light{opacity:1;transform:none}
+.join.flash.fade .side-light{opacity:0;transition:opacity 2.4s}
+.join .wrap{position:relative;display:grid;gap:22px}
+.join .lead{margin-top:12px}
+.box{background:transparent}
+form{display:grid;gap:12px}
+.field{display:grid;gap:6px}
+.field label{font-size:14.5px;font-weight:560;color:var(--encre)}
+.field label small{font-weight:400;color:var(--doux);font-size:13.5px}
+input[type=text],input[type=tel],input[type=email]{font:16.5px/1.2 var(--f);height:52px;padding:0 16px;border:1.5px solid transparent;border-radius:14px;background:var(--surface);color:var(--encre);width:100%;transition:border-color .15s,background .15s}
+input::placeholder{color:#a1a1aa}
+input:focus{outline:none;border-color:var(--encre);background:#fff}
+input[aria-invalid=true]{border-color:#c0262d;background:#fff}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:14.5px;font-weight:560;color:var(--encre);padding:0;margin-bottom:8px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{display:flex;align-items:center;justify-content:center;height:44px;padding:0 6px;border-radius:999px;background:var(--surface);font-size:14.5px;font-weight:540;color:var(--encre);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.chips input:checked+label{background:var(--encre);color:#fff}
+.chips input:focus-visible+label{outline:2px solid var(--violet);outline-offset:3px}
+.chips.two{grid-template-columns:1fr 1fr}
+.chips.four{grid-template-columns:repeat(4,1fr)}
+.opt{font-weight:400;color:var(--doux);font-size:13px;margin-left:4px}
+.sep{display:flex;align-items:center;gap:12px;margin:10px 0 0;font-size:13px;font-weight:540;color:var(--doux)}
+.sep:before,.sep:after{content:'';height:1px;background:var(--filet);flex:1}
+/* période */
+.period{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.period label{display:block;font-size:12.5px;color:var(--doux);margin:0 0 5px 2px}
+select{appearance:none;-webkit-appearance:none;font:16px/1.2 var(--f);height:52px;padding:0 36px 0 14px;border:1.5px solid transparent;border-radius:14px;color:var(--encre);width:100%;cursor:pointer;
+  background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2374747c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px}
+select:focus{outline:none;border-color:var(--encre);background-color:#fff}
+select[aria-invalid=true]{border-color:#c0262d}
+/* CV */
+.file{position:relative}
+.file input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.flabel{font-size:14.5px;font-weight:560;color:var(--encre)}
+.flabel small{font-weight:400;color:var(--doux);font-size:13.5px}
+.field label.pick{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border:1.5px dashed #cfcfd6;border-radius:14px;font-size:15px;font-weight:540;color:var(--encre);cursor:pointer;transition:border-color .15s,background .15s}
+.field label.pick:hover{border-color:var(--encre)}
+.file input:focus-visible+label.pick{outline:2px solid var(--violet);outline-offset:3px}
+.pick svg{flex:none}
+.pick span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick small{color:var(--doux);font-size:12.5px;font-weight:400;white-space:nowrap}
+.file.has label.pick{border-style:solid;border-color:var(--encre);background:#fff}
+.cv-x{position:absolute;right:8px;bottom:8px;height:36px;padding:0 12px;border:0;border-radius:10px;background:var(--surface);font:540 13.5px var(--f);color:var(--encre);cursor:pointer}
+.cv-note{margin:0 0 22px;padding:12px 14px;border-radius:12px;background:var(--surface);font-size:14px;color:var(--texte)}
+.submit{width:100%;margin-top:6px;height:58px;font-size:16.5px}
+.submit[disabled]{opacity:.55;cursor:progress}
+.err{display:none;margin:0;color:#c0262d;font-size:14.5px;font-weight:500}
+.legal{margin:2px 0 0;font-size:12.5px;line-height:1.45;color:var(--doux)}
+.done{display:none}
+.done.on{display:block;animation:rise .7s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.ticket{display:flex;align-items:flex-end;gap:14px;margin:0 0 26px}
+.ticket .odo{font-weight:800;font-stretch:125%;letter-spacing:-.05em;font-size:96px;line-height:.85;color:var(--encre)}
+.ticket .no{font-weight:700;font-stretch:125%;font-size:30px;line-height:1;color:var(--violet);margin-right:-6px;align-self:flex-start;margin-top:6px}
+.ticket>span:last-child{font-size:15px;line-height:1.35;color:var(--texte);padding-bottom:6px}
+.next{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:16px;counter-reset:n}
+.next li{display:grid;grid-template-columns:26px 1fr;gap:12px;counter-increment:n}
+.next li:before{content:counter(n);font-weight:780;font-stretch:125%;font-size:17px;line-height:1.35;color:var(--encre)}
+.next b{display:block;color:var(--encre);font-weight:620;font-size:16.5px;letter-spacing:-.01em}
+.next span{font-size:15px;color:var(--doux)}
+.skool{display:grid;gap:12px;padding:18px;border-radius:20px;background:var(--surface)}
+.skool-head{display:flex;align-items:center;gap:12px}
+.skool-head img{width:40px;height:40px;border-radius:10px;filter:grayscale(1)}
+.skool-head b{display:block;font-size:15.5px;font-weight:620;color:var(--encre)}
+.skool-head span{font-size:13.5px;color:var(--doux);line-height:1.35}
+.skool .btn{width:100%}
+
+/* pied de page */
+
+/* bouton fixe sur téléphone */
+.dock{position:fixed;left:14px;right:14px;bottom:max(12px,env(safe-area-inset-bottom));z-index:45;transform:translateY(150%);transition:transform .45s var(--ease)}
+.dock.on{transform:none}
+.dock .btn{width:100%;height:54px;box-shadow:0 10px 28px -12px rgba(0,0,0,.35)}
+
+@media (min-width:860px){
+  :root{--g:40px}
+  html{scroll-padding-top:96px}
+  .hero{min-height:min(100svh,940px);justify-content:center;padding:120px 0 70px;padding-left:max(var(--g),calc((100vw - var(--max))/2 + var(--g)))}
+  .hero>*:not(.feed){position:relative;z-index:2;max-width:min(680px,48vw)}
+  .hero h1{font-size:min(84px,5.8vw);line-height:.95}
+  .hero .lead{margin-top:28px;max-width:min(500px,36vw)}
+  .lead-long{display:inline}.lead-short{display:none}
+  .feed{order:0;position:absolute;top:0;bottom:0;right:0;left:54%;margin:0;padding:0 var(--g);display:flex;align-items:center;justify-content:center}
+  .feed:after{width:60%;right:0;background:radial-gradient(62% 56% at 100% 50%,rgba(109,41,217,.34),rgba(185,140,240,.14) 55%,rgba(255,255,255,0) 82%)}
+  .feed-in{width:min(420px,100%)}
+  .total{margin-bottom:16px}
+  .total>span{font-size:40px}
+  .cards{--step:94px;height:372px}
+  .card{padding:15px 16px;gap:14px;grid-template-columns:42px minmax(0,1fr) auto}
+  .card .ic{width:42px;height:42px}
+  .card .ct b{font-size:15.5px}
+  .card .ct span{font-size:14.5px}
+  .card .amt{font-size:22px}
+  .cta{margin-top:36px}
+  .story{padding:clamp(96px,9vw,150px) 0 40px}
+  .story-body{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:0}
+  .stage{grid-column:2;grid-row:1;height:100svh;top:0;background:none}
+  .steps{grid-column:1;grid-row:1}
+  .step{min-height:80svh;display:flex;flex-direction:column;justify-content:center;padding:0}
+  .step:first-child{min-height:70svh;justify-content:flex-start;padding-top:8svh}
+  .step:last-child{min-height:85svh}
+  .step .n{display:block;font-weight:780;font-stretch:125%;font-size:18px;color:var(--doux);margin-bottom:14px}
+  .step p{font-size:18px}
+  .records{padding:clamp(96px,10vw,160px) 0}
+  .records .lead{font-size:17px}
+  .rec-list{margin-top:44px}
+  .rec,.rec:last-child{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;column-gap:56px;padding:26px 0}
+  .rec-n{font-size:clamp(96px,8vw + 30px,168px);justify-content:flex-end}
+  .rec-t{padding-bottom:12px}
+  .rec-t b{font-size:clamp(20px,.8vw + 16px,26px)}
+  .who{font-size:15px}
+  .who img,.who .faces img{width:30px;height:30px}
+  .leaders{padding:0 0 clamp(96px,10vw,160px)}
+  .leaders .lead{display:block;margin-top:16px}
+  .people{grid-template-columns:1fr 1fr;gap:48px;margin-top:44px}
+  .person{grid-template-columns:160px 1fr;gap:26px;align-items:start}
+  .person img{width:160px;height:160px;border-radius:30px}
+  .person h3{font-size:30px}
+  .person .role{font-size:15px;margin:8px 0 10px}
+  .person p{font-size:16.5px}
+  .avis{padding:clamp(96px,9vw,140px) 0}
+  .marquee{overflow:visible;scroll-snap-type:none;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .marquee:active{cursor:grabbing}
+  .track{will-change:transform;gap:16px}
+  .quote{width:380px;padding:30px 28px 24px}
+  .quote p{font-size:21px}
+  .drag-hint{display:none}
+  .join{padding:clamp(96px,10vw,160px) 0}
+  .join .wrap{grid-template-columns:1fr minmax(0,520px);gap:64px;align-items:start}
+  .box{background:#fff;border-radius:28px;padding:36px;box-shadow:0 0 0 1px var(--filet),var(--ombre)}
+  input[type=text],input[type=tel],input[type=email]{height:56px}
+  form{gap:14px}
+  .dock{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition-duration:.01ms!important}
+}
+
+/* retouche du site : étapes du défilé rapprochées */
+.step{min-height:35svh}
+.step:last-child{min-height:32svh}
+@media (min-width:860px){
+  .step{min-height:56svh}
+  /* Le téléphone est centré dans l'écran (.stage fait 100svh). Le premier texte est centré à 50svh sous le haut
+     du défilé et le dernier à 50svh au-dessus du bas : chacun s'aligne ainsi sur le centre du téléphone
+     quand celui-ci se fige, puis quand il se libère. */
+  .step:first-child{min-height:80svh;justify-content:center;padding-top:20svh}
+  .step:last-child{min-height:78svh;padding-bottom:22svh}
+}
+/* retouche du site : sur téléphone, les cartes « Exemple de semaine » passent sous le bouton et sa mention,
+   avant la ligne des portraits ; le titre remonte donc sous l'en-tête */
+@media (max-width:859px){
+  .hero{padding-top:92px}
+  .feed{order:1;margin:28px calc(-1 * var(--g)) 0;padding:0 var(--g)}
+  .feed:after{top:0}
+  .hero .proof{order:2}
+}
+/* retouche du site : la fiche d'inscription passe sous le texte, sur toute la largeur.
+   Le formulaire est une grille de 6 colonnes : 2 champs par ligne ; quand l'écran est assez large, les trois champs
+   obligatoires tiennent sur la première ligne. Les deux listes de la période gardent une demi-largeur, sinon
+   « Septembre 2027 » y serait tronqué. */
+@media (min-width:860px){
+  .join .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+  .box{padding:40px}
+  form{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 18px;align-items:start}
+  form>.field,form>fieldset{grid-column:span 3}
+  form>.field:nth-child(3),form>.sep,form>.err,form>#cvBox,form>.submit,form>.legal{grid-column:1/-1}
+  select{padding:0 32px 0 12px}
+  .done.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;align-items:start}
+  .done.on>.ticket,.done.on>.cv-note{grid-column:1/-1}
+}
+@media (min-width:860px) and (max-width:959px){
+  select{font-size:15px}
+}
+@media (min-width:1100px){
+  form>.field:nth-child(-n+3){grid-column:span 2}
+  form>.submit{grid-column:span 2;margin-top:0}
+  form>.legal{grid-column:span 4;align-self:center;margin:0}
+}
+</style>
+<link rel="stylesheet" href="assets/chrome.css">
+</head>
+<body class="page-carriere">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="logo" href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="109" height="23"></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-methode">Méthode<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu" id="menu-methode"><a href="methode-entretiens.html"><span class="k">01</span><span><b>Mener les entretiens</b><small>Note de cadrage, lien d&#x27;entretien nominatif par collaborateur, relevé des tâches et des blocages</small></span></a><a href="methode-comprendre.html"><span class="k">02</span><span><b>Comprendre votre fonctionnement</b><small>Cartographie des processus, cartographie du système d&#x27;information, maturité des données</small></span></a><a href="methode-cible.html"><span class="k">03</span><span><b>Identifier les opportunités IA</b><small>Portefeuille d&#x27;opportunités chiffrées, matrice impact/effort, feuille de route</small></span></a><a href="methode-agents.html"><span class="k">04</span><span><b>Créer et déployer vos agents IA</b><small>Cahier des charges, arbitrage build ou buy, agents en production</small></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-usage.html">Cas d'usage</a>
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-secteurs">Secteurs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu menu-simple" id="menu-secteurs"><a href="secteur-industrie-energie.html"><span><b>Industrie, énergie et construction</b></span></a><a href="secteur-conseil-services.html"><span><b>Conseil et services aux entreprises</b></span></a><a href="secteur-commerce-logistique.html"><span><b>Commerce, distribution et logistique</b></span></a><a href="secteur-finance-assurance.html"><span><b>Finance et assurance</b></span></a><a href="secteur-sante-formation.html"><span><b>Santé, formation et économie sociale</b></span></a><a href="secteur-technologie.html"><span><b>Technologie et logiciel</b></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-clients.html">Cas clients</a>
+    <a class="nav-link" href="offre.html">Offre</a>
+    <a class="nav-link" href="carriere.html">Carrière</a>
+    <a class="btn btn-sec nav-cta" href="https://prismia-bdr-management.vercel.app/login">Connexion</a>
+    <a class="btn nav-cta" href="#f">Rejoindre la liste d'attente</a>
+  </nav>
+  <div class="top-actions">
+    <a class="btn btn-sm btn-sec" href="https://prismia-bdr-management.vercel.app/login">Connexion</a>
+    <a class="btn btn-sm" href="#f">Rejoindre</a>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="hero">
+  <h1>Décroche des <span class="nw">rendez-vous.</span> <span class="nw">Sois payé</span> <span class="nw">pour chacun.</span></h1>
+  <p class="lead"><span class="lead-short"><span class="money">50&nbsp;à&nbsp;200&nbsp;€</span> par rendez-vous. À distance, en parallèle de tes études.</span><span class="lead-long">Tu appelles des dirigeants pour Prismia, à distance et en parallèle de tes études. Chaque rendez-vous qui a lieu te rapporte <span class="money">50&nbsp;à&nbsp;200&nbsp;€</span>.</span></p>
+  <div class="feed" aria-hidden="true">
+    <div class="feed-in">
+      <p class="total"><small>Exemple de semaine</small><span><span class="plus">+</span><span id="total">0</span><span class="eur">€</span></span></p>
+      <div class="cards"></div>
+    </div>
+  </div>
+  <div class="cta"><a class="btn" href="#f" id="heroCta">Rejoindre la liste d'attente</a><span class="note">30 secondes. Le reste est facultatif.</span></div>
+  <a class="proof" href="#avis"><span class="faces"><img src="assets/avis/samuel.jpg" alt="" width="34" height="34" loading="lazy"><img src="assets/avis/kelyjah.jpg" alt="" width="34" height="34" loading="lazy"><img src="assets/avis/luc.jpg" alt="" width="34" height="34" loading="lazy"><img src="assets/avis/adam.jpg" alt="" width="34" height="34" loading="lazy"><img src="assets/avis/victor.jpg" alt="" width="34" height="34" loading="lazy"><img src="assets/avis/arthur.jpg" alt="" width="34" height="34" loading="lazy"></span><span>Samuel, Kelyjah, Luc et plus de 30 étudiants sont déjà passés par là.</span></a>
+</section>
+
+<section class="story" id="job">
+  <div class="wrap">
+    <h2>Un <span class="nw">rendez-vous,</span> de l'appel au paiement</h2>
+    <div class="story-body">
+      <div class="stage">
+        <div class="device" data-state="1">
+          <div class="scr s1" aria-hidden="true">
+            <div class="call-top"><span class="live">Appel en cours</span><span class="timer" id="timer">02:12</span></div>
+            <div class="call-who">
+              <div class="call-ava"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h.01M15 11h.01"/></svg></div>
+              <b>Directrice des opérations</b><span>PME industrielle, 120 salariés</span>
+            </div>
+            <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="call-btns">
+              <span><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+              <span><svg viewBox="0 0 24 24"><path d="M6 5h.01M12 5h.01M18 5h.01M6 11h.01M12 11h.01M18 11h.01M6 17h.01M12 17h.01M18 17h.01" stroke-width="3"/></svg></span>
+              <span><svg viewBox="0 0 24 24"><path d="M4.5 14.5c4.4-4.4 10.6-4.4 15 0l-1.8 2.3-3.4-1.3v-2.2a10 10 0 0 0-4.6 0v2.2l-3.4 1.3z"/></svg></span>
+            </div>
+          </div>
+          <div class="scr s2" aria-hidden="true">
+            <div class="cal-top"><b>Son agenda</b><span>Semaine prochaine</span></div>
+            <div class="cal" id="cal">
+              <span></span><span class="d">Lun</span><span class="d">Mar</span><span class="d">Mer</span><span class="d">Jeu</span><span class="d">Ven</span>
+              <span class="h" style="grid-row:2">9h</span><span class="row" style="grid-row:2"></span>
+              <span class="h" style="grid-row:3">10h</span><span class="row" style="grid-row:3"></span>
+              <span class="h" style="grid-row:4">11h</span><span class="row" style="grid-row:4"></span>
+              <span class="h" style="grid-row:5">12h</span><span class="row" style="grid-row:5"></span>
+              <div class="ev busy" style="--d:0;--t:0;--l:1"></div>
+              <div class="ev busy" style="--d:1;--t:2.5;--l:1"></div>
+              <div class="ev busy" style="--d:2;--t:.5;--l:1.5"></div>
+              <div class="ev busy" style="--d:4;--t:1;--l:1"></div>
+              <div class="ev busy" style="--d:3;--t:2.5;--l:1"></div>
+              <div class="ev busy" style="--d:0;--t:2;--l:.5"></div>
+              <div class="ev rdv" style="--d:3;--t:1.5;--l:1"><svg viewBox="0 0 25.4 22"><path d="M9.02858 8.92877L7.55377 6.3809L1.01565 17.6978L3.96279 17.7028L9.02858 8.92877Z"/><path d="M9.9569 10.5358L4.80377 19.4521H0L1.46733 21.995L6.2711 21.9925L7.61116 19.6717L7.73593 19.4546L11.4217 13.0687L9.9569 10.5358Z"/><path d="M10.3063 19.4446L8.83643 21.995L21.9052 21.9975L20.4353 19.4446H10.3063Z"/><path d="M12.6944 15.3022L11.2321 17.8376L21.5309 17.8401L23.934 22L25.4013 19.4596L22.9982 15.3022H12.6944Z"/><path d="M18.7734 13.0787L21.718 13.0762L15.1849 1.75681L13.7076 4.30717L18.7734 13.0787Z"/><path d="M16.9167 13.0812L11.7711 4.15994L14.1742 0H11.2371L8.83893 4.15994L13.9921 13.0837L16.9167 13.0812Z"/></svg><small>10h30</small></div>
+            </div>
+            <div class="accepted"><i><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></i>Invitation acceptée</div>
+          </div>
+          <div class="scr s3">
+            <div class="paid-top"><i></i>Rendez-vous honoré</div>
+            <div class="amount" aria-live="polite"><span class="plus">+</span><span class="odo" id="amount" data-value="200">200</span><span class="cur">€</span></div>
+            <p class="paid-for" id="paidFor">pour un rendez-vous avec un grand groupe.</p>
+            <div class="seg" role="group" aria-label="Taille de l'entreprise">
+              <button type="button" data-v="50" data-for="pour un rendez-vous avec une PME." aria-pressed="false">PME</button>
+              <button type="button" data-v="200" data-for="pour un rendez-vous avec un grand groupe." aria-pressed="true">Grand groupe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ol class="steps">
+        <li class="step on" data-s="1"><span class="n">1</span><h3>Tu appelles</h3><p>Des dirigeants de PME et de grands groupes, depuis chez toi, à tes horaires. Deux semaines pour être opérationnel, puis un coaching chaque semaine.</p></li>
+        <li class="step" data-s="2"><span class="n">2</span><h3>Le <span class="nw">rendez-vous</span> est posé</h3><p>Le dirigeant accepte de rencontrer Prismia. Le créneau part directement dans son agenda.</p></li>
+        <li class="step" data-s="3"><span class="n">3</span><h3>Il a lieu. Tu es payé.</h3><p>50&nbsp;€ pour une PME, jusqu'à 200&nbsp;€ pour un grand groupe. Plus une commission sur chaque client signé grâce à toi.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="records" id="records"><div class="wrap"><h2>Les records à battre</h2><p class="lead">Chiffres de la plateforme Prismia, d&#x27;octobre 2025 à novembre 2026.</p><ul class="rec-list"><li class="rec"><span class="rec-n" data-value="27">27</span><div class="rec-t"><b>rendez-vous en une semaine</b><span class="who"><img src="assets/avis/adam.jpg" alt="" width="30" height="30" loading="lazy">Adam Anane</span></div></li><li class="rec"><span class="rec-n" data-value="11">11</span><div class="rec-t"><b>rendez-vous en une journée</b><span class="who"><img src="assets/avis/adam.jpg" alt="" width="30" height="30" loading="lazy">Adam Anane</span></div></li><li class="rec"><span class="rec-n" data-value="68">68</span><div class="rec-t"><b>rendez-vous en un mois</b><span class="who"><img src="assets/tom.png" alt="" width="30" height="30" loading="lazy">Tom Proust, cofondateur</span></div></li><li class="rec"><span class="rec-n" data-value="1 000+">1 000+</span><div class="rec-t"><b>rendez-vous décrochés par l&#x27;équipe depuis octobre 2025</b><span class="who"><span class="faces"><img src="assets/avis/luc.jpg" alt="" width="30" height="30" loading="lazy"><img src="assets/avis/kelyjah.jpg" alt="" width="30" height="30" loading="lazy"><img src="assets/avis/noe.jpg" alt="" width="30" height="30" loading="lazy"><img src="assets/avis/samuel.jpg" alt="" width="30" height="30" loading="lazy"></span>Toute l&#x27;équipe</span></div></li></ul><p class="rec-note">Des rendez-vous décrochés chez BNP Paribas, Société Générale, Decathlon, Safran.</p></div></section>
+
+<section class="leaders" id="equipe"><div class="wrap"><h2>Tes sales leaders</h2><p class="lead">Ils ont commencé au téléphone, comme toi. Aujourd&#x27;hui, ils forment l&#x27;équipe et écoutent tes appels.</p><div class="people"><article class="person"><img src="assets/avis/elouan.jpg" alt="Portrait de Elouan Le Bizec" width="150" height="150" loading="lazy"><div><h3>Elouan Le Bizec</h3><p class="role">Sales leader, EDHEC × ENSEEIHT</p><p>Ancien BDR. Il encadre l&#x27;équipe et lance les challenges de la semaine, avec une prime à la clé.</p></div></article><article class="person"><img src="assets/avis/antoine.jpg" alt="Portrait de Antoine Guilbaud" width="150" height="150" loading="lazy"><div><h3>Antoine Guilbaud</h3><p class="role">Team lead, Audencia</p><p>Ancien BDR. Il suit tes résultats et t&#x27;aide à passer chaque palier.</p></div></article></div></div></section>
+
+<section class="avis" id="avis">
+  <div class="wrap"><h2>Ce qu'en disent les BDR</h2></div>
+  <div class="marquee" id="marquee" tabindex="0" aria-label="Avis des BDR">
+    <div class="track" id="track"><figure class="quote"><p>« Je suis passé de quelqu&#x27;un qui n&#x27;osait pas décrocher son téléphone à un commercial à l&#x27;aise pour ouvrir sa propre boîte. »</p><figcaption><img src="assets/avis/samuel.jpg" alt="" width="42" height="42" loading="lazy"><div><b>Samuel Sadon</b><span>Université de Lille</span></div></figcaption></figure><figure class="quote"><p>« Je ne suis pas un exécutant qui suit un script à la lettre : je suis libre de tester mes propres approches. »</p><figcaption><img src="assets/avis/noe.jpg" alt="" width="42" height="42" loading="lazy"><div><b>Noé Coquin</b><span>GEM</span></div></figcaption></figure><figure class="quote"><p>« N&#x27;ayant pas eu d&#x27;expérience dans la vente auparavant, on m&#x27;a très vite fait confiance. »</p><figcaption><img src="assets/avis/kelyjah.jpg" alt="" width="42" height="42" loading="lazy"><div><b>Kelyjah Edwige</b><span>GEM</span></div></figcaption></figure><figure class="quote"><p>« Un énorme accélérateur si tu veux devenir sales dans la tech. »</p><figcaption><img src="assets/avis/lucas.jpg" alt="" width="42" height="42" loading="lazy"><div><b>Lucas</b><span>emlyon</span></div></figcaption></figure><figure class="quote"><p>« En prouvant mes résultats, j&#x27;ai pu évoluer très vite. »</p><figcaption><img src="assets/avis/adam.jpg" alt="" width="42" height="42" loading="lazy"><div><b>Adam Anane</b><span>GEM</span></div></figcaption></figure><figure class="quote"><p>« Tu peux bosser quand tu veux de n&#x27;importe où. »</p><figcaption><img src="assets/avis/luc.jpg" alt="" width="42" height="42" loading="lazy"><div><b>Luc Selliez</b><span>emlyon</span></div></figcaption></figure><figure class="quote"><p>« La prospection n&#x27;a plus de secret pour moi. »</p><figcaption><img src="assets/avis/maxime.jpg" alt="" width="42" height="42" loading="lazy"><div><b>Maxime Nativel</b><span>SKEMA</span></div></figcaption></figure><figure class="quote"><p>« Formation et coaching hebdo dispensé pour pouvoir progresser tout du long. »</p><figcaption><img src="assets/avis/victor.jpg" alt="" width="42" height="42" loading="lazy"><div><b>Victor</b><span>EDHEC</span></div></figcaption></figure><figure class="quote"><p>« En appelant des centaines de dirigeants par semaine tout en étant accompagné par l&#x27;équipe. »</p><figcaption><img src="assets/avis/arthur.jpg" alt="" width="42" height="42" loading="lazy"><div><b>Arthur Lemesle</b><span>Grenoble École de Management</span></div></figcaption></figure></div>
+  </div>
+  <div class="wrap"><p class="drag-hint">Fais glisser pour lire les autres avis.</p></div>
+</section>
+
+<section class="join" id="rejoindre">
+  <div class="side-light" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h2 id="joinTitle">Rejoins la liste d'attente</h2>
+      <p class="lead" id="joinLead">Ton prénom, ton numéro et ton e-mail suffisent. Un sales leader t'appelle sous 48&nbsp;h pour faire connaissance.</p>
+    </div>
+    <div class="box">
+      <div id="formBox">
+        <form id="f" novalidate>
+          <div class="field"><label for="prenom">Prénom</label><input type="text" id="prenom" name="prenom" autocomplete="given-name" placeholder="Ton prénom" required></div>
+          <div class="field"><label for="telephone">Téléphone</label><input type="tel" id="telephone" name="telephone" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></div>
+          <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="ton@email.com" maxlength="254" required></div>
+          <p class="sep"><span>Facultatif, pour t'appeler au bon moment</span></p>
+          <fieldset><legend>Format</legend>
+            <div class="chips two">
+              <input type="checkbox" name="format" id="fm1" value="freelance"><label for="fm1">Freelance au RDV</label>
+              <input type="checkbox" name="format" id="fm2" value="stage"><label for="fm2">Stage</label>
+            </div>
+          </fieldset>
+          <fieldset><legend>Disponibilité <span class="opt">à peu près, par semaine</span></legend>
+            <div class="chips four">
+              <input type="radio" name="heures" id="h1" value="moins-5"><label for="h1">&lt;&nbsp;5&nbsp;h</label>
+              <input type="radio" name="heures" id="h2" value="5-10"><label for="h2">5–10&nbsp;h</label>
+              <input type="radio" name="heures" id="h3" value="10-20"><label for="h3">10–20&nbsp;h</label>
+              <input type="radio" name="heures" id="h4" value="plus-20"><label for="h4">20&nbsp;h&nbsp;+</label>
+            </div>
+          </fieldset>
+          <fieldset><legend>Période</legend>
+            <div class="period">
+              <div><label for="debut">De</label><select id="debut" name="debut"><option value="maintenant">Dès maintenant</option></select></div>
+              <div><label for="fin">À</label><select id="fin" name="fin"><option value="">Pas de fin</option></select></div>
+            </div>
+          </fieldset>
+          <div class="field"><label for="ecole">École ou LinkedIn</label><input type="text" id="ecole" name="ecole_linkedin" autocomplete="off" autocapitalize="words" placeholder="ESSEC, ou linkedin.com/in/…" maxlength="200"></div>
+          <div class="field file" id="cvBox"><span class="flabel">CV <small>(facultatif)</small></span>
+            <input type="file" id="cv" accept="application/pdf,.pdf">
+            <label for="cv" class="pick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg><span id="cvTxt">Ajouter un PDF</span><small id="cvMax">4 Mo max</small></label>
+            <button type="button" class="cv-x" id="cvX" hidden>Retirer</button>
+          </div>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn submit" type="submit" id="go">Rejoindre la liste d'attente</button>
+          <p class="legal">Seuls ton prénom, ton numéro et ton e-mail sont obligatoires. Tes informations, et ton CV si tu l'ajoutes, servent seulement à te recontacter pour ce poste. Tu peux demander leur suppression à tout moment.</p>
+        </form>
+      </div>
+      <div class="done" id="done" aria-live="polite">
+        <div class="ticket" id="ticket"><span class="no">n°</span><span class="odo" id="pos"></span><span>ta place sur la liste d'attente</span></div>
+        <p class="cv-note" id="cvNote" hidden>Ton CV n'a pas pu être enregistré. Pas grave : on en parlera pendant l'appel.</p>
+        <ol class="next">
+          <li><div><b>Un premier appel</b><span>Pour faire connaissance et répondre à tes questions.</span></div></li>
+          <li><div><b>Deux semaines de formation</b><span>Avec un coach, avant ton premier vrai appel.</span></div></li>
+          <li><div><b>Ton premier rendez-vous</b><span>Et ta première prime, de 50 à 200&nbsp;€.</span></div></li>
+        </ol>
+        <div class="skool">
+          <div class="skool-head"><img src="assets/skool-community-icon.png" alt="" width="40" height="40"><div><b>Les Prospecteurs</b><span>La communauté Skool où les BDR Prismia se forment. Tu peux commencer dès maintenant.</span></div></div>
+          <a class="btn" href="https://www.skool.com/les-prospecteurs-5735/about" target="_blank" rel="noopener">Rejoindre Les Prospecteurs</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="104" height="22"></a>
+      <p>Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</p>
+      <p>Esplanade Simone Veil 1, 4000 Liège, Belgique<br>BCE et TVA BE 1037.102.719</p>
+      <p class="contact"><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a><a href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">Prismia sur LinkedIn</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="Pied de page"><div><h4>Méthode</h4><ul><li><a href="methode-entretiens.html">Mener les entretiens</a></li><li><a href="methode-comprendre.html">Comprendre votre fonctionnement</a></li><li><a href="methode-cible.html">Identifier les opportunités IA</a></li><li><a href="methode-agents.html">Créer et déployer vos agents IA</a></li><li><a href="cas-usage.html">Cas d'usage par industrie</a></li><li><a href="offre.html">Offre</a></li></ul></div><div><h4>Entreprise</h4><ul><li><a href="cas-clients.html">Cas clients</a></li><li><a href="faq.html">Questions fréquentes</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="partenariats.html">Partenariats</a></li><li><a href="presse.html">Presse</a></li><li><a href="contact.html">Contact</a></li><li><a href="carriere.html">Carrière</a></li></ul></div><div><h4>Confiance et légal</h4><ul><li><a href="conformite-rgpd.html">Conformité RGPD</a></li><li><a href="conformite-ai-act.html">Conformité AI Act</a></li><li><a href="conformite-souverainete.html">Souveraineté des données</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="cookies.html">Politique cookies</a></li><li><a href="conditions-intervention.html">Conditions d'intervention</a></li></ul></div></nav>
+    <div class="foot-base"><span>© 2026 Prismia SRL. Tous droits réservés.</span><span>Accord de sous-traitance article&nbsp;28</span><span>Information des personnes, article&nbsp;50</span><span>Données de mission stockées dans l'Union européenne</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="#f">Rejoindre la liste d'attente</a></div>
+
+<script src="assets/chrome.js" defer></script>
+<script>
+(function(){
+'use strict';
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+// Mesure d'audience sans cookie : un identifiant de visite aléatoire, oublié à la fermeture de l'onglet.
+var SRC = ((new URLSearchParams(location.search)).get('src') || 'direct').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) || 'direct';
+var VISITE = (function(){ var r = function(){ return Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }; try { var v = sessionStorage.getItem('pv-bdr'); if (!v) { v = r(); sessionStorage.setItem('pv-bdr', v); } return v; } catch (e) { return r(); } })();
+function track(type, valeur){
+  if (location.protocol === 'file:') return;
+  try {
+    var b = JSON.stringify({page:'bdr', type:type, valeur:valeur || '', source:SRC, visite:VISITE});
+    if (navigator.sendBeacon && navigator.sendBeacon('/api/evenement', new Blob([b], {type:'application/json'}))) return;
+    fetch('/api/evenement', {method:'POST', body:b, keepalive:true, headers:{'Content-Type':'application/json'}}).catch(function(){});
+  } catch (e) {}
+}
+track('vue', '');
+if ('IntersectionObserver' in window) {
+  var seen = {};
+  var so = new IntersectionObserver(function(es){ es.forEach(function(e){ var id = e.target.id; if (e.isIntersecting && !seen[id]) { seen[id] = 1; track('section', id); so.unobserve(e.target); } }); }, {threshold:.35});
+  ['job', 'records', 'equipe', 'avis', 'rejoindre'].forEach(function(id){ var el = document.getElementById(id); if (el) so.observe(el); });
+}
+
+/* ---------- barre du haut et bouton fixe ---------- */
+var topBar = $('#top');
+addEventListener('scroll', function(){ topBar.classList.toggle('scrolled', scrollY > 8); }, {passive:true});
+var dock = $('#dock'), heroVisible = true, joinVisible = false;
+function dockUpdate(){ dock.classList.toggle('on', !heroVisible && !joinVisible); }
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(function(es){ heroVisible = es[0].isIntersecting; dockUpdate(); }).observe($('#heroCta'));
+  new IntersectionObserver(function(es){ joinVisible = es[0].isIntersecting; dockUpdate(); }, {rootMargin:'0px 0px -20% 0px'}).observe($('#rejoindre'));
+}
+
+/* ---------- compteurs à rouleaux ---------- */
+function measureDigits(el){
+  var probe = document.createElement('span'), cs = getComputedStyle(el), w = [];
+  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font-family:' + cs.fontFamily + ';font-weight:' + cs.fontWeight + ';font-stretch:' + cs.fontStretch + ';font-size:100px;letter-spacing:0';
+  document.body.appendChild(probe);
+  for (var d = 0; d < 10; d++) { probe.textContent = String(d); w.push(probe.getBoundingClientRect().width / 100); }
+  document.body.removeChild(probe);
+  w.ls = (parseFloat(cs.letterSpacing) || 0) / parseFloat(cs.fontSize); return w; // en em
+}
+// cols : nombre de colonnes fixes (les colonnes vides se replient), sinon une colonne par chiffre
+function Odo(el, cols){
+  this.el = el; this.n = cols || 0; this.w = measureDigits(el);
+  var txt = el.getAttribute('data-value') || el.textContent;
+  el.classList.add('odo'); el.setAttribute('role', 'img'); el.setAttribute('aria-label', txt);
+  this.build(txt);
+}
+Odo.prototype.pad = function(txt){ var c = txt.split(''); if (this.n) while (c.length < this.n) c.unshift(' '); return c; };
+Odo.prototype.build = function(txt){
+  var el = this.el, chars = this.pad(txt); el.textContent = ''; this.cols = [];
+  for (var i = 0; i < chars.length; i++) {
+    var ch = chars[i];
+    if (/[0-9]/.test(ch) || (this.n && ch === ' ')) {
+      var c = document.createElement('span'); c.className = 'oc'; c.setAttribute('aria-hidden', 'true');
+      var s = document.createElement('span'); s.className = 'os';
+      var html = '<span> </span>'; for (var d = 0; d < 10; d++) html += '<span>' + d + '</span>';
+      s.innerHTML = html; c.appendChild(s); el.appendChild(c);
+      this.cols.push({c:c, s:s});
+      this.set(this.cols.length - 1, ch === ' ' ? -1 : 0, true);
+    } else {
+      var t = document.createElement('span'); t.textContent = ch === ' ' ? '' : ch; t.setAttribute('aria-hidden', 'true');
+      if (ch === '+') t.className = 'sfx'; if (ch === ' ') t.className = 'sp';
+      el.appendChild(t); this.cols.push(null);
+    }
+  }
+};
+Odo.prototype.set = function(i, d, instant){
+  var col = this.cols[i]; if (!col) return;
+  if (instant) { col.s.style.transition = 'none'; col.c.style.transition = 'none'; }
+  col.s.style.transform = 'translateY(' + (-(d + 1)) + 'em)';
+  col.c.style.width = (d < 0 ? 0 : this.w[d]) + 'em'; col.c.style.marginRight = (d < 0 ? 0 : this.w.ls) + 'em';
+  if (instant) { void col.s.offsetWidth; col.s.style.transition = ''; col.c.style.transition = ''; }
+};
+Odo.prototype.show = function(txt, stagger){
+  var chars = this.pad(txt), self = this, k = 0;
+  chars.forEach(function(ch, i){
+    var col = self.cols[i]; if (!col) return;
+    col.s.style.transitionDelay = (stagger ? k++ * stagger : 0) + 'ms';
+    self.set(i, ch === ' ' ? -1 : +ch);
+  });
+  this.el.setAttribute('aria-label', txt.trim());
+};
+
+/* ---------- le héros : les rendez-vous qui tombent ---------- */
+(function(){
+  var feed = $('.feed'), inner = $('.feed-in', feed), list = $('.cards', feed), totalEl = $('#total');
+  // exemples (taille d'entreprise -> prime : PME 50, scale-up 100, ETI 150, groupe 200)
+  var RDV = [
+    ['Directeur financier', 'ETI industrielle, 400 pers.', 'Jeudi, 10 h 30', 150],
+    ['Gérante', 'PME de services, 25 pers.', 'Mardi, 14 h', 50],
+    ['DSI', 'Groupe, 3 000 pers.', 'Vendredi, 9 h 30', 200],
+    ['Directeur des opérations', 'ETI logistique, 650 pers.', 'Lundi, 11 h', 150],
+    ['Fondateur', 'Scale-up, 80 pers.', 'Mercredi, 16 h', 100],
+    ['DRH', 'Groupe, 1 800 pers.', 'Jeudi, 15 h 30', 200],
+    ['Dirigeant', 'PME industrielle, 40 pers.', 'Mardi, 9 h', 50]
+  ];
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15.2l2 2 4-4"/></svg>';
+  var i = 0, sum = 0, odo = null, timer = 0, inView = true;
+  function make(d){
+    var c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = '<span class="ic">' + ICON + '</span><div class="ct"><b>Rendez-vous confirmé</b><span>' + d[0] + ' · ' + d[1] + '</span><small>' + d[2] + '</small></div><span class="amt">+' + d[3] + ' €</span>';
+    return c;
+  }
+  function place(){
+    var VISIBLE = innerWidth < 860 ? 3 : 4;   // 3 cartes sur téléphone, 4 sur ordinateur
+    $$('.card', list).forEach(function(c, k){
+      c.style.setProperty('--k', k);
+      if (k >= VISIBLE) { c.classList.add('out'); setTimeout(function(){ if (c.parentNode) c.parentNode.removeChild(c); }, 900); }
+    });
+  }
+  function add(animate){
+    var d = RDV[i % RDV.length]; i++;
+    var c = make(d);
+    if (animate) c.classList.add('in');
+    list.insertBefore(c, list.firstChild);
+    if (animate) { c.getBoundingClientRect(); requestAnimationFrame(function(){ c.classList.remove('in'); }); }
+    place();
+    sum = (sum + d[3] > 999) ? d[3] : sum + d[3];
+    if (odo) odo.show(String(sum), animate ? 90 : 0);
+  }
+  // trois rendez-vous déjà là au chargement, du plus ancien au plus récent
+  for (var n = 0; n < 3; n++) add(false);
+  fontsReady.then(function(){ totalEl.setAttribute('data-value', String(sum)); odo = new Odo(totalEl, 3); odo.show(String(sum), 0); });
+  function loop(){ clearTimeout(timer); if (reduce || !inView || document.hidden) return; timer = setTimeout(function(){ add(true); loop(); }, 2600); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ inView = es[0].isIntersecting; loop(); }).observe(feed);
+  document.addEventListener('visibilitychange', loop);
+  loop();
+  // sur ordinateur, la pile s'incline légèrement vers le pointeur
+  var hero = $('.hero');
+  hero.addEventListener('pointermove', function(e){
+    if (reduce || innerWidth < 860) return;
+    var r = feed.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    inner.style.transform = 'perspective(1400px) rotateY(' + (x * 7).toFixed(2) + 'deg) rotateX(' + (-y * 5).toFixed(2) + 'deg)';
+  });
+  hero.addEventListener('pointerleave', function(){ inner.style.transform = ''; });
+})();
+
+/* ---------- l'histoire d'un rendez-vous ---------- */
+(function(){
+  var dev = $('.device'), steps = $$('.step'), state = 1, timerEl = $('#timer'), bars = $$('#wave i');
+  var secs = 132, tick = null, waveRaf = 0, inView = false;
+  var cal = $('#cal');
+  function placeEvents(){
+    var rowH = 52, top0 = 26, colW = (cal.clientWidth - 30) / 5;
+    $$('.ev', cal).forEach(function(ev){
+      var cs = ev.style, d = +cs.getPropertyValue('--d'), t = +cs.getPropertyValue('--t'), l = +cs.getPropertyValue('--l');
+      ev.style.left = (30 + d * colW + 2) + 'px'; ev.style.width = (colW - 4) + 'px';
+      ev.style.top = (top0 + t * rowH + 2) + 'px'; ev.style.height = (l * rowH - 4) + 'px';
+    });
+  }
+  var stage = $('.stage');
+  function fit(){
+    var desk = innerWidth >= 860, h = stage.clientHeight;
+    var k = desk ? Math.min(1.3, h * .8 / 380) : Math.min(1, (h - 16) / 380, innerWidth * .74 / 300);
+    dev.style.transform = Math.abs(k - 1) > .01 ? 'scale(' + k.toFixed(3) + ')' : '';
+  }
+  placeEvents(); fit(); addEventListener('resize', function(){ placeEvents(); fit(); }); fontsReady.then(function(){ placeEvents(); fit(); });
+
+  function fmt(s){ var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; }
+  function waveLoop(now){
+    var t = now / 1000;
+    for (var i = 0; i < bars.length; i++) {
+      var env = .5 + .5 * Math.sin(t * 2.1 + i * .23) * Math.sin(t * .7 + i * .05);
+      var h = i < 26 ? 6 + 44 * Math.abs(env * (.55 + .45 * Math.sin(t * 9.3 + i * 1.7))) : 5 + 8 * Math.abs(Math.sin(i * 1.3));
+      bars[i].style.height = h.toFixed(1) + 'px';
+    }
+    waveRaf = requestAnimationFrame(waveLoop);
+  }
+  function callOn(on){
+    if (on && !reduce) {
+      if (!tick) tick = setInterval(function(){ secs++; timerEl.textContent = fmt(secs); }, 1000);
+      if (!waveRaf) waveRaf = requestAnimationFrame(waveLoop);
+    } else { clearInterval(tick); tick = null; cancelAnimationFrame(waveRaf); waveRaf = 0; }
+  }
+  var amount = $('#amount'), odo = null, segs = $$('.seg button'), paidFor = $('#paidFor'), touched = false, auto = null, played = false;
+  function pick(btn, user){
+    if (user) { touched = true; clearTimeout(auto); }
+    segs.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    paidFor.textContent = btn.getAttribute('data-for');
+    if (odo) odo.show(btn.getAttribute('data-v'), 70);
+  }
+  segs.forEach(function(b){ b.addEventListener('click', function(){ pick(b, true); }); });
+  function setState(s){
+    if (s === state) return; state = s; dev.setAttribute('data-state', s);
+    steps.forEach(function(el){ el.classList.toggle('on', +el.getAttribute('data-s') === s); });
+    callOn(s === 1 && inView);
+    if (s === 3 && odo && !touched && !played && !reduce) {
+      played = true; clearTimeout(auto);
+      setTimeout(function(){ if (!touched) pick(segs[0]); }, 350);
+      auto = setTimeout(function(){ if (!touched && state === 3) pick(segs[1]); }, 2000);
+    }
+  }
+  function onScroll(){
+    var mid = innerHeight * (innerWidth < 860 ? .72 : .75), s = 1;
+    steps.forEach(function(el){ if (el.querySelector('h3').getBoundingClientRect().top < mid) s = +el.getAttribute('data-s'); });
+    setState(s);
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ inView = es[0].isIntersecting; callOn(state === 1 && inView); }).observe(dev);
+  fontsReady.then(function(){ odo = new Odo(amount, 3); odo.show(state === 3 ? '200' : '0', 0); if (state === 3) played = true; });
+  onScroll();
+})();
+
+/* ---------- les records ---------- */
+fontsReady.then(function(){
+  $$('.rec-n').forEach(function(el){
+    var val = el.getAttribute('data-value'), o = new Odo(el);
+    if (reduce || !('IntersectionObserver' in window)) { o.show(val, 0); return; }
+    var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { io.disconnect(); setTimeout(function(){ o.show(val, 110); }, 100); } }, {threshold:.6});
+    io.observe(el);
+  });
+});
+
+/* ---------- les avis qui défilent ---------- */
+(function(){
+  var mq = $('#marquee'), tr = $('#track');
+  if (innerWidth < 860) return;
+  tr.innerHTML += tr.innerHTML.replace(/<figure class="quote"/g, '<figure class="quote" aria-hidden="true"');
+  var x = 0, speed = innerWidth < 860 ? 22 : 32, half = 0, drag = null, hover = false, vis = false, last = 0, raf = 0, vel = 0;
+  function measure(){ half = tr.scrollWidth / 2; }
+  measure(); addEventListener('resize', measure); fontsReady.then(measure);
+  function frame(now){
+    var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    if (!drag) { if (!hover && !reduce) x -= speed * dt; x += vel * dt; vel *= Math.exp(-dt * 4); }
+    if (half) { while (x <= -half) x += half; while (x > 0) x -= half; }
+    tr.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+    raf = vis ? requestAnimationFrame(frame) : 0;
+  }
+  function go(){ if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if (vis) go(); }).observe(mq); else { vis = true; go(); }
+  mq.addEventListener('mouseenter', function(){ hover = true; });
+  mq.addEventListener('mouseleave', function(){ hover = false; });
+  mq.addEventListener('pointerdown', function(e){ drag = {x:e.clientX, x0:x, t:performance.now(), lx:e.clientX}; vel = 0; if (mq.setPointerCapture) mq.setPointerCapture(e.pointerId); });
+  mq.addEventListener('pointermove', function(e){ if (!drag) return; var now = performance.now(); x = drag.x0 + (e.clientX - drag.x); vel = (e.clientX - drag.lx) / Math.max(.008, (now - drag.t) / 1000); drag.lx = e.clientX; drag.t = now; });
+  function up(){ drag = null; vel = Math.max(-1800, Math.min(1800, vel)); }
+  mq.addEventListener('pointerup', up); mq.addEventListener('pointercancel', up);
+  mq.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') { x -= 340; e.preventDefault(); } if (e.key === 'ArrowLeft') { x += 340; e.preventDefault(); } });
+})();
+
+/* ---------- l'inscription ---------- */
+(function(){
+  // Inscriptions : POST /api/liste-attente (serveur vitrine sur VPS-INTERNE), en multipart pour le CV facultatif.
+  var ENDPOINT = window.PRISMIA_LISTE_ENDPOINT || '/api/liste-attente';
+  var q = new URLSearchParams(location.search);
+  var f = $('#f'), go = $('#go'), err = $('#err'), join = $('#rejoindre');
+  var GO_TXT = 'Rejoindre la liste d\'attente';
+
+  // --- période : les 12 mois qui viennent (début) et 18 mois (fin) ---
+  var MOIS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  var d0 = new Date(), debut = $('#debut'), fin = $('#fin');
+  for (var i = 1; i <= 18; i++) {
+    var dt = new Date(d0.getFullYear(), d0.getMonth() + i, 1), v = dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2), t = MOIS[dt.getMonth()] + ' ' + dt.getFullYear();
+    if (i <= 12) debut.add(new Option(t, v));
+    fin.add(new Option(t, v));
+  }
+
+  // --- CV facultatif : PDF, 5 Mo au plus ---
+  var cv = $('#cv'), cvBox = $('#cvBox'), cvTxt = $('#cvTxt'), cvX = $('#cvX'), cvMax = $('#cvMax'), MAXCV = 4 * 1024 * 1024;
+  function cvReset(){ cv.value = ''; cvBox.classList.remove('has'); cvTxt.textContent = 'Ajouter un PDF'; cvMax.style.display = ''; cvX.hidden = true; }
+  cv.addEventListener('change', function(){
+    err.style.display = 'none';
+    var x = cv.files && cv.files[0]; if (!x) return cvReset();
+    if (!/\.pdf$/i.test(x.name) && x.type !== 'application/pdf') { cvReset(); err.textContent = 'Ton CV doit être un PDF.'; err.style.display = 'block'; return; }
+    if (x.size > MAXCV) { cvReset(); err.textContent = 'Ton CV est trop lourd : 4 Mo maximum.'; err.style.display = 'block'; return; }
+    cvBox.classList.add('has'); cvTxt.textContent = x.name; cvMax.style.display = 'none'; cvX.hidden = false;
+  });
+  cvX.addEventListener('click', cvReset);
+
+  function done(prenom, pos, cvStatut){
+    $('#joinTitle').textContent = 'C\'est noté, ' + prenom + '.';
+    $('#joinLead').textContent = 'Un sales leader t\'appelle sous 48 h. Garde ton téléphone à portée de main.';
+    document.documentElement.classList.add('joined');
+    $('#formBox').style.display = 'none'; $('#done').classList.add('on');
+    if (cvStatut && cvStatut !== 'ok') $('#cvNote').hidden = false;
+    if (pos) { var el = $('#pos'); el.setAttribute('data-value', String(pos)); var o = new Odo(el); setTimeout(function(){ o.show(String(pos), 120); }, 250); }
+    else $('#ticket').style.display = 'none';
+    join.classList.add('flash'); setTimeout(function(){ join.classList.add('fade'); }, 1400); setTimeout(function(){ join.classList.remove('flash', 'fade'); }, 4000);
+    var r = $('#joinTitle').getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * .4) scrollTo({top:scrollY + r.top - 90, behavior: reduce ? 'auto' : 'smooth'});
+  }
+  function bad(el, msg){ if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); } err.textContent = msg; err.style.display = 'block'; return false; }
+  var MSG = {
+    413: 'Ton CV est trop lourd : 4 Mo maximum. Retire-le ou envoie une version plus légère.',
+    429: 'Trop d\'envois depuis ce téléphone. Réessaie dans quelques minutes.',
+    prenom: 'Indique ton prénom, pour qu\'on sache comment t\'appeler.',
+    telephone: 'Ce numéro ne semble pas complet. Vérifie-le.',
+    email: 'Cette adresse e-mail ne semble pas complète. Vérifie-la.'
+  };
+  f.addEventListener('focusin', function once(){ track('formulaire', 'debut'); f.removeEventListener('focusin', once); });
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    $$('input, select', f).forEach(function(i){ i.removeAttribute('aria-invalid'); }); err.style.display = 'none';
+    var prenom = f.prenom.value.trim(), tel = f.telephone.value.replace(/[\s.\-()]/g, '');
+    if (!prenom) return bad(f.prenom, MSG.prenom);
+    if (!/^(\+|00)?\d{9,15}$/.test(tel)) return bad(f.telephone, MSG.telephone);
+    var email = f.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return bad(f.email, MSG.email);
+    if (fin.value && debut.value !== 'maintenant' && fin.value < debut.value) return bad(fin, 'La fin de ta période est avant son début.');
+    var fd = new FormData();
+    fd.append('prenom', prenom); fd.append('telephone', tel); fd.append('email', email);
+    fd.append('format', $$('input[name=format]:checked', f).map(function(i){ return i.value; }).join(','));
+    var h = $('input[name=heures]:checked', f); fd.append('heures', h ? h.value : '');
+    fd.append('debut', debut.value); fd.append('fin', fin.value);
+    fd.append('ecole_linkedin', f.ecole_linkedin.value.trim());
+    fd.append('source', SRC); fd.append('visite', VISITE);
+    if (cv.files && cv.files[0]) fd.append('cv', cv.files[0], cv.files[0].name);
+    go.disabled = true; go.textContent = (cv.files && cv.files[0]) ? 'Envoi de ton CV…' : 'Envoi en cours…';
+    fetch(ENDPOINT, {method:'POST', body: fd})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) { var e2 = new Error('http'); e2.code = r.status; e2.why = j && j.erreur; throw e2; } return j; }); })
+      .then(function(res){ done(prenom, res && res.position, res && res.cv); })
+      .catch(function(x){
+        go.disabled = false; go.textContent = GO_TXT;
+        if (x && x.why === 'prenom') return bad(f.prenom, MSG.prenom);
+        if (x && x.why === 'telephone') return bad(f.telephone, MSG.telephone);
+        if (x && x.why === 'email') return bad(f.email, MSG.email);
+        err.textContent = (x && MSG[x.code]) || 'Ton inscription n\'est pas partie. Vérifie ta connexion et réessaie.'; err.style.display = 'block';
+      });
+  });
+  // aperçu local de l'écran de confirmation (fichier ouvert sur le Mac seulement)
+  if ((location.protocol === 'file:' || /^(127\.0\.0\.1|localhost)$/.test(location.hostname)) && q.get('apercu') === 'confirmation') fontsReady.then(function(){ done('Camille', 37); });
+})();
+})();
+</script>
+</body>
+</html>

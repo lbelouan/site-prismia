@@ -1,0 +1,9 @@
+{
+  "name": "site-prismia",
+  "private": true,
+  "type": "module",
+  "description": "Site statique ; la seule dépendance sert à la fonction api/liste-attente.js (envoi des mails par SMTP).",
+  "dependencies": {
+    "nodemailer": "^10.6.1"
+  }
+}

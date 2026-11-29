@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Politique de confidentialité · Prismia</title>
+<meta name="description" content="Comment Prismia SRL traite les données personnelles collectées via ce site, conformément au Règlement (UE) 2016/679.">
+
+<meta name="theme-color" content="#FAF9F7">
+<link rel="canonical" href="https://www.prismia.be/confidentialite">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="Politique de confidentialité · Prismia">
+<meta property="og:locale" content="fr_BE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:description" content="Comment Prismia SRL traite les données personnelles collectées via ce site, conformément au Règlement (UE) 2016/679.">
+<meta property="og:url" content="https://www.prismia.be/confidentialite">
+<meta property="og:image" content="https://www.prismia.be/assets/social/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prismia, cabinet de diagnostic et de déploiement de l'intelligence artificielle.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Politique de confidentialité · Prismia">
+<meta name="twitter:description" content="Comment Prismia SRL traite les données personnelles collectées via ce site, conformément au Règlement (UE) 2016/679.">
+<meta name="twitter:image" content="https://www.prismia.be/assets/social/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="assets/langue.js?v=20260921093905"></script>
+<link rel="preload" href="assets/fonts/Inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Inter-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Newsreader-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/design-system.css?v=20260921093905">
+<script defer src="assets/base.js?v=20260921093905"></script>
+<style>
+/* Mise en page des pages légales. Un sommaire collant à gauche, le corps à
+   droite. Aucune couleur, aucun espacement, aucun rayon en dur : uniquement
+   des jetons du système. Ces règles sont identiques sur les quatre pages et
+   peuvent rejoindre design-system.css?v=20260921093905 telles quelles. */
+.pl-grille{align-items:start;}
+.pl-sommaire{
+  position:sticky;inset-block-start:calc(var(--h-nav) + var(--e-6));
+  display:flex;flex-direction:column;gap:var(--e-4);
+}
+.pl-sommaire ol{display:flex;flex-direction:column;gap:var(--e-2);}
+.pl-sommaire a{
+  display:block;font-size:var(--fs-petit);line-height:var(--lh-serre);
+  color:var(--texte-second);transition:color var(--t-normal) var(--courbe);
+}
+.pl-sommaire a:hover{color:var(--texte);}
+.pl-corps{display:flex;flex-direction:column;gap:var(--pile-entete);}
+.pl-sec{
+  display:flex;flex-direction:column;gap:var(--e-2);
+  scroll-margin-block-start:calc(var(--h-nav) + var(--e-8));
+}
+/* Rythme vertical du corps. Le numéro est le chapeau du titre et lui reste
+   collé ; ce qui suit le titre s'en détache ; une liste et un encadré
+   prennent plus d'air que deux paragraphes. */
+.pl-sec > h2{margin-block-start:0;}
+.pl-sec > p{margin-block-start:var(--e-3);}
+.pl-sec > ul,.pl-sec > ol,.pl-sec > dl,.pl-sec > figure,
+.pl-sec > .ps-carte{margin-block-start:var(--e-4);}
+.pl-sec > ul + p,.pl-sec > ol + p,.pl-sec > dl + p,.pl-sec > figure + p,
+.pl-sec > .ps-carte + p{margin-block-start:var(--e-4);}
+.pl-sec__num{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  letter-spacing:var(--ls-caps);color:var(--texte);
+}
+.pl-corps p{font-size:var(--fs-texte);line-height:var(--lh-texte);color:var(--texte-doux);
+  max-inline-size:var(--largeur-mesure);}
+.pl-corps a[href]{color:var(--texte);text-decoration:underline;text-underline-offset:2px;}
+.pl-corps a[href]:hover{color:var(--texte);}
+.pl-liste{display:flex;flex-direction:column;gap:var(--e-4);max-inline-size:var(--largeur-mesure);}
+.pl-liste li{
+  display:flex;gap:var(--e-3);align-items:flex-start;
+  font-size:var(--fs-texte);line-height:var(--lh-texte);color:var(--texte-doux);
+}
+.pl-liste li::before{
+  content:"";flex:0 0 6px;inline-size:6px;block-size:6px;margin-block-start:11px;
+  border-radius:var(--r-pastille);background:var(--filet-mauve);
+}
+.pl-identite{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--e-3) var(--e-6);}
+.pl-identite dt{font-size:var(--fs-mini);line-height:var(--lh-serre);color:var(--texte-second);}
+.pl-identite dd{font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte);}
+@media (max-width:1023px){
+  .pl-sommaire{position:static;}
+}
+@media (max-width:767px){
+  .pl-corps{gap:var(--e-12);}
+}
+@media (max-width:767px){
+  .pl-identite{grid-template-columns:minmax(0,1fr);gap:var(--e-1);}
+  .pl-identite dd{margin-block-end:var(--e-3);}
+}
+</style>
+</head>
+<body>
+
+<a class="ps-saut" href="#contenu">
+  <span class="lang-fr">Aller au contenu</span><span class="lang-en">Skip to content</span>
+</a>
+
+<nav id="navigation" class="ps-nav" aria-label="Navigation principale">
+  <div class="ps-contenu ps-nav__interieur">
+
+    <a href="index.html" class="ps-rangee" style="gap:var(--e-3)" aria-label="Prismia">
+      <img src="assets/logos/prismia/vectoriel/marque_prismia_violet.svg" alt="" width="26" height="22" decoding="async"><span class="ps-logo__mot">Prismia</span>
+    </a>
+
+    <div class="ps-nav__liens">
+
+      <div class="ps-nav__item" data-menu>
+        <button class="ps-nav__lien" aria-expanded="false" aria-controls="menu-methode" type="button">
+          <span class="lang-fr">Méthode</span><span class="lang-en">Method</span>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-chevron-bas"/></svg>
+        </button>
+        <div class="ps-menu" id="menu-methode" hidden>
+          <a class="ps-menu__item" href="methode-entretiens.html">
+            <strong><span class="lang-fr">Mener les entretiens</span><span class="lang-en">Run the interviews</span></strong>
+            <span><span class="lang-fr">Note de cadrage, lien d'entretien nominatif par collaborateur, relevé des tâches et des blocages</span><span class="lang-en">Scoping note, one named interview link per employee, record of tasks and blocking points</span></span>
+          </a>
+          <a class="ps-menu__item" href="methode-comprendre.html">
+            <strong><span class="lang-fr">Comprendre votre fonctionnement</span><span class="lang-en">Understand how the work runs</span></strong>
+            <span><span class="lang-fr">Cartographie des processus, cartographie du système d'information, maturité des données</span><span class="lang-en">Process mapping, information system map, data maturity</span></span>
+          </a>
+          <a class="ps-menu__item" href="methode-cible.html">
+            <strong><span class="lang-fr">Identifier les opportunités IA</span><span class="lang-en">Identify your AI opportunities</span></strong>
+            <span><span class="lang-fr">Portefeuille d'opportunités chiffrées, matrice impact/effort, feuille de route</span><span class="lang-en">Costed opportunity portfolio, impact/effort matrix, roadmap</span></span>
+          </a>
+          <a class="ps-menu__item" href="methode-agents.html">
+            <strong><span class="lang-fr">Créer et déployer vos agents IA</span><span class="lang-en">Build and deploy your AI agents</span></strong>
+            <span><span class="lang-fr">Cahier des charges, arbitrage build ou buy, agents en production</span><span class="lang-en">Specifications, build or buy call, agents in production</span></span>
+          </a>
+        </div>
+      </div>
+            <a class="ps-nav__lien" href="cas-usage.html"><span class="lang-fr">Cas d'usage</span><span class="lang-en">Use cases</span></a>
+
+      <div class="ps-nav__item" data-menu>
+        <button class="ps-nav__lien" aria-expanded="false" aria-controls="menu-secteurs" type="button">
+          <span class="lang-fr">Secteurs</span><span class="lang-en">Sectors</span>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-chevron-bas"/></svg>
+        </button>
+        <div class="ps-menu" id="menu-secteurs" hidden>
+          <a class="ps-menu__item" href="secteur-industrie-energie.html">
+            <strong><span class="lang-fr">Industrie, énergie et construction</span><span class="lang-en">Industry, energy and construction</span></strong>
+            </a>
+          <a class="ps-menu__item" href="secteur-conseil-services.html">
+            <strong><span class="lang-fr">Conseil et services aux entreprises</span><span class="lang-en">Consulting and business services</span></strong>
+            </a>
+          <a class="ps-menu__item" href="secteur-commerce-logistique.html">
+            <strong><span class="lang-fr">Commerce, distribution et logistique</span><span class="lang-en">Retail, distribution and logistics</span></strong>
+            </a>
+          <a class="ps-menu__item" href="secteur-finance-assurance.html">
+            <strong><span class="lang-fr">Finance et assurance</span><span class="lang-en">Finance and insurance</span></strong>
+            </a>
+          <a class="ps-menu__item" href="secteur-sante-formation.html">
+            <strong><span class="lang-fr">Santé, formation et économie sociale</span><span class="lang-en">Health, education and social economy</span></strong>
+            </a>
+          <a class="ps-menu__item" href="secteur-technologie.html">
+            <strong><span class="lang-fr">Technologie et logiciel</span><span class="lang-en">Technology and software</span></strong>
+            </a>
+        </div>
+      </div>
+      <a class="ps-nav__lien" href="cas-clients.html"><span class="lang-fr">Cas clients</span><span class="lang-en">Client stories</span></a>
+      <button class="ps-langue" type="button" aria-label="Switch to English">
+        <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-globe"/></svg>
+        <span data-langue-valeur>EN</span>
+      </button>
+    </div>
+
+    <div class="ps-rangee" style="gap:var(--e-3)">
+      <button class="ps-langue" type="button" aria-label="Switch to English">
+        <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-globe"/></svg>
+        <span data-langue-valeur>EN</span>
+      </button>
+      <a class="ps-bouton ps-bouton--principal"
+         href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia"
+         target="_blank" rel="noopener">
+        <span class="ps-seul-large"><span class="lang-fr">Obtenir une démonstration</span><span class="lang-en">Get a demo</span></span>
+        <span class="ps-seul-etroit"><span class="lang-fr">Démo</span><span class="lang-en">Demo</span></span>
+        <span class="ps-bouton__pastille" aria-hidden="true">
+          <svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg>
+        </span>
+      </a>
+      <button class="ps-bouton ps-bouton--discret" data-burger type="button" aria-expanded="false" aria-label="Menu">
+        <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-menu"/></svg>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<main id="contenu">
+
+  <section id="cf-entete" class="ps-section ps-section--lavande ps-section--serre">
+<style>
+#cf-entete .cf-duree{display:flex;flex-direction:column;gap:var(--e-3);}
+#cf-entete .cf-duree__barres{display:flex;align-items:flex-end;gap:var(--e-5);block-size:var(--e-32);}
+#cf-entete .cf-duree__barres span{flex:1 1 0;block-size:var(--h);border-radius:var(--r-xs);background:var(--c-mauve-300);}
+#cf-entete .cf-duree__barres span:nth-child(-n+2){background:var(--accent);}
+#cf-entete .cf-duree__socle{block-size:1px;background:var(--filet-fort);}
+</style>
+    <div class="ps-contenu">
+      <div class="ps-duo">
+      <div>
+      <div class="ps-entete">
+        <span class="ps-surtitre"><span class="lang-fr">Légal</span><span class="lang-en">Legal</span></span>
+        <h1><span class="lang-fr">Politique de confidentialité</span><span class="lang-en">Privacy policy</span></h1>
+        <p class="ps-chapeau"><span class="lang-fr">Comment Prismia SRL traite les données personnelles collectées via ce site, conformément au Règlement (UE) 2016/679, dit RGPD.</span><span class="lang-en">How Prismia SRL processes the personal data collected through this website, in accordance with Regulation (EU) 2016/679, the GDPR.</span></p>
+        <p class="ps-mini"><span class="lang-fr">Dernière mise à jour : 20 septembre 2026</span><span class="lang-en">Last updated: 20 September 2026</span></p>
+      </div>
+      </div>
+        <div class="ps-duo__figure ps-anime ps-anime--2" aria-hidden="true">
+          <div class="ps-duo__panneau cf-duree">
+            <div class="cf-duree__barres"><span style="--h:var(--e-32)"></span><span style="--h:var(--e-24)"></span><span style="--h:var(--e-20)"></span><span style="--h:var(--e-12)"></span><span style="--h:var(--e-6)"></span><span style="--h:var(--e-1)"></span></div>
+            <span class="cf-duree__socle"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--papier">
+    <div class="ps-contenu">
+      <div class="ps-grille pl-grille">
+
+        <nav class="ps-col-3 pl-sommaire" aria-labelledby="pl-sommaire-titre">
+          <p class="ps-surtitre ps-surtitre--sourd" id="pl-sommaire-titre"><span class="lang-fr">Sommaire</span><span class="lang-en">Contents</span></p>
+          <ol>
+            <li><a href="#responsable"><span class="lang-fr">Responsable de traitement</span><span class="lang-en">Data controller</span></a></li>
+            <li><a href="#collecte"><span class="lang-fr">Données collectées</span><span class="lang-en">Data we collect</span></a></li>
+            <li><a href="#finalites"><span class="lang-fr">Finalités et bases légales</span><span class="lang-en">Purposes and legal bases</span></a></li>
+            <li><a href="#durees"><span class="lang-fr">Durées de conservation</span><span class="lang-en">Retention periods</span></a></li>
+            <li><a href="#destinataires"><span class="lang-fr">Destinataires et prestataires</span><span class="lang-en">Recipients and processors</span></a></li>
+            <li><a href="#transferts"><span class="lang-fr">Transferts hors Union européenne</span><span class="lang-en">Transfers outside the European Union</span></a></li>
+            <li><a href="#missions"><span class="lang-fr">Données traitées en mission</span><span class="lang-en">Data processed on engagements</span></a></li>
+            <li><a href="#droits"><span class="lang-fr">Vos droits</span><span class="lang-en">Your rights</span></a></li>
+            <li><a href="#securite"><span class="lang-fr">Sécurité</span><span class="lang-en">Security</span></a></li>
+            <li><a href="#maj"><span class="lang-fr">Mises à jour</span><span class="lang-en">Updates</span></a></li>
+          </ol>
+        </nav>
+
+        <div class="ps-col-8 pl-corps">
+          <section class="pl-sec" id="responsable" aria-labelledby="h-responsable">
+            <span class="pl-sec__num">01</span>
+            <h2 id="h-responsable"><span class="lang-fr">Responsable de traitement</span><span class="lang-en">Data controller</span></h2>
+            <p><span class="lang-fr">Le responsable du traitement des données personnelles collectées via ce site est le suivant.</span><span class="lang-en">The controller of the personal data collected through this website is the following.</span></p>
+            <div class="ps-carte ps-carte--compacte">
+              <dl class="pl-identite">
+                <dt><span class="lang-fr">Société</span><span class="lang-en">Company</span></dt>
+                <dd><strong>PRISMIA SRL</strong></dd>
+                <dt><span class="lang-fr">Siège social</span><span class="lang-en">Registered office</span></dt>
+                <dd><span class="lang-fr">Esplanade Simone Veil 1, 4000 Liège, Belgique</span><span class="lang-en">Esplanade Simone Veil 1, 4000 Liège, Belgium</span></dd>
+                <dt><span class="lang-fr">BCE et TVA</span><span class="lang-en">Company and VAT number</span></dt>
+                <dd>BE 1037.102.719</dd>
+                <dt><span class="lang-fr">Représentant</span><span class="lang-en">Representative</span></dt>
+                <dd><span class="lang-fr">Timéo Lejeune, Administrateur</span><span class="lang-en">Timéo Lejeune, Director (statutory officer of the company)</span></dd>
+                <dt>Contact</dt>
+                <dd><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a></dd>
+                <dt><span class="lang-fr">Téléphone</span><span class="lang-en">Phone</span></dt>
+                <dd><a href="tel:+32498472705">+32 498 47 27 05</a></dd>
+              </dl>
+            </div>
+            <p><span class="lang-fr">Pour toute question relative à vos données personnelles, écrivez à cette adresse : nous répondons directement, sans formulaire ni intermédiaire.</span><span class="lang-en">For any question about your personal data, write to that address: we answer directly, with no form and no intermediary.</span></p>
+            <p><span class="lang-fr">Prismia SRL n'a pas désigné de délégué à la protection des données. Cette désignation n'est pas obligatoire au regard de l'article 37 du RGPD, compte tenu de la taille de la société et de la nature de ses activités. Les demandes relatives aux données personnelles sont traitées directement par l'Administrateur, à l'adresse indiquée ci-dessus.</span><span class="lang-en">Prismia SRL has not appointed a data protection officer. Such an appointment is not required under Article 37 of the GDPR, given the size of the company and the nature of its activities. Requests about personal data are handled directly by the Director, at the address given above.</span></p>
+          </section>
+
+          <section class="pl-sec" id="collecte" aria-labelledby="h-collecte">
+            <span class="pl-sec__num">02</span>
+            <h2 id="h-collecte"><span class="lang-fr">Données collectées</span><span class="lang-en">Data we collect</span></h2>
+            <p><span class="lang-fr">La consultation du site ne demande aucune création de compte et le site ne dépose aucun cookie de suivi, comme l'explique notre <a href="cookies.html">politique cookies</a>. Des données personnelles ne nous parviennent que lorsque vous choisissez de nous contacter.</span><span class="lang-en">Browsing the website requires no account and the site sets no tracking cookies, as explained in our <a href="cookies.html">cookie policy</a>. Personal data reaches us only when you choose to contact us.</span></p>
+            <ul class="pl-liste">
+              <li><span class="lang-fr"><strong>Prise de rendez-vous via Cal.com</strong> : nom, adresse électronique, société et fonction le cas échéant, créneau choisi et informations que vous renseignez librement.</span><span class="lang-en"><strong>Booking through Cal.com</strong>: name, email address, company and role where applicable, chosen time slot and any information you provide freely.</span></li>
+              <li><span class="lang-fr"><strong>Courriers électroniques</strong> que vous nous adressez : votre adresse, le contenu de vos messages et les pièces jointes éventuelles.</span><span class="lang-en"><strong>Emails</strong> you send us: your address, the content of your messages and any attachments.</span></li>
+            </ul>
+            <p><span class="lang-fr">Nous ne collectons aucune donnée sensible via ce site et nous ne procédons à aucun profilage des visiteurs.</span><span class="lang-en">We collect no special-category data through this website and we carry out no profiling of visitors.</span></p>
+          </section>
+
+          <section class="pl-sec" id="finalites" aria-labelledby="h-finalites">
+            <span class="pl-sec__num">03</span>
+            <h2 id="h-finalites"><span class="lang-fr">Finalités et bases légales</span><span class="lang-en">Purposes and legal bases</span></h2>
+            <ul class="pl-liste">
+              <li><span class="lang-fr"><strong>Répondre à vos demandes et organiser un rendez-vous</strong> : exécution de mesures précontractuelles prises à votre demande, article 6.1.b du RGPD.</span><span class="lang-en"><strong>Answering your requests and arranging a call</strong>: performance of pre-contractual steps taken at your request, Article 6(1)(b) GDPR.</span></li>
+              <li><span class="lang-fr"><strong>Assurer le suivi de la relation commerciale</strong> avec les prospects et clients qui nous ont contactés : intérêt légitime de Prismia à développer son activité, article 6.1.f du RGPD.</span><span class="lang-en"><strong>Following up the business relationship</strong> with prospects and clients who contacted us: Prismia's legitimate interest in developing its business, Article 6(1)(f) GDPR.</span></li>
+              <li><span class="lang-fr"><strong>Respecter nos obligations légales</strong> en matière de comptabilité et de facturation : obligation légale, article 6.1.c du RGPD.</span><span class="lang-en"><strong>Meeting our legal obligations</strong> in accounting and invoicing: legal obligation, Article 6(1)(c) GDPR.</span></li>
+              <li><span class="lang-fr"><strong>Prospecter des organisations et des personnes</strong> dont la fonction est en rapport avec nos services, et suivre ces échanges dans notre outil interne de gestion commerciale : intérêt légitime de Prismia à développer son activité, article 6.1.f du RGPD. Ces données proviennent de nos échanges, de sources professionnelles publiquement accessibles et de mises en relation. Vous pouvez vous y opposer à tout moment et sans avoir à vous justifier, par un message à <a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a>.</span><span class="lang-en"><strong>Approaching organisations and people</strong> whose role relates to our services, and following those exchanges in our internal sales management tool: Prismia's legitimate interest in developing its business, Article 6(1)(f) GDPR. That data comes from our exchanges, from publicly accessible professional sources and from introductions. You can object at any time and without giving a reason, by writing to <a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a>.</span></li>
+              <li><span class="lang-fr"><strong>Publier des témoignages et des logos de clients</strong> sur ce site : la base légale est votre consentement, article 6.1.a du RGPD. Aucun témoignage nominatif et aucun logo n'est publié sans l'accord préalable de la personne citée et de la société concernée. Cet accord se retire à tout moment, sans motif, par un message à <a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a> : la publication est alors retirée du site sans délai, sans que cela remette en cause la licéité de la publication antérieure.</span><span class="lang-en"><strong>Publishing client testimonials and logos</strong> on this site: the legal basis is your consent, Article 6(1)(a) GDPR. No named testimonial and no logo is published without the prior agreement of the person quoted and of the company concerned. That agreement can be withdrawn at any time, without giving a reason, by writing to <a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a>: the publication is then removed from the site without delay, which does not affect the lawfulness of the publication before that point.</span></li>
+              <li><span class="lang-fr"><strong>Assurer le fonctionnement technique et la sécurité du site</strong> : l'affichage d'une page transmet à l'hébergeur les données techniques de votre navigateur, adresse IP, horodatage, page demandée, type et version du navigateur. Ces données figurent dans les journaux techniques de l'hébergeur, elles y sont conservées selon la politique de rétention de celui-ci, et Prismia ne les exploite ni à des fins statistiques ni pour vous identifier : intérêt légitime à maintenir un site fonctionnel et sécurisé, article 6.1.f du RGPD.</span><span class="lang-en"><strong>Keeping the website working and secure</strong>: displaying a page sends the host the technical data from your browser, IP address, timestamp, page requested, browser type and version. That data sits in the host's technical logs, is kept there under the host's own retention policy, and Prismia uses it neither for statistics nor to identify you: legitimate interest in keeping a working and secure website, Article 6(1)(f) GDPR.</span></li>
+            </ul>
+            <p><span class="lang-fr">Prismia ne traite pas vos données pour ses propres finalités au delà de celles décrites ci dessus, et ne les cède, ne les loue ni ne les commercialise.</span><span class="lang-en">Prismia does not process your data for its own purposes beyond those described above, and does not sell, rent or trade it.</span></p>
+          </section>
+
+          <section class="pl-sec" id="durees" aria-labelledby="h-durees">
+            <span class="pl-sec__num">04</span>
+            <h2 id="h-durees"><span class="lang-fr">Durées de conservation</span><span class="lang-en">Retention periods</span></h2>
+            <p><span class="lang-fr">Les données sont conservées le temps nécessaire à la finalité pour laquelle elles ont été collectées.</span><span class="lang-en">Data is kept for as long as the purpose it was collected for requires.</span></p>
+            <ul class="pl-liste">
+              <li><span class="lang-fr"><strong>Échanges avec des prospects</strong> : au plus 3 ans après votre dernier contact, puis suppression ou anonymisation.</span><span class="lang-en"><strong>Exchanges with prospects</strong>: at most 3 years after your last contact, then deletion or anonymisation.</span></li>
+              <li><span class="lang-fr"><strong>Relation contractuelle</strong> : pendant la durée du contrat, puis dix ans à compter de la fin de la relation, pour répondre aux obligations comptables et fiscales belges et pouvoir faire valoir nos droits en cas de litige.</span><span class="lang-en"><strong>Contractual relationship</strong>: for the duration of the contract, then ten years from the end of the relationship, to meet Belgian accounting and tax obligations and to preserve our rights in the event of a dispute.</span></li>
+              <li><span class="lang-fr"><strong>Documents comptables</strong> : dix ans, conformément à la législation belge.</span><span class="lang-en"><strong>Accounting records</strong>: ten years, in accordance with Belgian law.</span></li>
+            </ul>
+          </section>
+
+          <section class="pl-sec" id="destinataires" aria-labelledby="h-destinataires">
+            <span class="pl-sec__num">05</span>
+            <h2 id="h-destinataires"><span class="lang-fr">Destinataires et prestataires</span><span class="lang-en">Recipients and processors</span></h2>
+            <p><span class="lang-fr">Vos données sont accessibles aux seules personnes habilitées de Prismia, soumises à une obligation de confidentialité. Nous faisons appel à un nombre limité de prestataires techniques.</span><span class="lang-en">Your data is accessible only to authorised Prismia staff, who are bound by a duty of confidentiality. We rely on a limited number of technical service providers.</span></p>
+            <ul class="pl-liste">
+              <li><span class="lang-fr"><strong>Cal.com</strong>, pour la planification des rendez-vous, uniquement si vous utilisez le bouton de réservation.</span><span class="lang-en"><strong>Cal.com</strong>, for appointment scheduling, only if you use the booking button.</span></li>
+              <li><span class="lang-fr"><strong>Hébergement et diffusion du site, et messagerie professionnelle</strong> : l'hébergeur du site, nommé dans les <a class="ps-lien" href="mentions-legales.html">mentions légales</a>, et notre fournisseur de messagerie. Ils reçoivent les données techniques de consultation, dont votre adresse IP.</span><span class="lang-en"><strong>Website hosting and delivery, and business email</strong>: the website's host, named in the <a class="ps-lien" href="mentions-legales.html">legal notice</a>, and our email provider. They receive the technical browsing data, including your IP address.</span></li>
+              <li><span class="lang-fr">Pour les seules données traitées dans le cadre de nos missions : <strong>OVHcloud</strong>, qui héberge l'infrastructure en France, et des fournisseurs de modèles de langage établis hors de l'Union européenne, qui exécutent les traitements assistés par intelligence artificielle. La liste nominative figure dans l'accord de sous-traitance remis au client avant la signature.</span><span class="lang-en">For engagement data only: <strong>OVHcloud</strong>, which hosts the infrastructure in France, and language model providers established outside the European Union, which carry out the AI assisted processing. The named list is set out in the processing agreement handed to the client before signature.</span></li>
+            </ul>
+            <p><span class="lang-fr">Aucune donnée n'est transmise à des tiers à des fins publicitaires.</span><span class="lang-en">No data is shared with third parties for advertising purposes.</span></p>
+          </section>
+
+          <section class="pl-sec" id="transferts" aria-labelledby="h-transferts">
+            <span class="pl-sec__num">06</span>
+            <h2 id="h-transferts"><span class="lang-fr">Transferts hors Union européenne</span><span class="lang-en">Transfers outside the European Union</span></h2>
+            <p><span class="lang-fr">Les données traitées dans le cadre de nos missions sont stockées dans l'Union européenne, sur une infrastructure localisée en France. Les traitements assistés par intelligence artificielle sont exécutés par des fournisseurs établis hors de l'Union européenne. Certains prestataires du site, par exemple Cal.com pour la prise de rendez-vous, traitent également des données en dehors de l'Union. Ces transferts sont encadrés par les garanties du chapitre V du RGPD, clauses contractuelles types de la décision d'exécution (UE) 2021/914 ou décision d'adéquation, complétées le cas échéant par des mesures techniques et organisationnelles supplémentaires.</span><span class="lang-en">Data processed as part of our engagements is stored within the European Union, on infrastructure located in France. AI assisted processing is carried out by providers established outside the European Union. Some of the website's providers, for instance Cal.com for scheduling, also process data outside the Union. Those transfers are covered by the safeguards of Chapter V of the GDPR, the standard contractual clauses of Implementing Decision (EU) 2021/914 or an adequacy decision, supplemented where needed by additional technical and organisational measures.</span></p>
+          </section>
+
+          <section class="pl-sec" id="missions" aria-labelledby="h-missions">
+            <span class="pl-sec__num">07</span>
+            <h2 id="h-missions"><span class="lang-fr">Données traitées dans le cadre de nos missions</span><span class="lang-en">Data processed on client engagements</span></h2>
+            <p><span class="lang-fr">Pour les traitements liés à nos missions de conseil, par exemple les entretiens de collaborateurs pendant un diagnostic IA, notre client agit en qualité de responsable de traitement et Prismia en qualité de <strong>sous-traitant</strong> au sens de l'article 28 du RGPD.</span><span class="lang-en">For processing carried out during our consulting engagements, for instance employee interviews during an AI diagnostic, our client acts as data controller and Prismia acts as <strong>processor</strong> within the meaning of Article 28 GDPR.</span></p>
+            <p><span class="lang-fr">Dans ce cadre, Prismia traite les données uniquement sur instructions documentées du client, tient un registre des traitements, assiste le client pour l'exercice des droits des personnes concernées et impose les mêmes obligations à ses sous-traitants ultérieurs.</span><span class="lang-en">In that context, Prismia processes data only on the client's documented instructions, keeps a record of processing activities, assists the client with data subject requests, and imposes the same obligations on its sub-processors.</span></p>
+            <p><span class="lang-fr">Les données d'entretien ne servent pas à évaluer une personne : le contrat interdit expressément au client d'en faire cet usage, et la restitution est agrégée par processus et par équipe, sans aucun indicateur sur un groupe de moins de cinq personnes. Prismia n'utilise pas ces données pour entraîner, ré-entraîner ou affiner des modèles d'IA.</span><span class="lang-en">Interview data is not used to assess an individual: the contract expressly prohibits the client from using it that way, and findings are reported at process and team level, with no indicator on a group of fewer than five people. Prismia does not use that data to train, retrain or fine-tune AI models.</span></p>
+            <div class="ps-carte ps-carte--lavande ps-carte--compacte">
+              <p class="ps-petit"><span class="lang-fr">Un accord de traitement des données, ou DPA, est disponible sur simple demande à <a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a>.</span><span class="lang-en">A data processing agreement, or DPA, is available on request at <a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a>.</span></p>
+            </div>
+          </section>
+
+          <section class="pl-sec" id="droits" aria-labelledby="h-droits">
+            <span class="pl-sec__num">08</span>
+            <h2 id="h-droits"><span class="lang-fr">Vos droits</span><span class="lang-en">Your rights</span></h2>
+            <p><span class="lang-fr">Conformément aux articles 15 à 22 du RGPD, vous disposez des droits d'accès, de rectification, d'effacement, de limitation du traitement, de portabilité et d'opposition sur les données qui vous concernent.</span><span class="lang-en">Under Articles 15 to 22 of the GDPR, you have the rights of access, rectification, erasure, restriction of processing, portability and objection regarding the data about you.</span></p>
+            <p><span class="lang-fr">Pour les exercer, écrivez à <a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a>. Nous répondons dans un délai d'un mois à compter de la réception de votre demande. Si la demande est complexe, ce délai peut être prolongé de deux mois, et nous vous en informons dans le premier mois en vous en indiquant les raisons. Vous pouvez également introduire une réclamation auprès de l'Autorité de protection des données, rue de la Presse 35, 1000 Bruxelles, <a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">autoriteprotectiondonnees.be</a>.</span><span class="lang-en">To exercise them, write to <a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a>. We answer within one month of receiving your request. If the request is complex, that period can be extended by two further months, and we tell you within the first month, giving the reasons. You may also lodge a complaint with the Belgian Data Protection Authority, Rue de la Presse 35, 1000 Brussels, <a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">autoriteprotectiondonnees.be</a>.</span></p>
+          </section>
+
+          <section class="pl-sec" id="securite" aria-labelledby="h-securite">
+            <span class="pl-sec__num">09</span>
+            <h2 id="h-securite"><span class="lang-fr">Sécurité</span><span class="lang-en">Security</span></h2>
+            <p><span class="lang-fr">Prismia met en oeuvre des mesures techniques et organisationnelles adaptées à la sensibilité des données traitées : chiffrement des échanges en TLS 1.2 ou supérieur, sauvegardes chiffrées en AES-256, séparation des données entre clients et entre environnements, accès restreint aux personnes habilitées, et stockage des données de mission sur une infrastructure localisée en France.</span><span class="lang-en">Prismia applies technical and organisational measures suited to the sensitivity of the data processed: TLS 1.2 or above in transit, backups encrypted with AES-256, separation of data between clients and between environments, access restricted to authorised staff, and storage of engagement data on infrastructure located in France.</span></p>
+          </section>
+
+          <section class="pl-sec" id="maj" aria-labelledby="h-maj">
+            <span class="pl-sec__num">10</span>
+            <h2 id="h-maj"><span class="lang-fr">Mises à jour de cette politique</span><span class="lang-en">Updates to this policy</span></h2>
+            <p><span class="lang-fr">Cette politique peut être mise à jour pour refléter l'évolution de nos pratiques ou de la réglementation. La date de dernière mise à jour figure en haut de page. En cas de modification substantielle, une mention visible est affichée sur cette page.</span><span class="lang-en">This policy may be updated to reflect changes in our practices or in the regulation. The date of the last update is shown at the top of the page. If a substantial change is made, a visible notice is displayed on this page.</span></p>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre ps-ban">
+    <div class="ps-contenu">
+      <div class="ps-ban__grille ps-ban__grille--seul">
+        <div class="ps-ban__texte">
+          <h2 class="ps-t1 ps-ban__titre"><span class="lang-fr">Ce qui est collecté, et pour combien de temps</span><span class="lang-en">What is collected, and for how long</span></h2>
+          <a class="ps-bouton ps-bouton--principal ps-bouton--grand"
+             href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia"
+             target="_blank" rel="noopener noreferrer">
+            <span class="lang-fr">Demander une démonstration</span><span class="lang-en">Request a demo</span>
+            <span class="ps-invisible"><span class="lang-fr">, ouvre un nouvel onglet</span><span class="lang-en">, opens in a new tab</span></span>
+            <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="pied" class="ps-section ps-section--encre ps-section--serre">
+
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+
+  <div class="ps-contenu">
+
+    <div class="pied__grille">
+
+      <div class="pied__identite">
+        <a href="index.html" aria-label="Prismia">
+          <img class="pied__logo" src="assets/logos/prismia/vectoriel/logo_prismia_blanc.svg"
+               alt="Prismia" width="104" height="22" loading="lazy" decoding="async">
+        </a>
+        <p class="ps-petit">
+          <span class="lang-fr">Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</span><span class="lang-en">Prismia SRL, an AI consultancy based in Belgium: we map how a company actually works, then build the agents that take that work on.</span>
+        </p>
+        <address class="pied__coordonnees ps-mini">
+          <span><span class="lang-fr">Esplanade Simone Veil 1, 4000 Liège, Belgique</span><span class="lang-en">Esplanade Simone Veil 1, 4000 Liège, Belgium</span></span>
+          <span><span class="lang-fr">BCE et TVA BE 1037.102.719</span><span class="lang-en">Company and VAT number BE 1037.102.719</span></span>
+          <a class="pied__lien" href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a>
+        </address>
+        <a class="ps-lien" href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">
+          <span class="lang-fr">Prismia sur LinkedIn</span><span class="lang-en">Prismia on LinkedIn</span>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-fleche-sortante"/></svg>
+        </a>
+      </div>
+
+      <nav class="pied__colonne" aria-labelledby="pied-methode">
+        <p class="pied__titre" id="pied-methode"><span class="lang-fr">Méthode</span><span class="lang-en">Method</span></p>
+        <div class="pied__liens">
+          <a class="pied__lien" href="methode-entretiens.html"><span class="lang-fr">Mener les entretiens</span><span class="lang-en">Run the interviews</span></a>
+          <a class="pied__lien" href="methode-comprendre.html"><span class="lang-fr">Comprendre votre fonctionnement</span><span class="lang-en">Understand how the work runs</span></a>
+          <a class="pied__lien" href="methode-cible.html"><span class="lang-fr">Identifier les opportunités IA</span><span class="lang-en">Identify your AI opportunities</span></a>
+          <a class="pied__lien" href="methode-agents.html"><span class="lang-fr">Créer et déployer vos agents IA</span><span class="lang-en">Build and deploy your AI agents</span></a>
+          <a class="pied__lien" href="cas-usage.html"><span class="lang-fr">Cas d'usage par industrie</span><span class="lang-en">Use cases by industry</span></a>
+        </div>
+      </nav>
+
+
+      <nav class="pied__colonne" aria-labelledby="pied-entreprise">
+        <p class="pied__titre" id="pied-entreprise"><span class="lang-fr">Entreprise</span><span class="lang-en">Company</span></p>
+        <div class="pied__liens">
+          <a class="pied__lien" href="faq.html"><span class="lang-fr">Questions fréquentes</span><span class="lang-en">Frequently asked questions</span></a>
+          <a class="pied__lien" href="glossaire.html"><span class="lang-fr">Glossaire</span><span class="lang-en">Glossary</span></a>
+          <a class="pied__lien" href="partenariats.html"><span class="lang-fr">Partenariats</span><span class="lang-en">Partnerships</span></a>
+          <a class="pied__lien" href="presse.html"><span class="lang-fr">Presse</span><span class="lang-en">Press</span></a>
+          <a class="pied__lien" href="contact.html"><span class="lang-fr">Contact</span><span class="lang-en">Contact</span></a>
+        </div>
+      </nav>
+
+      <nav class="pied__colonne" aria-labelledby="pied-legal">
+        <p class="pied__titre" id="pied-legal"><span class="lang-fr">Confiance et légal</span><span class="lang-en">Trust and legal</span></p>
+        <div class="pied__liens">
+          <a class="pied__lien" href="conformite-rgpd.html"><span class="lang-fr">Conformité RGPD</span><span class="lang-en">GDPR compliance</span></a>
+          <a class="pied__lien" href="conformite-ai-act.html"><span class="lang-fr">Conformité AI Act</span><span class="lang-en">AI Act compliance</span></a>
+          <a class="pied__lien" href="conformite-souverainete.html"><span class="lang-fr">Souveraineté des données</span><span class="lang-en">Data sovereignty</span></a>
+          <a class="pied__lien" href="mentions-legales.html"><span class="lang-fr">Mentions légales</span><span class="lang-en">Legal notice</span></a>
+          <a class="pied__lien" href="confidentialite.html"><span class="lang-fr">Politique de confidentialité</span><span class="lang-en">Privacy policy</span></a>
+          <a class="pied__lien" href="cookies.html"><span class="lang-fr">Politique cookies</span><span class="lang-en">Cookie policy</span></a>
+          <a class="pied__lien" href="conditions-intervention.html"><span class="lang-fr">Conditions d'intervention</span><span class="lang-en">Terms of engagement</span></a>
+        </div>
+      </nav>
+
+    </div>
+
+    <div class="pied__bas">
+      <p class="ps-mini">
+        <span class="lang-fr">&copy; 2026 Prismia SRL. Tous droits réservés.</span><span class="lang-en">&copy; 2026 Prismia SRL. All rights reserved.</span>
+      </p>
+      <ul class="pied__conformite">
+        <li class="ps-pastille">
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-bouclier-coche"/></svg>
+          <span class="lang-fr">Accord de sous-traitance article 28</span><span class="lang-en">Article 28 processing agreement</span>
+        </li>
+        <li class="ps-pastille">
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-balance"/></svg>
+          <span class="lang-fr">Information des personnes, article 50</span><span class="lang-en">Article 50 notice to participants</span>
+        </li>
+        <li class="ps-pastille">
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-donnees"/></svg>
+          <span class="lang-fr">Données de mission stockées dans l'Union européenne</span><span class="lang-en">Engagement data stored in the European Union</span>
+        </li>
+      </ul>
+      <button class="ps-langue" type="button" aria-label="Switch to English">
+        <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-globe"/></svg>
+        <span data-langue-valeur>EN</span>
+      </button>
+    </div>
+
+  </div>
+
+</footer>
+
+</body>
+</html>

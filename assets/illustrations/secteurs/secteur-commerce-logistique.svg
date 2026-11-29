@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <g id="ill" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-opacity=".28" d="M40 96h400"/>
+    <circle fill="currentColor" stroke="none" cx="40" cy="96" r="3.2"/>
+    <path stroke-opacity=".28" d="M40 156h400"/>
+    <circle fill="currentColor" stroke="none" cx="40" cy="156" r="3.2"/>
+    <path stroke-opacity=".28" d="M40 216h400"/>
+    <circle fill="currentColor" stroke="none" cx="40" cy="216" r="3.2"/>
+    <path stroke-opacity=".28" d="M40 276h400"/>
+    <circle fill="currentColor" stroke="none" cx="40" cy="276" r="3.2"/>
+    <rect x="86" y="85" width="44" height="22" rx="3"/>
+    <rect x="206" y="85" width="44" height="22" rx="3"/>
+    <rect x="120" y="145" width="44" height="22" rx="3"/>
+    <rect x="250" y="145" width="44" height="22" rx="3"/>
+    <rect x="96" y="205" width="44" height="22" rx="3"/>
+    <rect x="300" y="205" width="44" height="22" rx="3"/>
+    <rect x="160" y="265" width="44" height="22" rx="3"/>
+    <rect x="262" y="265" width="44" height="22" rx="3"/>
+    <path stroke-dasharray="3 5" stroke-opacity=".45" d="M62 276H140L188 216H252L296 156H360L392 96H428"/>
+    <rect fill="currentColor" fill-opacity=".05" x="392" y="60" width="48" height="72" rx="5"/>
+    <path d="M392 60h48v72h-48z"/>
+    <circle fill="currentColor" stroke="none" cx="416" cy="96" r="3.6"/>
+  </g>
+</svg>

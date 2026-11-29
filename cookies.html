@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Politique cookies · Prismia</title>
+<meta name="description" content="Ce site ne dépose aucun cookie de suivi et ne charge aucune ressource tierce. Voici ce qui est stocké sur votre appareil.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.prismia.be/cookies">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="Politique cookies · Prismia">
+<meta property="og:description" content="Ce site ne dépose aucun cookie de suivi et ne charge aucune ressource tierce. Voici ce qui est stocké sur votre appareil.">
+<meta property="og:url" content="https://www.prismia.be/cookies">
+<link rel="icon" href="assets/favicon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ds.css">
+<style>
+/* Mise en page des pages légales. Un sommaire collant à gauche, le corps à
+   droite. Aucune couleur, aucun espacement, aucun rayon en dur : uniquement
+   des jetons du système. Ces règles sont identiques sur les quatre pages et
+   peuvent rejoindre design-system.css?v=20260921093905 telles quelles. */
+.pl-grille{align-items:start;}
+.pl-sommaire{
+  position:sticky;inset-block-start:calc(var(--h-nav) + var(--e-6));
+  display:flex;flex-direction:column;gap:var(--e-4);
+}
+.pl-sommaire ol{display:flex;flex-direction:column;gap:var(--e-2);}
+.pl-sommaire a{
+  display:block;font-size:var(--fs-petit);line-height:var(--lh-serre);
+  color:var(--texte-second);transition:color var(--t-normal) var(--courbe);
+}
+.pl-sommaire a:hover{color:var(--texte);}
+.pl-corps{display:flex;flex-direction:column;gap:var(--pile-entete);}
+.pl-sec{
+  display:flex;flex-direction:column;gap:var(--e-2);
+  scroll-margin-block-start:calc(var(--h-nav) + var(--e-8));
+}
+/* Rythme vertical du corps. Le numéro est le chapeau du titre et lui reste
+   collé ; ce qui suit le titre s'en détache ; une liste et un encadré
+   prennent plus d'air que deux paragraphes. */
+.pl-sec > h2{margin-block-start:0;}
+.pl-sec > p{margin-block-start:var(--e-3);}
+.pl-sec > ul,.pl-sec > ol,.pl-sec > dl,.pl-sec > figure,
+.pl-sec > .ps-carte{margin-block-start:var(--e-4);}
+.pl-sec > ul + p,.pl-sec > ol + p,.pl-sec > dl + p,.pl-sec > figure + p,
+.pl-sec > .ps-carte + p{margin-block-start:var(--e-4);}
+.pl-sec__num{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  letter-spacing:var(--ls-caps);color:var(--texte);
+}
+.pl-corps p{font-size:var(--fs-texte);line-height:var(--lh-texte);color:var(--texte-doux);
+  max-inline-size:var(--largeur-mesure);}
+.pl-corps a[href]{color:var(--texte);text-decoration:underline;text-underline-offset:2px;}
+.pl-corps a[href]:hover{color:var(--texte);}
+.pl-liste{display:flex;flex-direction:column;gap:var(--e-4);max-inline-size:var(--largeur-mesure);}
+.pl-liste li{
+  display:flex;gap:var(--e-3);align-items:flex-start;
+  font-size:var(--fs-texte);line-height:var(--lh-texte);color:var(--texte-doux);
+}
+.pl-liste li::before{
+  content:"";flex:0 0 6px;inline-size:6px;block-size:6px;margin-block-start:11px;
+  border-radius:var(--r-pastille);background:var(--filet-mauve);
+}
+.pl-identite{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--e-3) var(--e-6);}
+.pl-identite dt{font-size:var(--fs-mini);line-height:var(--lh-serre);color:var(--texte-second);}
+.pl-identite dd{font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte);}
+@media (max-width:1023px){
+  .pl-sommaire{position:static;}
+}
+@media (max-width:767px){
+  .pl-corps{gap:var(--e-12);}
+}
+@media (max-width:767px){
+  .pl-identite{grid-template-columns:minmax(0,1fr);gap:var(--e-1);}
+  .pl-identite dd{margin-block-end:var(--e-3);}
+}
+</style>
+<style>
+#ck-entete .ck-inventaire{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--e-2);}
+#ck-entete .ck-inventaire span{display:block;aspect-ratio:1;border-radius:var(--r-xs);border:1px solid var(--filet);}
+#ck-entete .ck-inventaire span[data-stocke]{border-color:transparent;background:var(--accent);}
+</style>
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/theme.css">
+
+</head>
+<body class="sub page-cookies">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="logo" href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="109" height="23"></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-methode">Méthode<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu" id="menu-methode"><a href="methode-entretiens.html"><span class="k">01</span><span><b>Mener les entretiens</b><small>Note de cadrage, lien d&#x27;entretien nominatif par collaborateur, relevé des tâches et des blocages</small></span></a><a href="methode-comprendre.html"><span class="k">02</span><span><b>Comprendre votre fonctionnement</b><small>Cartographie des processus, cartographie du système d&#x27;information, maturité des données</small></span></a><a href="methode-cible.html"><span class="k">03</span><span><b>Identifier les opportunités IA</b><small>Portefeuille d&#x27;opportunités chiffrées, matrice impact/effort, feuille de route</small></span></a><a href="methode-agents.html"><span class="k">04</span><span><b>Créer et déployer vos agents IA</b><small>Cahier des charges, arbitrage build ou buy, agents en production</small></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-usage.html">Cas d'usage</a>
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-secteurs">Secteurs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu menu-simple" id="menu-secteurs"><a href="secteur-industrie-energie.html"><span><b>Industrie, énergie et construction</b></span></a><a href="secteur-conseil-services.html"><span><b>Conseil et services aux entreprises</b></span></a><a href="secteur-commerce-logistique.html"><span><b>Commerce, distribution et logistique</b></span></a><a href="secteur-finance-assurance.html"><span><b>Finance et assurance</b></span></a><a href="secteur-sante-formation.html"><span><b>Santé, formation et économie sociale</b></span></a><a href="secteur-technologie.html"><span><b>Technologie et logiciel</b></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-clients.html">Cas clients</a>
+    <a class="nav-link" href="offre.html">Offre</a>
+    <a class="nav-link" href="carriere.html">Carrière</a>
+    <a class="btn nav-cta" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a>
+  </nav>
+  <div class="top-actions">
+    <a class="btn btn-sm" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Démo</a>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <section id="ck-entete" class="ps-section ps-section--lavande ps-section--serre">
+
+    <div class="ps-contenu">
+      <div class="ps-duo">
+      <div>
+      <div class="ps-entete">
+        <span class="ps-surtitre"><span>Légal</span></span>
+        <h1><span>Politique cookies</span></h1>
+        <p class="ps-chapeau"><span>Ce site ne dépose aucun cookie de suivi et ne charge aucune ressource extérieure.</span></p>
+        <p class="ps-mini"><span>Dernière mise à jour : 20 septembre 2026</span></p>
+      </div>
+      </div>
+        <div class="ps-duo__figure ps-anime ps-anime--2" aria-hidden="true">
+          <div class="ps-duo__panneau ck-inventaire"><span data-stocke></span><span data-stocke></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--papier">
+    <div class="ps-contenu">
+      <div class="ps-grille pl-grille">
+
+        <nav class="ps-col-3 pl-sommaire" aria-labelledby="pl-sommaire-titre">
+          <p class="ps-surtitre ps-surtitre--sourd" id="pl-sommaire-titre"><span>Sommaire</span></p>
+          <ol>
+            <li><a href="#bref"><span>En bref</span></a></li>
+            <li><a href="#cookies"><span>Cookies déposés par le site</span></a></li>
+            <li><a href="#stockage"><span>Stockage local</span></a></li>
+            <li><a href="#tiers"><span>Ressources tierces</span></a></li>
+            <li><a href="#opposition"><span>Comment s'y opposer</span></a></li>
+            <li><a href="#contact"><span>Contact et mises à jour</span></a></li>
+          </ol>
+        </nav>
+
+        <div class="ps-col-8 pl-corps">
+          <section class="pl-sec" id="bref" aria-labelledby="h-bref">
+            <span class="pl-sec__num">01</span>
+            <h2 id="h-bref"><span>En bref</span></h2>
+            <div class="ps-carte ps-carte--lavande ps-carte--compacte">
+              <p class="ps-petit"><span>Il n'y a pas de bandeau cookies sur ce site : il ne dépose aucun cookie de mesure d'audience, de publicité ou de suivi, et n'utilise ni outil de statistiques, ni pixel publicitaire, ni traceur tiers.</span></p>
+            </div>
+            <p><span>Ce site est un site statique de présentation. Les seules choses stockées sur votre appareil sont deux préférences d'affichage, décrites ci dessous, qui ne quittent jamais votre navigateur.</span></p>
+            <p><span>En Belgique, le stockage d'informations sur votre terminal relève de l'article 129 de la loi du 13 juin 2005 relative aux communications électroniques, lu avec le RGPD. Les informations strictement nécessaires au service que vous demandez sont dispensées de consentement, et une information claire suffit : c'est l'objet de cette page. Les deux préférences d'affichage décrites ci dessus relèvent de cette catégorie, ce qui explique l'absence de bandeau.</span></p>
+          </section>
+
+          <section class="pl-sec" id="cookies" aria-labelledby="h-cookies">
+            <span class="pl-sec__num">02</span>
+            <h2 id="h-cookies"><span>Cookies déposés par le site</span></h2>
+            <p><span>Aucun. Les pages du site prismia.be ne déposent aucun cookie sur votre appareil.</span></p>
+          </section>
+
+          <section class="pl-sec" id="stockage" aria-labelledby="h-stockage">
+            <span class="pl-sec__num">03</span>
+            <h2 id="h-stockage"><span>Stockage local</span></h2>
+            <p><span>Le site utilise le stockage local de votre navigateur, une technologie voisine des cookies, pour deux préférences d'affichage.</span></p>
+            <ul class="pl-liste">
+              <li><span><code>prismia-lang</code> : votre choix de langue, français ou anglais, pour que le site s'affiche dans la bonne langue à votre prochaine visite.</span></li>
+              <li><span><code>prismia-annonce</code> : le fait que vous ayez fermé le bandeau d'annonce, pour ne pas vous le réafficher.</span></li>
+            </ul>
+            <p><span>Ces informations restent sur votre appareil. Elles ne sont transmises ni à Prismia ni à des tiers, et elles ne permettent ni de vous identifier ni de vous suivre.</span></p>
+          </section>
+
+          <section class="pl-sec" id="tiers" aria-labelledby="h-tiers">
+            <span class="pl-sec__num">04</span>
+            <h2 id="h-tiers"><span>Ressources tierces chargées par le site</span></h2>
+            <p><span>Aucune. Les polices de caractères sont servies depuis le site lui même, il n'y a ni réseau de diffusion de contenu, ni bibliothèque chargée depuis un serveur extérieur, ni traceur. Votre navigateur ne contacte donc aucun serveur tiers pour afficher ces pages.</span></p>
+            <p><span>Cette absence de requête externe est imposée techniquement par la politique de sécurité du contenu du site, qui n'autorise le chargement de ressources que depuis l'origine des pages elles-mêmes.</span></p>
+            <p><span>Un seul service extérieur est cité sur le site : <strong>Cal.com</strong>. Le bouton de prise de rendez vous est un simple lien qui ouvre la page de réservation dans un nouvel onglet. Cal.com n'est pas intégré dans nos pages : ses cookies et sa politique de confidentialité s'appliquent sur son propre site, si vous choisissez de vous y rendre.</span></p>
+          </section>
+
+          <section class="pl-sec" id="opposition" aria-labelledby="h-opposition">
+            <span class="pl-sec__num">05</span>
+            <h2 id="h-opposition"><span>Comment s'y opposer</span></h2>
+            <ul class="pl-liste">
+              <li><span><strong>Stockage local</strong> : vous pouvez l'effacer à tout moment dans les réglages de votre navigateur, en général sous « Effacer les données de navigation » ou « Données de sites ». Le site continue de fonctionner, seules vos préférences de langue et de bandeau sont réinitialisées.</span></li>
+              <li><span><strong>Cal.com</strong> : si vous préférez ne pas utiliser Cal.com, écrivez directement à <a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a> pour convenir d'un rendez vous.</span></li>
+            </ul>
+          </section>
+
+          <section class="pl-sec" id="contact" aria-labelledby="h-contact">
+            <span class="pl-sec__num">06</span>
+            <h2 id="h-contact"><span>Contact et mises à jour</span></h2>
+            <p><span>Pour toute question sur cette politique, écrivez à <a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a>. Si le site venait à charger de nouvelles ressources extérieures ou à intégrer un outil de mesure, cette page serait mise à jour avant leur activation et, si la réglementation l'exige, votre consentement serait recueilli au préalable.</span></p>
+            <p><span>Le traitement des données personnelles est décrit dans notre <a href="confidentialite.html">politique de confidentialité</a>.</span></p>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre ps-ban">
+    <div class="ps-contenu">
+      <div class="ps-ban__grille ps-ban__grille--seul">
+        <div class="ps-ban__texte">
+          <h2 class="ps-t1 ps-ban__titre"><span>Ce site ne dépose aucun cookie</span></h2>
+          <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener noreferrer">
+            <span>Demander une démonstration</span>
+            <span class="ps-invisible"><span>, ouvre un nouvel onglet</span></span>
+            <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="104" height="22"></a>
+      <p>Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</p>
+      <p>Esplanade Simone Veil 1, 4000 Liège, Belgique<br>BCE et TVA BE 1037.102.719</p>
+      <p class="contact"><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a><a href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">Prismia sur LinkedIn</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="Pied de page"><div><h4>Méthode</h4><ul><li><a href="methode-entretiens.html">Mener les entretiens</a></li><li><a href="methode-comprendre.html">Comprendre votre fonctionnement</a></li><li><a href="methode-cible.html">Identifier les opportunités IA</a></li><li><a href="methode-agents.html">Créer et déployer vos agents IA</a></li><li><a href="cas-usage.html">Cas d'usage par industrie</a></li><li><a href="offre.html">Offre</a></li></ul></div><div><h4>Entreprise</h4><ul><li><a href="cas-clients.html">Cas clients</a></li><li><a href="faq.html">Questions fréquentes</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="partenariats.html">Partenariats</a></li><li><a href="presse.html">Presse</a></li><li><a href="contact.html">Contact</a></li><li><a href="carriere.html">Carrière</a></li></ul></div><div><h4>Confiance et légal</h4><ul><li><a href="conformite-rgpd.html">Conformité RGPD</a></li><li><a href="conformite-ai-act.html">Conformité AI Act</a></li><li><a href="conformite-souverainete.html">Souveraineté des données</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="cookies.html">Politique cookies</a></li><li><a href="conditions-intervention.html">Conditions d'intervention</a></li></ul></div></nav>
+    <div class="foot-base"><span>© 2026 Prismia SRL. Tous droits réservés.</span><span>Accord de sous-traitance article&nbsp;28</span><span>Information des personnes, article&nbsp;50</span><span>Données de mission stockées dans l'Union européenne</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a></div>
+
+<script src="assets/base.js" defer></script>
+<script src="assets/chrome.js" defer></script>
+<script src="assets/main.js" defer></script>
+</body>
+</html>

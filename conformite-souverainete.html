@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Souveraineté et hébergement · Prismia</title>
+<meta name="description" content="Le volet souveraineté des missions Prismia : stockage des données de mission dans l&#x27;Union européenne, traitements IA sous clauses contractuelles types, trois niveaux de sécurité.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.prismia.be/conformite-souverainete">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="Souveraineté et hébergement · Prismia">
+<meta property="og:description" content="Le volet souveraineté des missions Prismia : stockage des données de mission dans l&#x27;Union européenne, traitements IA sous clauses contractuelles types, trois niveaux de sécurité.">
+<meta property="og:url" content="https://www.prismia.be/conformite-souverainete">
+<link rel="icon" href="assets/favicon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ds.css">
+<style>
+#conf-souv .souv-hero{align-items:center;}
+#conf-souv .souv-hero__texte{--mesure:46ch;}
+#conf-souv .souv-hero__vue{min-inline-size:0;}
+#conf-souv .ps-pile > .ps-entete + *{margin-block-start:0;}
+@media (max-width:1279px){
+  #conf-souv .souv-hero > .ps-col-6{grid-column:span 12;}
+  #conf-souv .souv-hero__vue{order:-1;}
+  #conf-souv .souv-hero__vue > .souv-etoile{max-inline-size:720px;margin-inline:auto;}
+}
+@media (max-width:767px){
+  #conf-souv .souv-hero__vue{order:0;}
+  #conf-souv .souv-hero__vue > .souv-etoile{max-inline-size:none;}
+}
+
+#conf-souv .souv-article{border-block-start:1px solid var(--filet);padding-block-start:var(--e-8);}
+/* Rythme vertical de l'article. Le numéro reste collé à son titre, le texte
+   s'en détache, un tableau de définitions et un encadré prennent plus d'air. */
+#conf-souv .souv-article{gap:var(--e-2);}
+#conf-souv .souv-article > h2{margin-block-start:0;}
+#conf-souv .souv-article > p{margin-block-start:var(--e-3);}
+#conf-souv .souv-article > dl,#conf-souv .souv-article > div{margin-block-start:var(--e-5);}
+#conf-souv .souv-article > dl + p,#conf-souv .souv-article > div + p{margin-block-start:var(--e-5);}
+
+#conf-souv .ps-paire{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--e-8) var(--e-10);align-items:start;
+}
+#conf-souv .ps-paire > div{border-block-start:1px solid var(--filet);padding-block-start:var(--e-5);}
+@media (max-width:860px){
+  #conf-souv .ps-paire{grid-template-columns:1fr;gap:var(--e-6);}
+}
+
+#conf-souv .souv-note{border-inline-start:3px solid var(--accent);padding-inline-start:var(--e-5);}
+
+#conf-souv .souv-schema{margin:0;display:flex;flex-direction:column;gap:var(--e-4);}
+#conf-souv .souv-schema__dessin{inline-size:100%;block-size:auto;display:block;}
+#conf-souv .souv-schema__dessin text{
+  font-family:var(--f-texte);font-size:13px;font-weight:var(--g-appui);
+}
+#conf-souv .souv-schema__dessin text.souv-noyau{font-size:13px;}
+#conf-souv .souv-schema__dessin text.souv-acteur{font-size:12px;}
+#conf-souv .souv-archi__dessin text.souv-legende{font-size:11px;font-weight:var(--g-normal);}
+#conf-souv .souv-etoile__dessin text.souv-legende{font-size:12px;font-weight:var(--g-normal);}
+#conf-souv .souv-schema__dessin text.souv-cadre{
+  font-family:var(--f-mono);font-size:12px;font-weight:var(--g-normal);letter-spacing:.12em;
+}
+#conf-souv .souv-schema__liste{display:none;}
+#conf-souv .souv-schema__liste li{
+  border:1px solid var(--filet);border-inline-start:4px solid var(--accent);
+  border-radius:var(--r-sm);background:var(--fond-surface);
+  padding:var(--e-4);font-size:var(--fs-petit);line-height:var(--lh-serre);
+  color:var(--texte-second);
+}
+#conf-souv .souv-schema__liste li strong{color:var(--texte);}
+@media (max-width:1023px){
+  #conf-souv .souv-archi__dessin{display:none;}
+  #conf-souv .souv-archi .souv-schema__liste{
+    display:flex;flex-direction:column;gap:var(--e-3);
+    list-style:none;margin:0;padding:0;
+  }
+}
+@media (max-width:767px){
+  #conf-souv .souv-etoile__dessin{display:none;}
+  #conf-souv .souv-etoile .souv-schema__liste{
+    display:flex;flex-direction:column;gap:var(--e-3);
+    list-style:none;margin:0;padding:0;
+  }
+}
+
+#conf-souv .souv-garanties{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--e-6) var(--e-10);
+}
+#conf-souv .souv-garanties li{display:flex;gap:var(--e-3);align-items:flex-start;}
+@media (max-width:860px){
+  #conf-souv .souv-garanties{grid-template-columns:1fr;}
+}
+</style>
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/theme.css">
+
+</head>
+<body class="sub page-conformite-souverainete">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="logo" href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="109" height="23"></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-methode">Méthode<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu" id="menu-methode"><a href="methode-entretiens.html"><span class="k">01</span><span><b>Mener les entretiens</b><small>Note de cadrage, lien d&#x27;entretien nominatif par collaborateur, relevé des tâches et des blocages</small></span></a><a href="methode-comprendre.html"><span class="k">02</span><span><b>Comprendre votre fonctionnement</b><small>Cartographie des processus, cartographie du système d&#x27;information, maturité des données</small></span></a><a href="methode-cible.html"><span class="k">03</span><span><b>Identifier les opportunités IA</b><small>Portefeuille d&#x27;opportunités chiffrées, matrice impact/effort, feuille de route</small></span></a><a href="methode-agents.html"><span class="k">04</span><span><b>Créer et déployer vos agents IA</b><small>Cahier des charges, arbitrage build ou buy, agents en production</small></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-usage.html">Cas d'usage</a>
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-secteurs">Secteurs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu menu-simple" id="menu-secteurs"><a href="secteur-industrie-energie.html"><span><b>Industrie, énergie et construction</b></span></a><a href="secteur-conseil-services.html"><span><b>Conseil et services aux entreprises</b></span></a><a href="secteur-commerce-logistique.html"><span><b>Commerce, distribution et logistique</b></span></a><a href="secteur-finance-assurance.html"><span><b>Finance et assurance</b></span></a><a href="secteur-sante-formation.html"><span><b>Santé, formation et économie sociale</b></span></a><a href="secteur-technologie.html"><span><b>Technologie et logiciel</b></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-clients.html">Cas clients</a>
+    <a class="nav-link" href="offre.html">Offre</a>
+    <a class="nav-link" href="carriere.html">Carrière</a>
+    <a class="btn nav-cta" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a>
+  </nav>
+  <div class="top-actions">
+    <a class="btn btn-sm" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Démo</a>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenu">
+<div id="conf-souv">
+
+
+
+
+  <section class="ps-section ps-section--lavande ps-section--plein-ecran">
+    <div class="ps-contenu">
+      <div class="ps-grille souv-hero">
+        <div class="ps-col-6 ps-pile souv-hero__texte">
+          <div class="ps-entete">
+            <span class="ps-surtitre"><span>Conformité · volet 3 sur 3</span></span>
+            <h1><span>Vos données de mission sont stockées en Europe.</span></h1>
+            <p class="ps-chapeau">
+              <span>Cette page dit où vivent les données d'une mission, et qui les traite.</span>
+            </p>
+          </div>
+          <ul class="ps-rangee">
+            <li class="ps-pastille ps-pastille--accent">
+              <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+              <span><span>Hébergement en Union européenne</span></span>
+            </li>
+            <li class="ps-pastille ps-pastille--accent">
+              <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+              <span><span>Traitements IA encadrés par clauses contractuelles types</span></span>
+            </li>
+            <li class="ps-pastille ps-pastille--accent">
+              <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+              <span><span>Trois niveaux de sécurité des données</span></span>
+            </li>
+          </ul>
+          <p class="ps-mini">
+            <span>Dernière mise à jour : 20 septembre 2026</span>
+          </p>
+        </div>
+        <div class="ps-col-6 souv-hero__vue">
+      <figure class="souv-schema souv-etoile">
+        <svg class="souv-schema__dessin souv-etoile__dessin" viewbox="0 0 660 460" role="img" aria-labelledby="souv-etoile-t souv-etoile-d">
+          <title id="souv-etoile-t">Ce dont une donnée de mission dépend : l'infrastructure, les modèles, les sous-traitants, le chiffrement et les accès habilités.</title>
+          <desc id="souv-etoile-d">Un noyau nommé Données de mission, relié en pointillés à cinq blocs : Infrastructure UE en France, Modèles de langage hors Union sous clauses contractuelles types, Sous-traitants dont la liste est communiquée, Chiffrement en TLS 1.2 et AES-256, Accès habilités soumis à confidentialité.</desc>
+          <line x1="281" y1="202" x2="160" y2="108" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="379" y1="202" x2="500" y2="108" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="268" y1="240" x2="224" y2="240" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="392" y1="240" x2="436" y2="240" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="330" y1="302" x2="330" y2="372" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <circle cx="330" cy="240" r="62" fill="var(--fond-lavande-fort)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text class="souv-noyau" x="330" y="235" fill="var(--texte)" text-anchor="middle">Données</text>
+          
+          <text class="souv-noyau" x="330" y="253" fill="var(--texte)" text-anchor="middle">de mission</text>
+          
+          <rect x="14" y="44" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="souv-titre" x="28" y="70" fill="var(--texte)">Infrastructure UE</text>
+          
+          <text class="souv-legende" x="28" y="90" fill="var(--texte-second)">(France)</text>
+          
+          <rect x="436" y="44" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="souv-titre" x="450" y="70" fill="var(--texte)">Modèles de langage</text>
+          
+          <text class="souv-legende" x="450" y="90" fill="var(--texte-second)">(hors UE, clauses types)</text>
+          
+          <rect x="14" y="208" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="souv-titre" x="28" y="234" fill="var(--texte)">Sous-traitants</text>
+          
+          <text class="souv-legende" x="28" y="254" fill="var(--texte-second)">(liste communiquée)</text>
+          
+          <rect x="436" y="208" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="souv-titre" x="450" y="234" fill="var(--texte)">Chiffrement</text>
+          
+          <text class="souv-legende" x="450" y="254" fill="var(--texte-second)">(TLS 1.2, AES-256)</text>
+          
+          <rect x="225" y="372" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="souv-titre" x="239" y="398" fill="var(--texte)">Accès habilités</text>
+          
+          <text class="souv-legende" x="239" y="418" fill="var(--texte-second)">(confidentialité)</text>
+          
+          <circle cx="220" cy="155" r="3" fill="var(--accent)" stroke="none"/>
+          <circle cx="440" cy="155" r="3" fill="var(--accent)" stroke="none"/>
+          <circle cx="246" cy="240" r="3" fill="var(--accent)" stroke="none"/>
+          <circle cx="414" cy="240" r="3" fill="var(--accent)" stroke="none"/>
+          <circle cx="330" cy="337" r="3" fill="var(--accent)" stroke="none"/>
+        </svg>
+        <ul class="souv-schema__liste">
+          <li>
+            <strong><span>Données de mission</span></strong>
+          </li>
+          <li>
+            <strong><span>Infrastructure UE</span></strong>
+            <span> (France)</span>
+          </li>
+          <li>
+            <strong><span>Modèles de langage</span></strong>
+            <span> (hors UE, clauses types)</span>
+          </li>
+          <li>
+            <strong><span>Sous-traitants</span></strong>
+            <span> (liste communiquée)</span>
+          </li>
+          <li>
+            <strong><span>Chiffrement</span></strong>
+            <span> (TLS 1.2, AES-256)</span>
+          </li>
+          <li>
+            <strong><span>Accès habilités</span></strong>
+            <span> (confidentialité)</span>
+          </li>
+        </ul>
+      </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--blanc">
+    <div class="ps-contenu ps-contenu--medium ps-pile ps-pile--bloc">
+
+      <nav class="ps-carte ps-carte--creme ps-carte--compacte" aria-labelledby="sommaire-titre">
+        <h2 class="ps-t5" id="sommaire-titre"><span>Sommaire</span></h2>
+        <ol class="ps-grille">
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#ou">01&#160;· <span>Où vivent les données de mission</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#modeles">02&#160;· <span>Les modèles de langage</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#niveaux">03&#160;· <span>Trois niveaux de sécurité</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#securite">04&#160;· <span>Sécurité technique</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#certifications">05&#160;· <span>Les certifications, et à qui elles appartiennent</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#exigeant">06&#160;· <span>Quand les données ne peuvent pas sortir de chez vous</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#site">07&#160;· <span>L'hébergement de ce site, qui est un autre sujet</span></a></li>
+        </ol>
+      </nav>
+
+      <article class="ps-pile souv-article" id="ou">
+        <span class="ps-surtitre">01</span>
+        <h2 class="ps-t3"><span>Où vivent les données de mission</span></h2>
+        <p class="ps-texte">
+          <span>Les données de mission sont stockées dans l'Union européenne, sur une infrastructure OVHcloud localisée en France : contenus d'entretien, restitutions, livrables et sauvegardes. Aucune donnée de mission n'est stockée hors de l'Union européenne. Les traitements assistés par intelligence artificielle sont en revanche exécutés par nos fournisseurs de modèles sur leur propre infrastructure, hors de l'Union. Ces transmissions sont des transferts au sens du chapitre V du RGPD, encadrés par les clauses contractuelles types de la décision d'exécution (UE) 2021/914, dans le module applicable entre sous-traitant et sous-traitant ultérieur.</span>
+        </p>
+        <p class="ps-texte">
+          <span>Par données de mission, il faut entendre tout ce qui est produit ou collecté pendant un diagnostic ou un déploiement : contenu des entretiens, documents transmis par le client, livrables intermédiaires et finaux.</span>
+        </p>
+      </article>
+
+      <article class="ps-pile souv-article" id="modeles">
+        <span class="ps-surtitre">02</span>
+        <h2 class="ps-t3"><span>Les modèles de langage</span></h2>
+        <p class="ps-texte">
+          <span>Deux fournisseurs de modèles de langage interviennent en qualité de sous-traitants ultérieurs : l'un conduit l'entretien conversationnel, l'autre analyse et structure les contenus recueillis. Leurs conditions contractuelles excluent expressément l'utilisation des données transmises aux fins d'entraînement, de ré-entraînement, d'affinage ou d'amélioration de leurs modèles. La transmission et la conservation des requêtes sont limitées à ce qui est nécessaire au fonctionnement du service, et le régime de conservation en vigueur chez chaque fournisseur est communiqué au client à première demande.</span>
+        </p>
+        <p class="ps-texte">
+          <span>Ces engagements sont contractualisés avec les fournisseurs, pas seulement affichés ici, et ils sont repris dans les documents de mission. Leurs traitements sont exécutés hors de l'Union européenne, sous les clauses contractuelles types de la décision d'exécution (UE) 2021/914. Leur liste nominative, les traitements confiés à chacun et les garanties associées figurent dans l'accord de sous-traitance remis au client avant la signature.</span>
+        </p>
+      </article>
+
+      <article class="ps-pile souv-article" id="niveaux">
+        <span class="ps-surtitre">03</span>
+        <h2 class="ps-t3"><span>Trois niveaux de sécurité</span></h2>
+        <p class="ps-texte">
+          <span>Toutes les données d'une entreprise n'appellent pas le même traitement. Nous posons la question au cadrage, avant la première ligne de code et avant le premier entretien, et nous retenons un des trois niveaux suivants pour chaque périmètre.</span>
+        </p>
+        <dl class="ps-paire">
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span>Cloud public sans garantie particulière</span></dt>
+            <dd class="ps-texte"><span>Nous le déconseillons pour des données d'entreprise, et nous ne l'employons pas pour nos missions. Il est décrit ici parce que c'est le niveau par défaut de la plupart des outils grand public que vos équipes utilisent déjà.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span>Stockage européen, accord de sous-traitance et traitements IA sous clauses contractuelles types</span></dt>
+            <dd class="ps-texte"><span>C'est le niveau appliqué par défaut à nos missions, et celui que décrit cette page.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span>Déploiement sur l'infrastructure du client</span></dt>
+            <dd class="ps-texte"><span>Les données ne sortent pas du système d'information du client. Ce niveau s'adresse à la défense et aux industries réglementées. Il change le coût et le calendrier d'une mission, et cela se discute au cadrage.</span></dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="ps-pile souv-article" id="securite">
+        <span class="ps-surtitre">04</span>
+        <h2 class="ps-t3"><span>Sécurité technique</span></h2>
+        <dl class="ps-paire">
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span>Chiffrement</span></dt>
+            <dd class="ps-texte"><span>TLS 1.2 ou supérieur en transit, sauvegardes chiffrées au repos en AES-256.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span>Comptes</span></dt>
+            <dd class="ps-texte"><span>Mots de passe hachés avec bcrypt.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span>Cloisonnement</span></dt>
+            <dd class="ps-texte"><span>Séparation des données entre clients, et séparation des environnements de développement, de préproduction et de production.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span>Durcissement</span></dt>
+            <dd class="ps-texte"><span>Politique de sécurité du contenu et transport strict, posés par en-têtes HTTP.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span>Accès</span></dt>
+            <dd class="ps-texte"><span>Restreints aux personnes habilitées, soumises à une obligation de confidentialité.</span></dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="ps-pile souv-article" id="certifications">
+        <span class="ps-surtitre">05</span>
+        <h2 class="ps-t3"><span>Les certifications, et à qui elles appartiennent</span></h2>
+        <p class="ps-texte">
+          <span>Prismia SRL n'est titulaire d'aucune certification ISO, SOC 2 ou HDS, et n'en revendique aucune.</span>
+        </p>
+        <p class="ps-texte">
+          <span>Les certifications citées sur ce site sont celles de notre hébergeur : OVHcloud est certifié ISO/IEC 27001, ISO/IEC 27701, ISO/IEC 27017 et ISO/IEC 27018. Elles portent sur l'infrastructure qui héberge les données de mission, pas sur Prismia.</span>
+        </p>
+        <p class="ps-texte">
+          <span>Ce qui engage Prismia est écrit et signé : un accord de sous-traitance conforme à l'article 28 du RGPD, une liste nominative de sous-traitants ultérieurs, des conditions contractuelles excluant l'usage des données aux fins d'entraînement, et les clauses contractuelles types encadrant les traitements réalisés hors de l'Union européenne.</span>
+        </p>
+      </article>
+
+      <article class="ps-pile souv-article" id="exigeant">
+        <span class="ps-surtitre">06</span>
+        <h2 class="ps-t3"><span>Quand les données ne peuvent pas sortir de chez vous</span></h2>
+        <p class="ps-texte">
+          <span>Un acteur du secteur de la défense fait tourner notre solution en interne. Par nature, nous ne communiquons ni son identité ni le périmètre du déploiement.</span>
+        </p>
+        <p class="ps-texte">
+          <span>Si nous le mentionnons, c'est parce que les exigences de sécurité de ce secteur comptent parmi les plus strictes, et que le dispositif décrit sur cette page est celui qui y est déployé.</span>
+        </p>
+      </article>
+
+      <article class="ps-pile souv-article" id="site">
+        <span class="ps-surtitre">07</span>
+        <h2 class="ps-t3"><span>L'hébergement de ce site, qui est un autre sujet</span></h2>
+        <p class="ps-texte">
+          <span>Tout ce qui précède porte sur les données de mission. L'hébergement de ce site vitrine est une infrastructure distincte, et son hébergeur est indiqué dans les <a class="ps-lien ps-lien--sourd" href="mentions-legales.html">mentions légales</a>. Les deux ne se confondent pas, et rien de ce qui vous concerne comme client ne transite par le site.</span>
+        </p>
+        <p class="ps-texte">
+          <span>Le site ne dépose aucun cookie de suivi et ne collecte rien au-delà de ce que vous nous envoyez de vous-même, par email ou par prise de rendez-vous. Le détail figure dans le <a class="ps-lien ps-lien--sourd" href="conformite-rgpd.html">volet RGPD</a>.</span>
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--creme">
+    <div class="ps-contenu">
+      <div class="ps-entete">
+        <span class="ps-surtitre"><span>Le trajet d'une donnée de mission</span></span>
+        <h2><span>Du poste du collaborateur jusqu'au livrable, avec un stockage qui reste dans l'Union européenne</span></h2>
+        <p class="ps-chapeau"><span>Le stockage se tient sur une infrastructure localisée en France, et les appels aux modèles de langage sortent de l'Union européenne sous clauses contractuelles types.</span></p>
+      </div>
+      <figure class="souv-schema souv-archi">
+        <svg class="souv-schema__dessin souv-archi__dessin" viewbox="0 0 1040 400" role="img" aria-labelledby="souv-archi-t souv-archi-d">
+          <title id="souv-archi-t">Le trajet d'une donnée de mission, du poste du collaborateur interviewé jusqu'au livrable, à l'intérieur de l'Union européenne.</title>
+          <desc id="souv-archi-d">Le collaborateur interviewé entre dans le périmètre Union européenne. L'entretien alimente l'infrastructure localisée en France, qui appelle les modèles de langage situés hors de l'Union sous clauses contractuelles types, puis produit les livrables remis à la direction du client. Un flux en pointillé mène à la suppression, 30 jours après la fin du contrat.</desc>
+          <defs>
+            <marker id="souv-fleche" viewbox="0 0 6 6" refx="5.5" refy="3" markerwidth="6" markerheight="6" orient="auto">
+              <path fill="var(--c-taupe)" stroke="none" d="M0 0 L6 3 L0 6 z"/>
+            </marker>
+          </defs>
+          <rect x="192" y="20" width="700" height="344" rx="12" fill="var(--fond-lavande)" stroke="var(--filet-mauve)" stroke-width="1"/>
+          <text class="souv-cadre" x="216" y="348" fill="var(--texte-second)">STOCKAGE EN UNION EUROPÉENNE</text>
+          
+          <rect x="216" y="72" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="216" y="72" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="souv-titre" x="232" y="102" fill="var(--texte)">Entretien</text>
+          
+          <text class="souv-legende" x="232" y="124" fill="var(--texte-second)">(lien nominatif,</text>
+          
+          <text class="souv-legende" x="232" y="140" fill="var(--texte-second)">navigateur)</text>
+          
+          <rect x="444" y="72" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="444" y="72" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="souv-titre" x="460" y="102" fill="var(--texte)">Infrastructure UE</text>
+          
+          <text class="souv-legende" x="460" y="124" fill="var(--texte-second)">(France, sauvegardes</text>
+          
+          <text class="souv-legende" x="460" y="140" fill="var(--texte-second)">chiffrées)</text>
+          
+          <rect x="672" y="72" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="672" y="72" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="souv-titre" x="688" y="102" fill="var(--texte)">Modèles de langage</text>
+          
+          <text class="souv-legende" x="688" y="124" fill="var(--texte-second)">(hors UE,</text>
+          
+          <text class="souv-legende" x="688" y="140" fill="var(--texte-second)">clauses types)</text>
+          
+          <rect x="672" y="218" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="672" y="218" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="souv-titre" x="688" y="248" fill="var(--texte)">Livrables</text>
+          
+          <text class="souv-legende" x="688" y="270" fill="var(--texte-second)">(restitués au client)</text>
+          
+          <rect x="216" y="218" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="216" y="218" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="souv-titre" x="232" y="248" fill="var(--texte)">Suppression</text>
+          
+          <text class="souv-legende" x="232" y="270" fill="var(--texte-second)">(30 jours après</text>
+          
+          <text class="souv-legende" x="232" y="286" fill="var(--texte-second)">la fin du contrat)</text>
+          
+          <rect x="8" y="96" width="168" height="52" rx="26" fill="var(--c-encre)" stroke="none"/>
+          <text class="souv-acteur" x="92" y="120" fill="var(--texte-sur-encre)" text-anchor="middle">Collaborateur</text>
+          
+          <text class="souv-acteur" x="92" y="138" fill="var(--texte-sur-encre)" text-anchor="middle">interviewé</text>
+          
+          <rect x="908" y="244" width="124" height="48" rx="24" fill="var(--c-encre)" stroke="none"/>
+          <text class="souv-acteur" x="970" y="266" fill="var(--texte-sur-encre)" text-anchor="middle">Direction</text>
+          
+          <text class="souv-acteur" x="970" y="282" fill="var(--texte-sur-encre)" text-anchor="middle">du client</text>
+          
+          <path d="M180 122 L212 122" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#souv-fleche)"/>
+          <path d="M416 122 L440 122" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#souv-fleche)"/>
+          <path d="M644 122 L668 122" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#souv-fleche)"/>
+          <path d="M770 176 L770 214" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#souv-fleche)"/>
+          <path d="M666 268 L418 268" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#souv-fleche)"/>
+          <path d="M872 268 L904 268" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#souv-fleche)"/>
+        </svg>
+        <ol class="souv-schema__liste">
+          <li>
+            <strong><span>Collaborateur interviewé</span></strong>
+          </li>
+          <li>
+            <strong><span>Entretien</span></strong>
+            <span> (lien nominatif, navigateur)</span>
+          </li>
+          <li>
+            <strong><span>Infrastructure UE</span></strong>
+            <span> (France, sauvegardes chiffrées)</span>
+          </li>
+          <li>
+            <strong><span>Modèles de langage</span></strong>
+            <span> (hors UE, clauses types)</span>
+          </li>
+          <li>
+            <strong><span>Livrables</span></strong>
+            <span> (restitués au client)</span>
+          </li>
+          <li>
+            <strong><span>Suppression</span></strong>
+            <span> (30 jours après la fin du contrat)</span>
+          </li>
+          <li>
+            <strong><span>Direction du client</span></strong>
+          </li>
+        </ol>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--papier">
+    <div class="ps-contenu">
+      <div class="ps-entete">
+        <span class="ps-surtitre"><span>En résumé</span></span>
+        <h2><span>Six points sur la souveraineté des données de mission</span></h2>
+      </div>
+      <div class="ps-grille">
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-globe"/></svg>
+            <h3 class="ps-t4"><span>Stockage européen</span></h3>
+            <p class="ps-texte"><span>Les données de mission sont stockées dans l'Union européenne, sur une infrastructure localisée en France. Les traitements IA sont exécutés hors de l'Union, sous clauses contractuelles types.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-agent"/></svg>
+            <h3 class="ps-t4"><span>Modèles de langage</span></h3>
+            <p class="ps-texte"><span>Des fournisseurs dont les conditions contractuelles excluent l'usage des données aux fins d'entraînement. Vos données ne servent jamais à entraîner un modèle.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-couches"/></svg>
+            <h3 class="ps-t4"><span>Trois niveaux de sécurité</span></h3>
+            <p class="ps-texte"><span>Le niveau retenu pour chaque périmètre se décide au cadrage, avant la première ligne de code et avant le premier entretien.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-cadenas"/></svg>
+            <h3 class="ps-t4"><span>Chiffrement et cloisonnement</span></h3>
+            <p class="ps-texte"><span>TLS 1.2 ou supérieur en transit, sauvegardes chiffrées en AES-256, séparation des données entre clients et entre environnements.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-document"/></svg>
+            <h3 class="ps-t4"><span>Ce qui est signé</span></h3>
+            <p class="ps-texte"><span>Un accord de sous-traitance conforme à l'article 28 du RGPD, une liste nominative de sous-traitants ultérieurs, des clauses contractuelles types pour les traitements hors Union européenne.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-balance"/></svg>
+            <h3 class="ps-t4"><span>Certifications</span></h3>
+            <p class="ps-texte"><span>Prismia SRL n'est titulaire d'aucune certification ISO, SOC 2 ou HDS. Les seules citées sur ce site sont celles de l'hébergeur de l'infrastructure de mission.</span></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--encre ps-section--serre">
+    <div class="ps-contenu">
+      <ul class="souv-garanties">
+        <li>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+          <span class="ps-texte"><span>Les données de mission sont stockées dans l'Union européenne.</span></span>
+        </li>
+        <li>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+          <span class="ps-texte"><span>Vos données ne servent jamais à entraîner, ré-entraîner, affiner ou améliorer un modèle.</span></span>
+        </li>
+        <li>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+          <span class="ps-texte"><span>Prismia SRL n'est titulaire d'aucune certification ISO, SOC 2 ou HDS, et n'en revendique aucune.</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre ps-ban">
+    <div class="ps-contenu">
+      <div class="ps-ban__grille ps-ban__grille--seul">
+        <div class="ps-ban__texte">
+          <h2 class="ps-t1 ps-ban__titre"><span>Les sous-traitants sont nommés avant la signature</span></h2>
+          <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener noreferrer">
+            <span>Demander une démonstration</span>
+            <span class="ps-invisible"><span>, ouvre un nouvel onglet</span></span>
+            <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="104" height="22"></a>
+      <p>Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</p>
+      <p>Esplanade Simone Veil 1, 4000 Liège, Belgique<br>BCE et TVA BE 1037.102.719</p>
+      <p class="contact"><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a><a href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">Prismia sur LinkedIn</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="Pied de page"><div><h4>Méthode</h4><ul><li><a href="methode-entretiens.html">Mener les entretiens</a></li><li><a href="methode-comprendre.html">Comprendre votre fonctionnement</a></li><li><a href="methode-cible.html">Identifier les opportunités IA</a></li><li><a href="methode-agents.html">Créer et déployer vos agents IA</a></li><li><a href="cas-usage.html">Cas d'usage par industrie</a></li><li><a href="offre.html">Offre</a></li></ul></div><div><h4>Entreprise</h4><ul><li><a href="cas-clients.html">Cas clients</a></li><li><a href="faq.html">Questions fréquentes</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="partenariats.html">Partenariats</a></li><li><a href="presse.html">Presse</a></li><li><a href="contact.html">Contact</a></li><li><a href="carriere.html">Carrière</a></li></ul></div><div><h4>Confiance et légal</h4><ul><li><a href="conformite-rgpd.html">Conformité RGPD</a></li><li><a href="conformite-ai-act.html">Conformité AI Act</a></li><li><a href="conformite-souverainete.html">Souveraineté des données</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="cookies.html">Politique cookies</a></li><li><a href="conditions-intervention.html">Conditions d'intervention</a></li></ul></div></nav>
+    <div class="foot-base"><span>© 2026 Prismia SRL. Tous droits réservés.</span><span>Accord de sous-traitance article&nbsp;28</span><span>Information des personnes, article&nbsp;50</span><span>Données de mission stockées dans l'Union européenne</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a></div>
+
+<script src="assets/base.js" defer></script>
+<script src="assets/chrome.js" defer></script>
+<script src="assets/main.js" defer></script>
+</body>
+</html>

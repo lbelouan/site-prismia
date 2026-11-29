@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amarile, cas client · Prismia</title>
+<meta name="description" content="Un assistant de support qui lit les captures d&#x27;écran reçues, s&#x27;appuie sur l&#x27;historique des échanges et dépose un brouillon que le technicien valide avant l&#x27;envoi.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.prismia.be/cas/amarile">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="Amarile, cas client · Prismia">
+<meta property="og:description" content="Un assistant de support qui lit les captures d&#x27;écran reçues, s&#x27;appuie sur l&#x27;historique des échanges et dépose un brouillon que le technicien valide avant l&#x27;envoi.">
+<meta property="og:url" content="https://www.prismia.be/cas/amarile">
+<link rel="icon" href="../assets/favicon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/ds.css">
+<style>
+  /* La citation tenait dans la moitie gauche d un fond pleine largeur. Son
+     attribution, qui etait dessous, passe a droite : c est la matiere de la
+     section elle-meme, pas un ornement ajoute pour remplir. */
+  @media (min-width:1024px){
+    #parole .ps-citation{
+      display:grid;
+      grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);
+      gap:var(--e-16);
+      align-items:start;
+      max-inline-size:none;
+    }
+    #parole .ps-citation__auteur{
+      flex-direction:column;align-items:flex-start;gap:var(--e-2);
+    }
+  }
+  </style>
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/chrome.css">
+<link rel="stylesheet" href="../assets/theme.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://www.prismia.be/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cas d'usage et secteurs",
+      "item": "https://www.prismia.be/cas-usage"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Amarile",
+      "item": "https://www.prismia.be/cas/amarile"
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Amarile, cas client",
+  "description": "Un assistant de support qui lit les captures d'écran reçues, s'appuie sur l'historique des échanges et dépose un brouillon que le technicien valide avant l'envoi.",
+  "url": "https://www.prismia.be/cas/amarile",
+  "image": "https://www.prismia.be/assets/cas/cas-bureau-etudes.webp",
+  "inLanguage": "fr",
+  "publisher": {
+    "@id": "https://www.prismia.be/#organization"
+  }
+}</script>
+</head>
+<body class="sub page-cas">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="logo" href="../index.html" aria-label="Prismia, accueil"><img src="../assets/logos/logo-prismia.svg" alt="Prismia" width="109" height="23"></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-methode">Méthode<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu" id="menu-methode"><a href="../methode-entretiens.html"><span class="k">01</span><span><b>Mener les entretiens</b><small>Note de cadrage, lien d&#x27;entretien nominatif par collaborateur, relevé des tâches et des blocages</small></span></a><a href="../methode-comprendre.html"><span class="k">02</span><span><b>Comprendre votre fonctionnement</b><small>Cartographie des processus, cartographie du système d&#x27;information, maturité des données</small></span></a><a href="../methode-cible.html"><span class="k">03</span><span><b>Identifier les opportunités IA</b><small>Portefeuille d&#x27;opportunités chiffrées, matrice impact/effort, feuille de route</small></span></a><a href="../methode-agents.html"><span class="k">04</span><span><b>Créer et déployer vos agents IA</b><small>Cahier des charges, arbitrage build ou buy, agents en production</small></span></a></div>
+    </div>
+    <a class="nav-link" href="../cas-usage.html">Cas d'usage</a>
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-secteurs">Secteurs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu menu-simple" id="menu-secteurs"><a href="../secteur-industrie-energie.html"><span><b>Industrie, énergie et construction</b></span></a><a href="../secteur-conseil-services.html"><span><b>Conseil et services aux entreprises</b></span></a><a href="../secteur-commerce-logistique.html"><span><b>Commerce, distribution et logistique</b></span></a><a href="../secteur-finance-assurance.html"><span><b>Finance et assurance</b></span></a><a href="../secteur-sante-formation.html"><span><b>Santé, formation et économie sociale</b></span></a><a href="../secteur-technologie.html"><span><b>Technologie et logiciel</b></span></a></div>
+    </div>
+    <a class="nav-link" href="../cas-clients.html">Cas clients</a>
+    <a class="nav-link" href="../offre.html">Offre</a>
+    <a class="nav-link" href="../carriere.html">Carrière</a>
+    <a class="btn nav-cta" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a>
+  </nav>
+  <div class="top-actions">
+    <a class="btn btn-sm" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Démo</a>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenu">
+
+<section class="ps-section ps-section--lavande-fort ps-section--ample">
+  <div class="ps-contenu fic-hero">
+    <div class="fic-hero__texte">
+      <a class="ps-lien" href="../cas-clients.html">
+        <svg class="ps-picto" aria-hidden="true"><use href="../assets/pictos.svg#pi-fleche-gauche"/></svg>
+        <span>Tous les cas clients</span>
+      </a>
+      <div class="ps-entete">
+        <span class="ps-surtitre"><span>Cas client</span></span>
+        <h1><span>L'assistant de support qui lit les captures d'écran</span></h1>
+        <p class="ps-chapeau ps-mesure"><span>Amarile, éditeur parisien de logiciels de simulation de réservoirs pétroliers.</span></p>
+      </div>
+      <dl class="fic-meta">
+        <div class="fic-meta__ligne"><dt><span>Secteur</span></dt><dd><span>Édition de logiciels techniques</span></dd></div><div class="fic-meta__ligne"><dt><span>Périmètre</span></dt><dd><span>Une quinzaine de personnes, clientèle internationale</span></dd></div><div class="fic-meta__ligne"><dt><span>Langue du support</span></dt><dd><span>L'anglais, neuf fois sur dix</span></dd></div>
+      </dl>
+    </div>
+    <figure class="fic-visuel">
+      <span class="fic-visuel__cadre"><img class="fic-visuel__image" src="../assets/cas/cas-bureau-etudes.webp" srcset="../assets/cas/cas-bureau-etudes.webp 1x, ../assets/cas/cas-bureau-etudes@2x.webp 2x" alt="Plan technique annote, avec ses coupes et ses cotes." width="1200" height="800" loading="lazy" decoding="async"></span>
+    </figure>
+  </div>
+</section>
+
+<section class="ps-section">
+  <div class="ps-contenu">
+    <div class="ps-entete">
+      <h2><span>Le point de départ</span></h2>
+    </div>
+    <div class="fic-colonnes">
+      <div class="fic-colonne">
+        <h3 class="fic-colonne__titre"><span>Une seule boîte mail, des questions très précises</span></h3>
+        <p class="ps-texte"><span>Le support d'un éditeur de logiciels de simulation se joue sur une seule boîte mail, en anglais neuf fois sur dix, avec en face des ingénieurs qui posent des questions très précises sur un produit très technique. Depuis le début de l'année, huit cent dix-sept messages y étaient entrés et sortis, dont tous n'appelaient pas une réponse.</span></p>
+      </div>
+      <div class="fic-colonne">
+        <h3 class="fic-colonne__titre"><span>Une demande n'arrive jamais seule</span></h3>
+        <p class="ps-texte"><span>Les mêmes questions revenaient, et la réponse existait presque toujours quelque part dans les échanges passés. Mais une demande sur ce logiciel n'arrive jamais seule : elle arrive avec une capture d'écran, et elle repart avec une autre.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ps-section ps-section--creme">
+  <div class="ps-contenu">
+    <div class="ps-entete">
+      <h2><span>Ce que nous avons fait</span></h2>
+      <p class="ps-texte ps-mesure"><span>Notre première proposition écartait les images pour tenir un périmètre court. Le client l'a refusée, et il avait raison : sans les images, le temps gagné n'était pas significatif, puisque l'essentiel du travail consiste à retourner dans le logiciel pour montrer où cliquer. Nous avons remis les captures au centre du périmètre.</span></p>
+      <p class="ps-texte ps-mesure"><span>La documentation du logiciel, absente du premier périmètre, a été ajoutée après une démonstration qui a montré le défaut : sans elle, l'outil reconstituait des procédures plausibles au lieu de citer la bonne. La recherche combine désormais similarité sémantique et recherche par mots clés, parce que le vocabulaire du domaine est fait d'acronymes qu'un moteur purement sémantique manque.</span></p>
+    </div>
+
+    <figure class="fic-figure fic-corps">
+      <figcaption class="fic-figure__titre"><span>Le trajet d'une demande de support</span></figcaption>
+      <div class="fic-meca">
+        <ol class="fic-meca__liste">
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang" aria-hidden="true"></span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="none" aria-hidden="true" focusable="false"><rect x="4" y="4" width="8" height="8" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__etiquette"><span>Un ingénieur client</span></span>
+            </span>
+          </li>
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang">01</span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.5" fill="var(--fic-meca-fond)" stroke="currentColor" stroke-width="1"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__nom"><span>La demande</span></span>
+            </span>
+            <span class="fic-meca__note"><span>Un message dans la boîte de support, presque toujours accompagné d'une capture d'écran.</span></span>
+          </li>
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang">02</span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.5" fill="var(--fic-meca-fond)" stroke="currentColor" stroke-width="1"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__nom"><span>La lecture de l'image</span></span>
+            </span>
+            <span class="fic-meca__note"><span>L'assistant interprète la capture reçue avant d'aller chercher quoi que ce soit.</span></span>
+          </li>
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang">03</span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.5" fill="var(--fic-meca-fond)" stroke="currentColor" stroke-width="1"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__nom"><span>La recherche</span></span>
+            </span>
+            <span class="fic-meca__note"><span>Similarité sémantique et mots clés, sur l'historique du support et sur la documentation du logiciel, reprise chaque semaine.</span></span>
+          </li>
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang">04</span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.5" fill="var(--fic-meca-fond)" stroke="currentColor" stroke-width="1"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__nom"><span>Le brouillon</span></span>
+            </span>
+            <span class="fic-meca__note"><span>Déposé dans la boîte du support, avec la capture de réponse s'il en faut une.</span></span>
+          </li>
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang">05</span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait fic-meca__trait--fin"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="none" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.5" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__nom"><span>La validation</span></span>
+            </span>
+            <span class="fic-meca__note"><span>Le technicien valide ou récrit. L'assistant ne répond jamais seul.</span></span>
+          </li>
+        </ol>
+        <p class="fic-meca__pied">
+          <span class="fic-meca__perimetre"><span>Dispositif installé sur le réseau interne d'Amarile</span></span>
+        </p>
+      </div>
+      <p class="fic-figure__source"><span>Schéma du dispositif livré, repris du périmètre arrêté avec le client après le refus de la première proposition, et de la note de mise en service.</span></p>
+    </figure>
+  </div>
+</section>
+
+<section class="ps-section">
+  <div class="ps-contenu fic-bande fic-bande--figure-fin">
+    <div class="fic-bande__texte">
+      <h2><span>Ce que ça donne</span></h2>
+      <p class="ps-texte"><span>L'équipe répond depuis sa propre boîte mail, avec un brouillon déjà écrit et les captures déjà lues. Aucun envoi ne part sans validation humaine.</span></p>
+      <p class="ps-texte"><span>Le dispositif tourne sur une machine du réseau interne du client, et la documentation qu'il cite suit les versions du logiciel.</span></p>
+    </div>
+    <div class="fic-bande__figure">
+      <div class="fic-sans-mesure">
+        <h3 class="fic-sans-mesure__titre"><span>Ce qui n'a jamais été mesuré</span></h3>
+        <p class="ps-texte"><span>Le temps passé au support n'avait jamais été chiffré chez ce client. Il n'existe donc pas de relevé avant et après, et la valeur du chantier est restée qualitative.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ps-section ps-section--creme">
+  <div class="ps-contenu">
+    <div class="ps-entete">
+      <h2><span>Le relevé</span></h2>
+      <p class="ps-texte ps-mesure"><span>Sans mesure de temps, le relevé porte ce qui a été arrêté avec le client, avec la source de chaque point.</span></p>
+    </div>
+    <dl class="fic-releve fic-corps">
+      <div class="fic-chiffre">
+        <dt class="fic-chiffre__libelle">
+          <span class="fic-chiffre__texte"><span>Ce que l'assistant lit avant de chercher</span></span>
+          <span class="fic-chiffre__provenance"><span>Périmètre arrêté avec le client après le refus de la première proposition, qui écartait les images pour tenir un périmètre court.</span></span>
+        </dt>
+        <dd class="fic-chiffre__valeur fic-chiffre__valeur--mot"><span>Les captures d'écran</span></dd>
+      </div>
+      <div class="fic-chiffre">
+        <dt class="fic-chiffre__libelle">
+          <span class="fic-chiffre__texte"><span>Ce sur quoi la réponse s'appuie</span></span>
+          <span class="fic-chiffre__provenance"><span>Historique du support restructuré en problèmes et en solutions, et documentation du logiciel ajoutée après la démonstration qui avait montré le défaut.</span></span>
+        </dt>
+        <dd class="fic-chiffre__valeur fic-chiffre__valeur--mot"><span>L'historique et la documentation</span></dd>
+      </div>
+      <div class="fic-chiffre">
+        <dt class="fic-chiffre__libelle">
+          <span class="fic-chiffre__texte"><span>Ce qui part au client</span></span>
+          <span class="fic-chiffre__provenance"><span>L'assistant dépose un brouillon dans la boîte de support. Le technicien valide ou récrit avant l'envoi.</span></span>
+        </dt>
+        <dd class="fic-chiffre__valeur fic-chiffre__valeur--mot"><span>Rien sans validation humaine</span></dd>
+      </div>
+      <div class="fic-chiffre">
+        <dt class="fic-chiffre__libelle">
+          <span class="fic-chiffre__texte"><span>Où tourne le dispositif</span></span>
+          <span class="fic-chiffre__provenance"><span>Installation sur une machine du réseau interne du client, arrêtée avec lui au moment de la mise en service.</span></span>
+        </dt>
+        <dd class="fic-chiffre__valeur fic-chiffre__valeur--mot"><span>Sur le réseau du client</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section id="parole" class="ps-section ps-section--encre ps-section--serre">
+  
+  <div class="ps-contenu">
+    <figure class="ps-citation fic-citation">
+      <blockquote class="ps-citation__texte"><span>L'expérience avec PrismIA a été très satisfaisante. La solution développée pour notre service client répond pleinement à nos attentes. La gestion de projet s'est très bien déroulée avec plusieurs rendez-vous intermédiaires pour faire le point sur l'avancée du projet et des discussions constructives pour faire évoluer la solution en fonction de nos besoins.</span></blockquote>
+      <figcaption class="ps-citation__auteur">
+        <span class="ps-citation__identite">
+          <span class="ps-citation__nom">Amarile</span>
+          <span class="ps-citation__fonction"><span>Amarile, éditeur de logiciels de simulation</span></span>
+        </span>
+        <span class="ps-mini"><span>Avis Trustpilot du 23 juin 2026, 5 étoiles sur 5, signé du seul code pays</span></span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre">
+  <div class="ps-contenu">
+    <div class="ps-ban__grille">
+
+      <div class="ps-ban__texte">
+        <h2 class="ps-t1 ps-ban__titre"><span>Le support répond, la personne valide</span></h2>
+        <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener noreferrer">
+          <span>Parler de votre situation</span>
+          <span class="ps-invisible"><span>, ouvre un nouvel onglet</span></span>
+          <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="../assets/pictos.svg#pi-fleche-droite"/></svg></span>
+        </a>
+      </div>
+
+      <figure class="ps-ban__figure">
+        <svg class="ps-ban__dessin" viewbox="0 0 264 176" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">
+          <rect class="ps-ban__dessin--surface" x="2" y="24" width="54" height="70" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="8" y="34" width="54" height="70" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="14" y="44" width="54" height="70" rx="3"/>
+          <path class="ps-ban__dessin--sourd" d="M24 62h34" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M24 74h38" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M24 86h22" fill="none"/>
+          <path d="M68 79h20" fill="none"/>
+          <path d="M84 75l4 4-4 4" fill="none"/>
+          <rect class="ps-ban__dessin--surface" x="96" y="44" width="44" height="70" rx="4"/>
+          <circle class="ps-ban__dessin--surface" cx="115" cy="72" r="9"/>
+          <path d="M121 78l7 7" fill="none"/>
+          <path d="M140 79h20" fill="none"/>
+          <path d="M156 75l4 4-4 4" fill="none"/>
+          <rect class="ps-ban__dessin--surface" x="168" y="30" width="92" height="98" rx="4"/>
+          <path d="M182 50h50" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M182 66h64" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M182 80h56" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M182 94h38" fill="none"/>
+          <path d="M178 110l3 3 6-7" fill="none"/>
+          <path class="ps-ban__dessin--sourd" stroke-dasharray="3 4" d="M214 128v26H41v-40" fill="none"/>
+        </svg>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="../index.html" aria-label="Prismia, accueil"><img src="../assets/logos/logo-prismia.svg" alt="Prismia" width="104" height="22"></a>
+      <p>Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</p>
+      <p>Esplanade Simone Veil 1, 4000 Liège, Belgique<br>BCE et TVA BE 1037.102.719</p>
+      <p class="contact"><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a><a href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">Prismia sur LinkedIn</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="Pied de page"><div><h4>Méthode</h4><ul><li><a href="../methode-entretiens.html">Mener les entretiens</a></li><li><a href="../methode-comprendre.html">Comprendre votre fonctionnement</a></li><li><a href="../methode-cible.html">Identifier les opportunités IA</a></li><li><a href="../methode-agents.html">Créer et déployer vos agents IA</a></li><li><a href="../cas-usage.html">Cas d'usage par industrie</a></li><li><a href="../offre.html">Offre</a></li></ul></div><div><h4>Entreprise</h4><ul><li><a href="../cas-clients.html">Cas clients</a></li><li><a href="../faq.html">Questions fréquentes</a></li><li><a href="../glossaire.html">Glossaire</a></li><li><a href="../partenariats.html">Partenariats</a></li><li><a href="../presse.html">Presse</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../carriere.html">Carrière</a></li></ul></div><div><h4>Confiance et légal</h4><ul><li><a href="../conformite-rgpd.html">Conformité RGPD</a></li><li><a href="../conformite-ai-act.html">Conformité AI Act</a></li><li><a href="../conformite-souverainete.html">Souveraineté des données</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li><li><a href="../confidentialite.html">Politique de confidentialité</a></li><li><a href="../cookies.html">Politique cookies</a></li><li><a href="../conditions-intervention.html">Conditions d'intervention</a></li></ul></div></nav>
+    <div class="foot-base"><span>© 2026 Prismia SRL. Tous droits réservés.</span><span>Accord de sous-traitance article&nbsp;28</span><span>Information des personnes, article&nbsp;50</span><span>Données de mission stockées dans l'Union européenne</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a></div>
+
+<script src="../assets/base.js" defer></script>
+<script src="../assets/chrome.js" defer></script>
+<script src="../assets/main.js" defer></script>
+</body>
+</html>

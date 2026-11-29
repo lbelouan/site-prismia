@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glossaire · Prismia</title>
+<meta name="description" content="Les mots de nos diagnostics et de nos livrables, définis simplement : agent IA, cartographie de processus, fonctionnement cible, RGPD, AI Act, souveraineté des données et les autres notions du site.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.prismia.be/glossaire">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="Glossaire · Prismia">
+<meta property="og:description" content="Les mots de nos diagnostics et de nos livrables, définis simplement : agent IA, cartographie de processus, fonctionnement cible, RGPD, AI Act, souveraineté des données et les autres notions du site.">
+<meta property="og:url" content="https://www.prismia.be/glossaire">
+<link rel="icon" href="assets/favicon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ds.css">
+<style>
+#gl-haut .gl-index{display:flex;flex-direction:column;gap:var(--e-4);}
+#gl-haut .gl-famille{display:flex;flex-direction:column;gap:var(--e-1);}
+#gl-haut .gl-famille__barre{display:block;inline-size:38%;block-size:var(--e-2);
+  border-radius:var(--r-xs);background:var(--texte-doux);}
+#gl-haut .gl-terme{display:block;inline-size:var(--l);block-size:var(--e-1);
+  border-radius:var(--r-pastille);background:var(--filet-fort);}
+</style>
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/theme.css">
+
+</head>
+<body class="sub page-glossaire">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="logo" href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="109" height="23"></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-methode">Méthode<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu" id="menu-methode"><a href="methode-entretiens.html"><span class="k">01</span><span><b>Mener les entretiens</b><small>Note de cadrage, lien d&#x27;entretien nominatif par collaborateur, relevé des tâches et des blocages</small></span></a><a href="methode-comprendre.html"><span class="k">02</span><span><b>Comprendre votre fonctionnement</b><small>Cartographie des processus, cartographie du système d&#x27;information, maturité des données</small></span></a><a href="methode-cible.html"><span class="k">03</span><span><b>Identifier les opportunités IA</b><small>Portefeuille d&#x27;opportunités chiffrées, matrice impact/effort, feuille de route</small></span></a><a href="methode-agents.html"><span class="k">04</span><span><b>Créer et déployer vos agents IA</b><small>Cahier des charges, arbitrage build ou buy, agents en production</small></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-usage.html">Cas d'usage</a>
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-secteurs">Secteurs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu menu-simple" id="menu-secteurs"><a href="secteur-industrie-energie.html"><span><b>Industrie, énergie et construction</b></span></a><a href="secteur-conseil-services.html"><span><b>Conseil et services aux entreprises</b></span></a><a href="secteur-commerce-logistique.html"><span><b>Commerce, distribution et logistique</b></span></a><a href="secteur-finance-assurance.html"><span><b>Finance et assurance</b></span></a><a href="secteur-sante-formation.html"><span><b>Santé, formation et économie sociale</b></span></a><a href="secteur-technologie.html"><span><b>Technologie et logiciel</b></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-clients.html">Cas clients</a>
+    <a class="nav-link" href="offre.html">Offre</a>
+    <a class="nav-link" href="carriere.html">Carrière</a>
+    <a class="btn nav-cta" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a>
+  </nav>
+  <div class="top-actions">
+    <a class="btn btn-sm" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Démo</a>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <section id="gl-haut" class="ps-section ps-section--lavande">
+
+    <div class="ps-contenu">
+     <div class="ps-duo">
+      <div>
+      <div class="ps-entete">
+        <span class="ps-surtitre"><span>Glossaire</span></span>
+        <h1><span>Les mots de nos diagnostics, sans jargon</span></h1>
+        <p class="ps-chapeau">
+          <span>Dix-sept notions qui reviennent dans nos livrables et sur ce site, groupées par famille. De quoi lire le reste du site sans dictionnaire.</span>
+          
+        </p>
+      </div>
+      </div>
+      <div class="ps-duo__figure ps-anime ps-anime--2" aria-hidden="true">
+        <div class="ps-duo__panneau gl-index">
+          <div class="gl-famille">
+            <span class="gl-famille__barre"></span>
+            <span class="gl-terme" style="--l:44%"></span>
+            <span class="gl-terme" style="--l:38%"></span>
+            <span class="gl-terme" style="--l:62%"></span>
+            <span class="gl-terme" style="--l:71%"></span>
+          </div>
+          <div class="gl-famille">
+            <span class="gl-famille__barre"></span>
+            <span class="gl-terme" style="--l:76%"></span>
+            <span class="gl-terme" style="--l:41%"></span>
+            <span class="gl-terme" style="--l:83%"></span>
+            <span class="gl-terme" style="--l:68%"></span>
+            <span class="gl-terme" style="--l:88%"></span>
+          </div>
+          <div class="gl-famille">
+            <span class="gl-famille__barre"></span>
+            <span class="gl-terme" style="--l:47%"></span>
+            <span class="gl-terme" style="--l:64%"></span>
+            <span class="gl-terme" style="--l:26%"></span>
+          </div>
+          <div class="gl-famille">
+            <span class="gl-famille__barre"></span>
+            <span class="gl-terme" style="--l:52%"></span>
+            <span class="gl-terme" style="--l:33%"></span>
+            <span class="gl-terme" style="--l:58%"></span>
+            <span class="gl-terme" style="--l:74%"></span>
+          </div>
+          <div class="gl-famille">
+            <span class="gl-famille__barre"></span>
+            <span class="gl-terme" style="--l:79%"></span>
+          </div>
+        </div>
+      </div>
+     </div>
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--blanc">
+    <div class="ps-contenu ps-contenu--medium ps-pile ps-pile--bloc">
+
+      <nav class="ps-carte ps-carte--creme ps-carte--compacte" aria-labelledby="sommaire-titre">
+        <h2 class="ps-t5" id="sommaire-titre"><span>Sommaire</span></h2>
+        <ol class="ps-grille">
+          <li class="ps-col-12 ps-mini"><span>Organisation</span></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#bottom-up"><span>Bottom-up</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#perimetre"><span>Périmètre</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#hand-off"><span>Zones de hand-off</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#fonctionnement-cible"><span>Fonctionnement cible</span></a></li>
+
+          <li class="ps-col-12 ps-mini"><span>Méthode</span></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#cartographie-processus"><span>Cartographie de processus</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#cas-usage"><span>Cas d'usage</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#portefeuille-opportunites"><span>Portefeuille d'opportunités</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#matrice-impact-effort"><span>Matrice impact sur effort</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#premiere-version-fonctionnelle"><span>Première version fonctionnelle</span></a></li>
+
+          <li class="ps-col-12 ps-mini"><span>Technologie</span></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#agent-ia"><span>Agent IA</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#jumeau-numerique"><span>Jumeau numérique</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#rag">RAG</a></li>
+
+          <li class="ps-col-12 ps-mini"><span>Conformité</span></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#rgpd-dpa"><span>RGPD et DPA</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#ai-act"><span>AI Act</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#exclusion-entrainement"><span>Exclusion d'entraînement</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#souverainete"><span>Souveraineté des données</span></a></li>
+
+          <li class="ps-col-12 ps-mini"><span>Pilotage</span></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#roi"><span>Retour sur investissement</span></a></li>
+        </ol>
+      </nav>
+
+      
+      <article class="ps-pile" id="organisation-famille">
+        <span class="ps-surtitre"><span>Organisation</span></span>
+        <h2 class="ps-t3"><span>Organisation</span></h2>
+
+        <dl class="ps-pile">
+          <div class="ps-pile ps-pile--serre" id="bottom-up">
+            <dt class="ps-t4"><span>Bottom-up</span></dt>
+            <dd class="ps-texte">
+              <span>Une démarche qui part du terrain plutôt que de la seule direction : on interroge les personnes qui font le travail pour comprendre comment il se fait vraiment, plutôt que de s'appuyer sur des entretiens de direction et quelques ateliers. Notre diagnostic est bottom-up : 100 % des collaborateurs du périmètre sont interviewés, pas un échantillon. Voir <a class="ps-lien ps-lien--sourd" href="methode-comprendre.html">Comprendre vos flux métiers</a>.</span>
+              
+            </dd>
+          </div>
+
+          <div class="ps-pile ps-pile--serre" id="perimetre">
+            <dt class="ps-t4"><span>Périmètre</span></dt>
+            <dd class="ps-texte">
+              <span>L'étendue d'une mission : les personnes, les équipes ou les processus qu'elle couvre. Nous préférons ce mot à « processus » pour délimiter ce qui entre dans un diagnostic, parce qu'une mission peut porter sur une entreprise entière, une division ou un seul service. Il se fixe avec votre direction dans la note de cadrage, avant le premier entretien.</span>
+              
+            </dd>
+          </div>
+
+          <div class="ps-pile ps-pile--serre" id="hand-off">
+            <dt class="ps-t4"><span>Zones de hand-off</span></dt>
+            <dd class="ps-texte">
+              <span>Les points d'une chaîne de travail où une tâche passe d'une personne, d'une équipe ou d'un outil à un autre. C'est souvent là que l'information se perd ou se ressaisit. Le fonctionnement cible redessine ces passations plutôt que de les corriger une par une. Voir <a class="ps-lien ps-lien--sourd" href="methode-cible.html">Définir le fonctionnement cible</a>.</span>
+              
+            </dd>
+          </div>
+
+          <div class="ps-pile ps-pile--serre" id="fonctionnement-cible">
+            <dt class="ps-t4"><span>Fonctionnement cible</span></dt>
+            <dd class="ps-texte">
+              <span>Le mode de fonctionnement d'une organisation une fois la transformation menée, en anglais Target Operating Model, terme encore employé par le marché. Il décrit, processus par processus, la part reprise par un agent, la part qui reste aux systèmes existants et la part qui reste à une personne. Il se construit à partir de la cartographie de l'existant, jamais sur une intuition. Voir <a class="ps-lien ps-lien--sourd" href="methode-cible.html">Définir le fonctionnement cible</a>.</span>
+              
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      
+      <article class="ps-pile" id="methode-famille">
+        <span class="ps-surtitre"><span>Méthode</span></span>
+        <h2 class="ps-t3"><span>Méthode</span></h2>
+
+        <dl class="ps-pile">
+          <div class="ps-pile ps-pile--serre" id="cartographie-processus">
+            <dt class="ps-t4"><span>Cartographie de processus</span></dt>
+            <dd class="ps-texte">
+              <span>La représentation documentée de la façon dont un travail se fait réellement : qui fait quoi, dans quel ordre, avec quels outils et quelles données, et où se situent les points de friction. Elle sert de socle pour identifier les cas d'usage et chiffrer leur valeur. Voir <a class="ps-lien ps-lien--sourd" href="methode-comprendre.html">Comprendre vos flux métiers</a>.</span>
+              
+            </dd>
+          </div>
+
+          <div class="ps-pile ps-pile--serre" id="cas-usage">
+            <dt class="ps-t4"><span>Cas d'usage</span></dt>
+            <dd class="ps-texte">
+              <span>Une application concrète et délimitée de l'IA à une tâche ou à un processus précis, avec un bénéfice mesurable : temps gagné, erreurs évitées, délai raccourci. Raisonner par cas d'usage permet de prioriser sur des faits plutôt que sur une promesse de technologie. Nous nous appuyons sur une bibliothèque de plus de 3 800 cas d'usage en production pour confronter chaque diagnostic à ce qui existe déjà ailleurs.</span>
+              
+            </dd>
+          </div>
+
+          <div class="ps-pile ps-pile--serre" id="portefeuille-opportunites">
+            <dt class="ps-t4"><span>Portefeuille d'opportunités</span></dt>
+            <dd class="ps-texte">
+              <span>L'ensemble des cas d'usage identifiés pendant un diagnostic, qualifiés et chiffrés un par un, avec leur effort de mise en œuvre et leurs prérequis. Présenté en comité de direction, il sert de base à la matrice impact sur effort et à la feuille de route. Voir <a class="ps-lien ps-lien--sourd" href="methode-cible.html">Définir le fonctionnement cible</a>.</span>
+              
+            </dd>
+          </div>
+
+          <div class="ps-pile ps-pile--serre" id="matrice-impact-effort">
+            <dt class="ps-t4"><span>Matrice impact sur effort</span></dt>
+            <dd class="ps-texte">
+              <span>Un classement des opportunités du portefeuille selon deux axes, l'impact attendu et l'effort de mise en œuvre, qui distingue les quick wins des chantiers de fond et des solutions à déprogrammer. Elle nourrit directement le séquençage de la feuille de route. Voir <a class="ps-lien ps-lien--sourd" href="offre.html">Offre</a>.</span>
+              
+            </dd>
+          </div>
+
+          <div class="ps-pile ps-pile--serre" id="premiere-version-fonctionnelle">
+            <dt class="ps-t4"><span>Première version fonctionnelle</span></dt>
+            <dd class="ps-texte">
+              <span>Ce qu'un ingénieur Prismia construit chez vous à partir du cahier des charges de chaque solution retenue : une version que l'on peut voir et tester, pas seulement une note sur ce qu'on voudrait faire. Nous préférons ce terme à « maquette » ou « prototype ». Voir <a class="ps-lien ps-lien--sourd" href="methode-agents.html">Créer vos agents IA</a>.</span>
+              
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      
+      <article class="ps-pile" id="technologie-famille">
+        <span class="ps-surtitre"><span>Technologie</span></span>
+        <h2 class="ps-t3"><span>Technologie</span></h2>
+
+        <dl class="ps-pile">
+          <div class="ps-pile ps-pile--serre" id="agent-ia">
+            <dt class="ps-t4"><span>Agent IA</span></dt>
+            <dd class="ps-texte">
+              <span>Un système d'IA qui ne se contente pas de répondre à une question : il enchaîne des étapes pour accomplir une tâche, chercher une information, rédiger un document, interroger un outil, sous supervision humaine. L'agent analyste, par exemple, est un agent connecté à un système existant qui répond en langage naturel à des demandes chiffrées. Voir <a class="ps-lien ps-lien--sourd" href="methode-agents.html">Créer vos agents IA</a>.</span>
+              
+            </dd>
+          </div>
+
+          <div class="ps-pile ps-pile--serre" id="jumeau-numerique">
+            <dt class="ps-t4"><span>Jumeau numérique</span></dt>
+            <dd class="ps-texte">
+              <span>Un assistant IA interrogeable, construit sur la cartographie d'une mission : vos processus, votre système d'information et vos zones de friction réunis dans un modèle qu'on peut interroger en langage naturel plutôt que de rouvrir un livrable. Il prolonge la valeur du diagnostic une fois la restitution faite. Voir <a class="ps-lien ps-lien--sourd" href="offre.html">Offre</a>.</span>
+              
+            </dd>
+          </div>
+
+          <div class="ps-pile ps-pile--serre" id="rag">
+            <dt class="ps-t4">RAG</dt>
+            <dd class="ps-texte">
+              <span>Une technique qui fait répondre un modèle d'IA en s'appuyant sur des documents récupérés au moment de la question, vos procédures, vos contrats, vos comptes rendus, plutôt que sur sa seule mémoire générale. Résultat : des réponses sourcées et vérifiables, et beaucoup moins d'approximations.</span>
+              
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      
+      <article class="ps-pile" id="conformite-famille">
+        <span class="ps-surtitre"><span>Conformité</span></span>
+        <h2 class="ps-t3"><span>Conformité</span></h2>
+
+        <dl class="ps-pile">
+          <div class="ps-pile ps-pile--serre" id="rgpd-dpa">
+            <dt class="ps-t4"><span>RGPD et DPA</span></dt>
+            <dd class="ps-texte">
+              <span>Le RGPD est le règlement européen qui protège les données personnelles : il définit les droits des personnes et les obligations de ceux qui traitent leurs données. Le DPA, prévu à l'article 28 du RGPD, est le contrat qui encadre la relation entre un responsable de traitement, le client, et son sous-traitant, Prismia. Un DPA type est signé avant le démarrage de chaque mission. Voir <a class="ps-lien ps-lien--sourd" href="conformite-rgpd.html">Conformité RGPD</a>.</span>
+              
+            </dd>
+          </div>
+
+          <div class="ps-pile ps-pile--serre" id="ai-act">
+            <dt class="ps-t4"><span>AI Act</span></dt>
+            <dd class="ps-texte">
+              <span>Le règlement européen sur l'intelligence artificielle, Règlement (UE) 2024/1689, qui encadre les systèmes d'IA selon leur niveau de risque et impose notamment la transparence : une personne doit savoir clairement quand elle échange avec une IA. Nos entretiens respectent ce principe. Voir <a class="ps-lien ps-lien--sourd" href="conformite-ai-act.html">Conformité AI Act</a>.</span>
+              
+            </dd>
+          </div>
+
+          <div class="ps-pile ps-pile--serre" id="exclusion-entrainement">
+            <dt class="ps-t4"><span>Exclusion d'entraînement</span></dt>
+            <dd class="ps-texte">
+              <span>Un engagement contractuel par lequel un fournisseur de modèles d'IA s'interdit d'utiliser les données qui lui sont envoyées pour entraîner, ré-entraîner, affiner ou améliorer ses modèles, et limite la transmission comme la conservation des requêtes à ce qui est nécessaire au fonctionnement du service. C'est la garantie exigée des fournisseurs qui traitent les données de nos missions. Voir <a class="ps-lien ps-lien--sourd" href="conformite-souverainete.html">Souveraineté des données</a>.</span>
+              
+            </dd>
+          </div>
+
+          <div class="ps-pile ps-pile--serre" id="souverainete">
+            <dt class="ps-t4"><span>Souveraineté des données</span></dt>
+            <dd class="ps-texte">
+              <span>La maîtrise de l'endroit où vos données sont hébergées, de qui peut y accéder et du droit qui s'y applique. Pour nos missions : hébergement et traitement dans l'Union européenne, et un choix parmi trois niveaux de sécurité selon la sensibilité de vos données. Voir <a class="ps-lien ps-lien--sourd" href="conformite-souverainete.html">Souveraineté des données</a>.</span>
+              
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      
+      <article class="ps-pile" id="pilotage-famille">
+        <span class="ps-surtitre"><span>Pilotage</span></span>
+        <h2 class="ps-t3"><span>Pilotage</span></h2>
+
+        <dl class="ps-pile">
+          <div class="ps-pile ps-pile--serre" id="roi">
+            <dt class="ps-t4"><span>Retour sur investissement</span></dt>
+            <dd class="ps-texte">
+              <span>Le rapport entre ce qu'une solution rapporte, temps gagné, coûts évités, valeur créée, et ce qu'elle coûte. Calculé cas d'usage par cas d'usage à partir de données de terrain, il permet de décider où investir et dans quel ordre, sur des chiffres plutôt que sur une intuition. Voir <a class="ps-lien ps-lien--sourd" href="methode-cible.html">Définir le fonctionnement cible</a>.</span>
+              
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre">
+    <div class="ps-contenu">
+      <div class="ps-ban__grille ps-ban__grille--seul">
+
+        <div class="ps-ban__texte">
+          <h2 class="ps-t1 ps-ban__titre"><span>Les mots du diagnostic, sans jargon</span></h2>
+          <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener noreferrer">
+            <span>Demander une démonstration</span>
+            <span class="ps-invisible"><span>, ouvre un nouvel onglet</span></span>
+            <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="104" height="22"></a>
+      <p>Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</p>
+      <p>Esplanade Simone Veil 1, 4000 Liège, Belgique<br>BCE et TVA BE 1037.102.719</p>
+      <p class="contact"><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a><a href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">Prismia sur LinkedIn</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="Pied de page"><div><h4>Méthode</h4><ul><li><a href="methode-entretiens.html">Mener les entretiens</a></li><li><a href="methode-comprendre.html">Comprendre votre fonctionnement</a></li><li><a href="methode-cible.html">Identifier les opportunités IA</a></li><li><a href="methode-agents.html">Créer et déployer vos agents IA</a></li><li><a href="cas-usage.html">Cas d'usage par industrie</a></li><li><a href="offre.html">Offre</a></li></ul></div><div><h4>Entreprise</h4><ul><li><a href="cas-clients.html">Cas clients</a></li><li><a href="faq.html">Questions fréquentes</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="partenariats.html">Partenariats</a></li><li><a href="presse.html">Presse</a></li><li><a href="contact.html">Contact</a></li><li><a href="carriere.html">Carrière</a></li></ul></div><div><h4>Confiance et légal</h4><ul><li><a href="conformite-rgpd.html">Conformité RGPD</a></li><li><a href="conformite-ai-act.html">Conformité AI Act</a></li><li><a href="conformite-souverainete.html">Souveraineté des données</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="cookies.html">Politique cookies</a></li><li><a href="conditions-intervention.html">Conditions d'intervention</a></li></ul></div></nav>
+    <div class="foot-base"><span>© 2026 Prismia SRL. Tous droits réservés.</span><span>Accord de sous-traitance article&nbsp;28</span><span>Information des personnes, article&nbsp;50</span><span>Données de mission stockées dans l'Union européenne</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a></div>
+
+<script src="assets/base.js" defer></script>
+<script src="assets/chrome.js" defer></script>
+<script src="assets/main.js" defer></script>
+</body>
+</html>

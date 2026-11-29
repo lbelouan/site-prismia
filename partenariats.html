@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Partenariats · Prismia</title>
+<meta name="description" content="Prismia produit la cartographie, vous gardez le client. Cinq métiers réutilisent le diagnostic dans leur propre offre : formation, fonds d&#x27;investissement, boutiques M&amp;A, cabinets de conseil, ESN et intégrateurs.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.prismia.be/partenariats">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="Partenariats · Prismia">
+<meta property="og:description" content="Prismia produit la cartographie, vous gardez le client. Cinq métiers réutilisent le diagnostic dans leur propre offre : formation, fonds d&#x27;investissement, boutiques M&amp;A, cabinets de conseil, ESN et intégrateurs.">
+<meta property="og:url" content="https://www.prismia.be/partenariats">
+<link rel="icon" href="assets/favicon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ds.css">
+<style>
+    #hero-partenariats .pn-nav{display:flex;flex-wrap:wrap;gap:var(--e-3) var(--e-6);}
+    #hero-partenariats .pn-reprise{display:grid;grid-template-columns:auto minmax(0,1fr);
+      align-items:center;}
+    #hero-partenariats .pn-reprise__brique{background:var(--fond-encre);border-radius:var(--r-sm);
+      padding:var(--e-4);display:flex;flex-direction:column;justify-content:flex-end;
+      gap:var(--e-3);inline-size:var(--e-24);block-size:var(--e-32);}
+    #hero-partenariats .pn-reprise__brique span{display:block;block-size:var(--e-2);
+      border-radius:var(--r-xs);background:var(--texte-sur-encre-second);}
+    #hero-partenariats .pn-reprise__brique span:nth-child(1){inline-size:100%;}
+    #hero-partenariats .pn-reprise__brique span:nth-child(2){inline-size:72%;}
+    #hero-partenariats .pn-reprise__brique span:nth-child(3){inline-size:44%;background:var(--accent);}
+    #hero-partenariats .pn-reprise__gerbe{position:relative;display:flex;flex-direction:column;
+      gap:var(--e-6);}
+    #hero-partenariats .pn-reprise__gerbe::before{content:"";position:absolute;
+      inset-inline-start:var(--e-6);inset-block:var(--e-6);inline-size:1px;background:var(--filet-fort);}
+    #hero-partenariats .pn-reprise__rang{display:flex;align-items:center;}
+    #hero-partenariats .pn-reprise__fil{flex:0 0 var(--e-12);block-size:1px;background:var(--filet-fort);}
+    #hero-partenariats .pn-reprise__tuile{flex:1 1 auto;block-size:var(--e-12);
+      background:var(--fond-creme);border:1px solid var(--filet);border-radius:var(--r-xs);}
+  </style>
+<style>
+    #metiers .pn-tete{display:flex;align-items:center;gap:var(--e-4);}
+    #metiers .pn-tete .ps-cartouche{flex:0 0 auto;}
+    #metiers .pn-corps{display:flex;flex-direction:column;gap:var(--e-5);padding-block-end:var(--e-2);max-inline-size:var(--largeur-mesure);}
+    #metiers .pn-qui strong{color:var(--texte);}
+    #metiers .pn-liste{display:flex;flex-direction:column;gap:var(--e-3);}
+    #metiers .pn-liste li{display:flex;gap:var(--e-3);align-items:flex-start;}
+    #metiers .pn-liste .ps-picto{inline-size:16px;block-size:16px;margin-block-start:2px;color:var(--texte);flex:0 0 auto;}
+    #metiers .pn-cas{padding-inline-start:var(--e-4);border-inline-start:2px solid var(--filet-mauve);}
+    #metiers .pn-cas .ps-surtitre{display:block;margin-block-end:var(--e-2);}
+  </style>
+<style>
+    #devenir-partenaire .pn-etapes{display:flex;flex-direction:column;gap:var(--e-4);margin-block-start:var(--pile-entete);max-inline-size:var(--largeur-mesure);margin-inline:auto;}
+    #devenir-partenaire .pn-etapes li{display:flex;gap:var(--e-4);align-items:flex-start;text-align:start;}
+    #devenir-partenaire .pn-etapes .ps-chiffre{
+      flex:0 0 auto;inline-size:28px;block-size:28px;border-radius:var(--r-pastille);
+      border:1px solid var(--filet-sur-encre);display:flex;align-items:center;justify-content:center;
+      font-size:var(--fs-petit);color:var(--texte-sur-encre);
+    }
+    #devenir-partenaire .pn-actions{display:flex;flex-wrap:wrap;gap:var(--e-3);justify-content:center;margin-block-start:var(--pile-entete);}
+  </style>
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/theme.css">
+
+</head>
+<body class="sub page-partenariats">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="logo" href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="109" height="23"></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-methode">Méthode<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu" id="menu-methode"><a href="methode-entretiens.html"><span class="k">01</span><span><b>Mener les entretiens</b><small>Note de cadrage, lien d&#x27;entretien nominatif par collaborateur, relevé des tâches et des blocages</small></span></a><a href="methode-comprendre.html"><span class="k">02</span><span><b>Comprendre votre fonctionnement</b><small>Cartographie des processus, cartographie du système d&#x27;information, maturité des données</small></span></a><a href="methode-cible.html"><span class="k">03</span><span><b>Identifier les opportunités IA</b><small>Portefeuille d&#x27;opportunités chiffrées, matrice impact/effort, feuille de route</small></span></a><a href="methode-agents.html"><span class="k">04</span><span><b>Créer et déployer vos agents IA</b><small>Cahier des charges, arbitrage build ou buy, agents en production</small></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-usage.html">Cas d'usage</a>
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-secteurs">Secteurs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu menu-simple" id="menu-secteurs"><a href="secteur-industrie-energie.html"><span><b>Industrie, énergie et construction</b></span></a><a href="secteur-conseil-services.html"><span><b>Conseil et services aux entreprises</b></span></a><a href="secteur-commerce-logistique.html"><span><b>Commerce, distribution et logistique</b></span></a><a href="secteur-finance-assurance.html"><span><b>Finance et assurance</b></span></a><a href="secteur-sante-formation.html"><span><b>Santé, formation et économie sociale</b></span></a><a href="secteur-technologie.html"><span><b>Technologie et logiciel</b></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-clients.html">Cas clients</a>
+    <a class="nav-link" href="offre.html">Offre</a>
+    <a class="nav-link" href="carriere.html">Carrière</a>
+    <a class="btn nav-cta" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a>
+  </nav>
+  <div class="top-actions">
+    <a class="btn btn-sm" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Démo</a>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenu">
+
+
+<section id="hero-partenariats" class="ps-section ps-section--lavande-fort ps-section--ample">
+  
+  <div class="ps-contenu">
+   <div class="ps-duo">
+    <div>
+    <div class="ps-entete ps-anime">
+      <span class="ps-surtitre"><span>Partenariats</span></span>
+      <h1 class="ps-mesure"><span>Une brique de diagnostic qui devient la vôtre</span></h1>
+      <p class="ps-chapeau ps-mesure">
+        <span>Nous cartographions le travail réel d'une entreprise en interrogeant individuellement 100 % des collaborateurs du périmètre retenu, puis nous chiffrons les gains atteignables. Cinq métiers réutilisent cette matière dans leur propre offre : la formation, l'investissement, le M&amp;A, le conseil et les services numériques.</span>
+        
+      </p>
+    </div>
+    <nav class="pn-nav ps-anime ps-anime--2" style="margin-block-start:var(--pile-entete)" aria-label="Les cinq types de partenariats">
+      <a class="ps-lien" href="#p-formation"><span>Upskilling &amp; formation</span></a>
+      <a class="ps-lien" href="#p-pe"><span>Fonds d'investissement</span></a>
+      <a class="ps-lien" href="#p-ma"><span>Boutiques M&amp;A</span></a>
+      <a class="ps-lien" href="#p-conseil"><span>Cabinets de conseil</span></a>
+      <a class="ps-lien" href="#p-esn"><span>ESN &amp; intégrateurs</span></a>
+    </nav>
+    </div>
+    <div class="ps-duo__figure ps-anime ps-anime--2" aria-hidden="true">
+      <div class="ps-duo__panneau pn-reprise">
+        <div class="pn-reprise__brique"><span></span><span></span><span></span></div>
+        <div class="pn-reprise__gerbe">
+          <div class="pn-reprise__rang"><span class="pn-reprise__fil"></span><span class="pn-reprise__tuile"></span></div>
+          <div class="pn-reprise__rang"><span class="pn-reprise__fil"></span><span class="pn-reprise__tuile"></span></div>
+          <div class="pn-reprise__rang"><span class="pn-reprise__fil"></span><span class="pn-reprise__tuile"></span></div>
+          <div class="pn-reprise__rang"><span class="pn-reprise__fil"></span><span class="pn-reprise__tuile"></span></div>
+          <div class="pn-reprise__rang"><span class="pn-reprise__fil"></span><span class="pn-reprise__tuile"></span></div>
+        </div>
+      </div>
+    </div>
+   </div>
+  </div>
+</section>
+
+
+<section id="principe" class="ps-section ps-section--blanc ps-section--serre">
+  <div class="ps-contenu">
+
+    <div class="ps-entete">
+      <span class="ps-surtitre"><span>Le principe</span></span>
+      <h2><span>Vous gardez le client, nous produisons la matière</span></h2>
+      <p class="ps-texte ps-mesure">
+        <span>Le diagnostic n'est pas une prestation de plus à revendre : c'est la donnée terrain sur laquelle votre propre offre devient précise, chiffrée et défendable.</span>
+        
+      </p>
+    </div>
+
+    <div class="ps-grille">
+
+      <article class="ps-carte ps-col-4">
+        <span class="ps-cartouche"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-couches"/></svg></span>
+        <h3 class="ps-t4"><span>Ce que la plateforme produit</span></h3>
+        <p class="ps-texte">
+          <span>Processus cartographiés au format BPMN, points de friction sourcés au verbatim, outils et données réellement utilisés, adoption de l'IA mesurée par groupe de rôles, puis un portefeuille d'opportunités priorisées et chiffrées avec une feuille de route.</span>
+          
+        </p>
+      </article>
+
+      <article class="ps-carte ps-col-4">
+        <span class="ps-cartouche"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-maillon"/></svg></span>
+        <h3 class="ps-t4"><span>Comment vous l'utilisez</span></h3>
+        <p class="ps-texte">
+          <span>Vous gardez la relation, le mandat et la signature. Nous opérons la collecte, la cartographie et le chiffrage. La marque sous laquelle la mission se présente au client final se cadre ensemble, dossier par dossier. Les livrables sortent au format qui sert votre offre : plateforme consultable, exports PDF, Excel et BPMN 2.0.</span>
+          
+        </p>
+      </article>
+
+      <article class="ps-carte ps-col-4">
+        <span class="ps-cartouche"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-horloge"/></svg></span>
+        <h3 class="ps-t4"><span>Le rythme</span></h3>
+        <p class="ps-texte">
+          <span>La campagne d'entretiens se déroule sur deux semaines, sans immobiliser les équipes : chaque entretien individuel dure 45 minutes à 1h15. Le cadrage puis la restitution s'organisent en étapes distinctes autour de cette campagne.</span>
+          
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="preuve-partenariats" class="ps-section ps-section--creme">
+  <div class="ps-contenu">
+    <div class="ps-grille">
+
+      <div class="ps-col-5 ps-pile">
+        <div class="ps-entete" style="max-inline-size:100%">
+          <span class="ps-surtitre"><span>Ce que vous revendez</span></span>
+          <h2><span>Le portefeuille qui sort de chaque mission</span></h2>
+          <p class="ps-texte">
+            <span>Chaque cas d'usage qualifié et classé par score, avec les briques socles distinguées des opportunités qui en dépendent. C'est ce document, anonymisé ici, que vous intégrez à votre propre restitution.</span>
+            
+          </p>
+        </div>
+      </div>
+
+      <div class="ps-col-7">
+        <figure class="ps-fenetre ps-fenetre--appuyee">
+          <div class="ps-fenetre__rail">
+            <span class="ps-fenetre__points" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="ps-fenetre__titre">
+              <span>Portefeuille d'opportunités</span>
+            </span>
+          </div>
+          <div class="ps-fenetre__corps">
+            <img src="assets/produit/etape2/etape2-portefeuille-opportunites.webp" width="1200" height="1295" loading="lazy" decoding="async" alt="Capture anonymisée d&#x27;un portefeuille d&#x27;opportunités IA, cas d&#x27;usage classés par score, briques socles distinguées des autres solutions">
+          </div>
+        </figure>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="metiers" class="ps-section ps-section--blanc">
+  
+  <div class="ps-contenu">
+
+    <div class="ps-entete">
+      <span class="ps-surtitre"><span>Cinq métiers</span></span>
+      <h2><span>À qui ça sert, et pour quoi faire</span></h2>
+      <p class="ps-texte ps-mesure">
+        <span>Le même diagnostic, lu à travers cinq métiers différents. Chacun en tire une chose précise : un besoin de formation objectivé, une thèse d'investissement, un argument de valorisation, une capacité de production, un pipeline qualifié.</span>
+        
+      </p>
+    </div>
+
+    <div class="ps-accordeon" data-exclusif>
+
+      
+      <div class="ps-accordeon__item" id="p-formation">
+        <button class="ps-accordeon__tete" type="button" aria-expanded="true" aria-controls="corps-formation">
+          <span class="pn-tete">
+            <span class="ps-cartouche"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-equipe"/></svg></span>
+            <span><span>Entreprises d'upskilling et de formation</span></span>
+          </span>
+          <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+        </button>
+        <div class="ps-accordeon__corps" id="corps-formation" data-ouvert="oui"><div>
+          <div class="pn-corps">
+            <p class="ps-texte pn-qui">
+              <strong><span>À qui ça s'adresse.</span></strong>
+              <span> Organismes de formation, écoles et centres de compétences, plateformes d'upskilling, cabinets spécialisés en développement des compétences qui vendent de la montée en compétence sur l'IA.</span>
+            </p>
+            <span class="ps-surtitre"><span>Ce que la cartographie leur apporte</span></span>
+            <ul class="pn-liste ps-texte">
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Un besoin de formation objectivé.</strong> Plus de questionnaire déclaratif : on sait quelles tâches occupent réellement chaque rôle, quels outils sont utilisés, et où l'écart se creuse entre ce qui est fait et ce qui pourrait l'être.</span></span></li>
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Des groupes de rôles, pas un catalogue.</strong> Le diagnostic regroupe les collaborateurs qui font un travail comparable et qui rencontreront l'IA de la même façon. Chaque groupe justifie un parcours distinct.</span></span></li>
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>De la formation branchée sur le vrai travail.</strong> Les programmes qui échouent sont ceux qu'on déconnecte du quotidien. Ici, les exercices portent sur les tâches remontées par les équipes elles-mêmes.</span></span></li>
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Une mesure de l'effet.</strong> L'adoption étant mesurée par groupe de rôles, un second passage montre ce que la formation a réellement déplacé.</span></span></li>
+            </ul>
+            <div class="pn-cas">
+              <span class="ps-surtitre"><span>Cas d'usage type</span></span>
+              <p class="ps-texte">
+                <span>Une entreprise de taille intermédiaire commande un plan de montée en compétence. Le diagnostic fait apparaître plusieurs groupes de rôles aux usages très différents et une poignée de tâches qui concentrent le temps perdu. Le partenaire vend des parcours distincts adossés à ces tâches, plutôt qu'une sensibilisation générale, puis revient mesurer l'adoption à intervalle régulier.</span>
+                
+              </p>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      
+      <div class="ps-accordeon__item" id="p-pe">
+        <button class="ps-accordeon__tete" type="button" aria-expanded="false" aria-controls="corps-pe">
+          <span class="pn-tete">
+            <span class="ps-cartouche"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-graphique"/></svg></span>
+            <span><span>Fonds d'investissement</span></span>
+          </span>
+          <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+        </button>
+        <div class="ps-accordeon__corps" id="corps-pe" data-ouvert="non"><div>
+          <div class="pn-corps">
+            <p class="ps-texte pn-qui">
+              <strong><span>À qui ça s'adresse.</span></strong>
+              <span> Fonds de private equity mid-market et small-cap, équipes d'investissement, operating partners, directions de la création de valeur, holdings et family offices qui détiennent des participations opérationnelles.</span>
+            </p>
+            <span class="ps-surtitre"><span>Ce que la cartographie leur apporte</span></span>
+            <ul class="pn-liste ps-texte">
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>La couche opérationnelle, enfin factuelle.</strong> Les diligences financière et commerciale sont matures. Le fonctionnement réel d'une société, lui, reste du savoir tacite. La cartographie le rend lisible et comparable.</span></span></li>
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Un potentiel IA chiffré par chantier.</strong> Chaque opportunité est rattachée à un processus, à un verbatim et à un ordre de grandeur de gain, avec l'effort de mise en œuvre en face. De quoi arbitrer, pas seulement s'enthousiasmer.</span></span></li>
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Le socle du plan de prise de fonction.</strong> Fonctionnement cible, feuille de route, verrous identifiés : le diagnostic se convertit directement en plan de création de valeur, sans repartir d'une page blanche.</span></span></li>
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Un suivi périodique comparable.</strong> Le même protocole appliqué d'un actif à l'autre et d'une période à l'autre donne une lecture homogène du portefeuille, utile aussi pour objectiver des multi-sites ou un build-up.</span></span></li>
+            </ul>
+            <div class="pn-cas">
+              <span class="ps-surtitre"><span>Cas d'usage type</span></span>
+              <p class="ps-texte">
+                <span>Un fonds lance le diagnostic sur une participation en début de détention. À l'issue de la campagne d'entretiens, il obtient la cartographie des processus, un portefeuille d'opportunités priorisées et le chiffrage des premiers chantiers retenus. Le plan de prise de fonction s'écrit à partir de là, puis le même protocole est rejoué à intervalle régulier pour suivre les gains réalisés.</span>
+                
+              </p>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      
+      <div class="ps-accordeon__item" id="p-ma">
+        <button class="ps-accordeon__tete" type="button" aria-expanded="false" aria-controls="corps-ma">
+          <span class="pn-tete">
+            <span class="ps-cartouche"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-maillon"/></svg></span>
+            <span><span>Boutiques M&amp;A</span></span>
+          </span>
+          <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+        </button>
+        <div class="ps-accordeon__corps" id="corps-ma" data-ouvert="non"><div>
+          <div class="pn-corps">
+            <p class="ps-texte pn-qui">
+              <strong><span>À qui ça s'adresse.</span></strong>
+              <span> Boutiques M&amp;A et conseils en cession-acquisition, spécialistes de la transmission d'entreprise, équipes de transaction services indépendantes, avocats d'affaires qui pilotent des process.</span>
+            </p>
+            <span class="ps-surtitre"><span>Ce que la cartographie leur apporte</span></span>
+            <ul class="pn-liste ps-texte">
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Le chapitre qui manque à la vendor due diligence.</strong> Finance, juridique, fiscal et commercial sont couverts. L'opérationnel réel et le potentiel d'optimisation de la cible restent hors champ.</span></span></li>
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Un argument de valorisation, côté vendeur.</strong> Un potentiel d'optimisation chiffré soutient le multiple demandé et nourrit l'equity story. Les fuites de valeur se traitent avant que l'acheteur ne les découvre.</span></span></li>
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Des signaux d'alerte objectivés, côté acheteur.</strong> Un tour d'horizon opérationnel rapide de la cible met en évidence la dépendance à quelques personnes clés, les processus non documentés et l'état réel des données, avant l'offre.</span></span></li>
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Un différenciateur de pitch.</strong> Un livrable moderne que les grands cabinets ne fournissent pas en standard, à votre marque, sans alourdir votre structure de coûts ni votre calendrier.</span></span></li>
+            </ul>
+            <div class="pn-cas">
+              <span class="ps-surtitre"><span>Cas d'usage type</span></span>
+              <p class="ps-texte">
+                <span>Sur un mandat sell-side, la boutique ajoute un volet opérationnel à la vendor due diligence. La cartographie d'une cible de taille intermédiaire produit un portefeuille d'optimisations chiffrées qui alimente l'info memo et la data room, et donne au repreneur une base de plan post-acquisition dès la signature. Le conseil garde la relation et la signature du dossier.</span>
+                
+              </p>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      
+      <div class="ps-accordeon__item" id="p-conseil">
+        <button class="ps-accordeon__tete" type="button" aria-expanded="false" aria-controls="corps-conseil">
+          <span class="pn-tete">
+            <span class="ps-cartouche"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-cible"/></svg></span>
+            <span><span>Cabinets de conseil</span></span>
+          </span>
+          <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+        </button>
+        <div class="ps-accordeon__corps" id="corps-conseil" data-ouvert="non"><div>
+          <div class="pn-corps">
+            <p class="ps-texte pn-qui">
+              <strong><span>À qui ça s'adresse.</span></strong>
+              <span> Cabinets de stratégie, d'organisation et de transformation, cabinets d'expertise comptable et de conseil aux dirigeants, consultants indépendants organisés en collectif.</span>
+            </p>
+            <span class="ps-surtitre"><span>Ce que la cartographie leur apporte</span></span>
+            <ul class="pn-liste ps-texte">
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Une exhaustivité impossible à la main.</strong> Interviewer chaque collaborateur, retranscrire, coder et synthétiser représente des mois de travail humain. La plateforme le fait en quelques semaines, sur le même périmètre.</span></span></li>
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>La brique de production, pas le conseil.</strong> Nous livrons la cartographie et le chiffrage. L'arbitrage, la recommandation, la conduite du changement et la mise en œuvre restent votre métier et votre valeur.</span></span></li>
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Une phase amont qui ne mange plus la marge.</strong> Le cadrage cesse d'être un investissement à perte : il devient un livrable vendable, produit à coût maîtrisé, qui ouvre la mission longue derrière.</span></span></li>
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Une offre IA crédible sans construire la technique.</strong> Vous proposez un diagnostic IA outillé sans recruter d'équipe technique ni développer votre propre plateforme.</span></span></li>
+            </ul>
+            <div class="pn-cas">
+              <span class="ps-surtitre"><span>Cas d'usage type</span></span>
+              <p class="ps-texte">
+                <span>Un cabinet est sollicité pour une transformation dans une PME industrielle. Il intègre le diagnostic en phase amont : après la campagne d'entretiens, il présente au comité de direction une cartographie exhaustive et un chiffrage que ses équipes auraient mis des mois à produire. Il vend ensuite l'accompagnement, la conduite du changement et le pilotage des chantiers.</span>
+                
+              </p>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      
+      <div class="ps-accordeon__item" id="p-esn">
+        <button class="ps-accordeon__tete" type="button" aria-expanded="false" aria-controls="corps-esn">
+          <span class="pn-tete">
+            <span class="ps-cartouche"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-reseau"/></svg></span>
+            <span><span>ESN et intégrateurs</span></span>
+          </span>
+          <span class="ps-accordeon__signe" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-chevron-bas"/></svg></span>
+        </button>
+        <div class="ps-accordeon__corps" id="corps-esn" data-ouvert="non"><div>
+          <div class="pn-corps">
+            <p class="ps-texte pn-qui">
+              <strong><span>À qui ça s'adresse.</span></strong>
+              <span> Sociétés de services numériques, intégrateurs ERP et CRM, agences data et IA, éditeurs disposant d'une équipe de services, directions avant-vente et practice managers.</span>
+            </p>
+            <span class="ps-surtitre"><span>Ce que la cartographie leur apporte</span></span>
+            <ul class="pn-liste ps-texte">
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Un pipeline qualifié sur du réel.</strong> La cartographie fait remonter les chantiers qui existent vraiment chez le client, priorisés sur la valeur et l'effort, plutôt que la liste d'envies rapportée par l'avant-vente.</span></span></li>
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Le chiffrage qui déclenche la décision.</strong> Un chiffrage par chantier donne au sponsor client l'argument budgétaire qui manque le plus souvent pour sortir de l'exploration et engager le projet.</span></span></li>
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Les verrous connus avant de staffer.</strong> Qualité et disponibilité de la donnée, dépendances au système d'information, sécurité, RGPD, conduite du changement : chaque chantier arrive avec ses conditions de réussite documentées.</span></span></li>
+              <li><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg><span><span><strong>Moins de projets qui meurent en pilote.</strong> Un chantier cadré sur le travail réel, avec ses utilisateurs identifiés et son gain attendu, a nettement plus de chances d'atteindre la production.</span></span></li>
+            </ul>
+            <div class="pn-cas">
+              <span class="ps-surtitre"><span>Cas d'usage type</span></span>
+              <p class="ps-texte">
+                <span>Chez un client existant, l'ESN propose le diagnostic en amont d'un budget IA encore flou. À l'issue de la campagne d'entretiens, l'exploration est devenue plusieurs chantiers cadrés et chiffrés, chacun avec un cahier des charges et ses verrous techniques identifiés. Les équipes de l'ESN sont staffées sur des projets qui ont un sponsor, une valeur attendue et un cahier des charges.</span>
+                
+              </p>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="cadre" class="ps-section ps-section--creme">
+  <div class="ps-contenu">
+
+    <div class="ps-entete">
+      <span class="ps-surtitre"><span>Le cadre</span></span>
+      <h2><span>Ce qui est posé dès le premier dossier</span></h2>
+      <p class="ps-texte ps-mesure">
+        <span>Trois points que nous clarifions avant de travailler ensemble, parce qu'ils déterminent la confiance de votre client autant que la nôtre.</span>
+        
+      </p>
+    </div>
+
+    <div class="ps-grille">
+
+      <article class="ps-carte ps-carte--lien ps-col-4">
+        <span class="ps-cartouche"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-agent"/></svg></span>
+        <p class="ps-petit"><span>La relation client</span></p>
+        <h3 class="ps-t4"><span>Elle reste la vôtre</span></h3>
+        <p class="ps-texte">
+          <span>Vous portez le mandat, la restitution et la suite. Nous intervenons au niveau de la production du diagnostic ; la marque sous laquelle la mission apparaît se cadre ensemble, dès le premier dossier.</span>
+          
+        </p>
+      </article>
+
+      <article class="ps-carte ps-carte--lien ps-col-4">
+        <span class="ps-cartouche"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-cadenas"/></svg></span>
+        <p class="ps-petit"><span>Les données</span></p>
+        <h3 class="ps-t4"><span>Stockées en Europe, jamais réutilisées</span></h3>
+        <p class="ps-texte">
+          <span>Les données de mission sont stockées en France, chez OVHcloud, sauvegardes comprises. Les traitements assistés par IA font appel à des fournisseurs de modèles établis hors de l'Union européenne, sous les clauses contractuelles types de la décision d'exécution (UE) 2021/914. Aucun entraînement de modèle sur les données de votre client, accès restreint aux entretiens et restitution agrégée. Un accord de sous-traitance type est disponible sur demande.</span>
+          
+        </p>
+      </article>
+
+      <article class="ps-carte ps-carte--lien ps-col-4">
+        <span class="ps-cartouche"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-document"/></svg></span>
+        <p class="ps-petit"><span>Les livrables</span></p>
+        <h3 class="ps-t4"><span>Exploitables et exportables</span></h3>
+        <p class="ps-texte">
+          <span>Une plateforme consultable en continu, des exports PDF, Excel et BPMN 2.0. Chaque conclusion est rattachée à un processus et à un verbatim : vous pouvez la défendre en séance, ligne par ligne.</span>
+          
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="devenir-partenaire" class="ps-section ps-section--encre">
+  
+  <div class="ps-contenu ps-contenu--medium">
+    <div class="ps-entete ps-entete--centre">
+      <span class="ps-surtitre"><span>Devenir partenaire</span></span>
+      <h2><span>Trois étapes pour démarrer</span></h2>
+      <p class="ps-chapeau ps-mesure">
+        <span>Dites-nous à quoi ressemble votre offre et vos clients. Nous regardons ensemble à quel moment de votre chaîne le diagnostic apporte quelque chose, et nous partons d'un dossier réel plutôt que d'un accord théorique.</span>
+        
+      </p>
+    </div>
+    <ol class="pn-etapes ps-texte">
+      <li><span class="ps-chiffre" aria-hidden="true">1</span><span><span>Un premier échange pour situer votre offre, vos clients et le moment de votre chaîne où le diagnostic s'insère.</span></span></li>
+      <li><span class="ps-chiffre" aria-hidden="true">2</span><span><span>Un dossier réel choisi ensemble pour démarrer, plutôt qu'un accord de principe.</span></span></li>
+      <li><span class="ps-chiffre" aria-hidden="true">3</span><span><span>Le cadrage de la marque sous laquelle la mission se présente, du périmètre de données et du format des livrables, pour ce dossier.</span></span></li>
+    </ol>
+    <div class="pn-actions">
+      <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">
+        <span>Discuter d'un partenariat</span>
+        <span class="ps-bouton__pastille" aria-hidden="true">
+          <svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg>
+        </span>
+      </a>
+      <a class="ps-bouton ps-bouton--secondaire ps-bouton--grand" href="mailto:timeo.lejeune@prismia.be?subject=Partenariat">Écrire à Timéo Lejeune</a>
+      
+    </div>
+  </div>
+</section>
+
+<section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre">
+  <div class="ps-contenu">
+    <div class="ps-ban__grille">
+
+      <div class="ps-ban__texte">
+        <h2 class="ps-t1 ps-ban__titre"><span>Le diagnostic, sous votre marque</span></h2>
+        <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener noreferrer">
+          <span>Demander une démonstration</span>
+          <span class="ps-invisible"><span>, ouvre un nouvel onglet</span></span>
+          <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+        </a>
+      </div>
+
+      <figure class="ps-ban__figure">
+        <svg class="ps-ban__dessin" viewbox="0 0 264 176" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">
+          <rect class="ps-ban__dessin--surface" x="8" y="30" width="86" height="40" rx="4"/>
+          <rect class="ps-ban__dessin--surface" x="8" y="106" width="86" height="40" rx="4"/>
+          <path d="M24 50h44"/>
+          <path d="M24 126h54"/>
+          <path class="ps-ban__dessin--sourd" stroke-dasharray="3 4" d="M94 50 L139 84"/>
+          <path class="ps-ban__dessin--sourd" stroke-dasharray="3 4" d="M94 126 L139 92"/>
+          <circle class="ps-ban__dessin--point" cx="145" cy="88" r="4"/>
+          <path d="M153 88h22"/>
+          <path d="M171 84l4 4-4 4"/>
+          <rect class="ps-ban__dessin--surface" x="180" y="56" width="76" height="64" rx="4"/>
+          <path d="M192 78h52"/>
+          <path class="ps-ban__dessin--sourd" d="M192 92h52"/>
+          <path class="ps-ban__dessin--sourd" d="M192 102h30"/>
+        </svg>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="104" height="22"></a>
+      <p>Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</p>
+      <p>Esplanade Simone Veil 1, 4000 Liège, Belgique<br>BCE et TVA BE 1037.102.719</p>
+      <p class="contact"><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a><a href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">Prismia sur LinkedIn</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="Pied de page"><div><h4>Méthode</h4><ul><li><a href="methode-entretiens.html">Mener les entretiens</a></li><li><a href="methode-comprendre.html">Comprendre votre fonctionnement</a></li><li><a href="methode-cible.html">Identifier les opportunités IA</a></li><li><a href="methode-agents.html">Créer et déployer vos agents IA</a></li><li><a href="cas-usage.html">Cas d'usage par industrie</a></li><li><a href="offre.html">Offre</a></li></ul></div><div><h4>Entreprise</h4><ul><li><a href="cas-clients.html">Cas clients</a></li><li><a href="faq.html">Questions fréquentes</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="partenariats.html">Partenariats</a></li><li><a href="presse.html">Presse</a></li><li><a href="contact.html">Contact</a></li><li><a href="carriere.html">Carrière</a></li></ul></div><div><h4>Confiance et légal</h4><ul><li><a href="conformite-rgpd.html">Conformité RGPD</a></li><li><a href="conformite-ai-act.html">Conformité AI Act</a></li><li><a href="conformite-souverainete.html">Souveraineté des données</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="cookies.html">Politique cookies</a></li><li><a href="conditions-intervention.html">Conditions d'intervention</a></li></ul></div></nav>
+    <div class="foot-base"><span>© 2026 Prismia SRL. Tous droits réservés.</span><span>Accord de sous-traitance article&nbsp;28</span><span>Information des personnes, article&nbsp;50</span><span>Données de mission stockées dans l'Union européenne</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a></div>
+
+<script src="assets/base.js" defer></script>
+<script src="assets/chrome.js" defer></script>
+<script src="assets/main.js" defer></script>
+</body>
+</html>

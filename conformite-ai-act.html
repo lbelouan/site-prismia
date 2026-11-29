@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Act · Prismia</title>
+<meta name="description" content="Le volet AI Act des missions Prismia : information des personnes interviewées, classement à risque limité du système d&#x27;entretien, supervision humaine.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.prismia.be/conformite-ai-act">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="AI Act · Prismia">
+<meta property="og:description" content="Le volet AI Act des missions Prismia : information des personnes interviewées, classement à risque limité du système d&#x27;entretien, supervision humaine.">
+<meta property="og:url" content="https://www.prismia.be/conformite-ai-act">
+<link rel="icon" href="assets/favicon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ds.css">
+<style>
+#conf-aia .aia-hero{align-items:center;}
+#conf-aia .aia-hero__texte{--mesure:46ch;}
+#conf-aia .aia-hero__vue{min-inline-size:0;}
+#conf-aia .ps-pile > .ps-entete + *{margin-block-start:0;}
+@media (max-width:1279px){
+  #conf-aia .aia-hero > .ps-col-6{grid-column:span 12;}
+  #conf-aia .aia-hero__vue{order:-1;}
+  #conf-aia .aia-hero__vue > .aia-etoile{max-inline-size:720px;margin-inline:auto;}
+}
+@media (max-width:767px){
+  #conf-aia .aia-hero__vue{order:0;}
+  #conf-aia .aia-hero__vue > .aia-etoile{max-inline-size:none;}
+}
+
+#conf-aia .aia-article{border-block-start:1px solid var(--filet);padding-block-start:var(--e-8);}
+/* Rythme vertical de l'article. Le numéro reste collé à son titre, le texte
+   s'en détache, un tableau de définitions et un encadré prennent plus d'air. */
+#conf-aia .aia-article{gap:var(--e-2);}
+#conf-aia .aia-article > h2{margin-block-start:0;}
+#conf-aia .aia-article > p{margin-block-start:var(--e-3);}
+#conf-aia .aia-article > dl,#conf-aia .aia-article > div{margin-block-start:var(--e-5);}
+#conf-aia .aia-article > dl + p,#conf-aia .aia-article > div + p{margin-block-start:var(--e-5);}
+
+#conf-aia .ps-paire{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--e-8) var(--e-10);align-items:start;
+}
+#conf-aia .ps-paire > div{border-block-start:1px solid var(--filet);padding-block-start:var(--e-5);}
+@media (max-width:860px){
+  #conf-aia .ps-paire{grid-template-columns:1fr;gap:var(--e-6);}
+}
+
+#conf-aia .aia-note{border-inline-start:3px solid var(--accent);padding-inline-start:var(--e-5);}
+
+#conf-aia .aia-schema{margin:0;display:flex;flex-direction:column;gap:var(--e-4);}
+#conf-aia .aia-schema__dessin{inline-size:100%;block-size:auto;display:block;}
+#conf-aia .aia-schema__dessin text{
+  font-family:var(--f-texte);font-size:13px;font-weight:var(--g-appui);
+}
+#conf-aia .aia-schema__dessin text.aia-noyau{font-size:13px;}
+#conf-aia .aia-schema__dessin text.aia-acteur{font-size:12px;}
+#conf-aia .aia-archi__dessin text.aia-legende{font-size:11px;font-weight:var(--g-normal);}
+#conf-aia .aia-etoile__dessin text.aia-legende{font-size:12px;font-weight:var(--g-normal);}
+#conf-aia .aia-schema__dessin text.aia-cadre{
+  font-family:var(--f-mono);font-size:12px;font-weight:var(--g-normal);letter-spacing:.12em;
+}
+#conf-aia .aia-schema__liste{display:none;}
+#conf-aia .aia-schema__liste li{
+  border:1px solid var(--filet);border-inline-start:4px solid var(--accent);
+  border-radius:var(--r-sm);background:var(--fond-surface);
+  padding:var(--e-4);font-size:var(--fs-petit);line-height:var(--lh-serre);
+  color:var(--texte-second);
+}
+#conf-aia .aia-schema__liste li strong{color:var(--texte);}
+@media (max-width:1023px){
+  #conf-aia .aia-archi__dessin{display:none;}
+  #conf-aia .aia-archi .aia-schema__liste{
+    display:flex;flex-direction:column;gap:var(--e-3);
+    list-style:none;margin:0;padding:0;
+  }
+}
+@media (max-width:767px){
+  #conf-aia .aia-etoile__dessin{display:none;}
+  #conf-aia .aia-etoile .aia-schema__liste{
+    display:flex;flex-direction:column;gap:var(--e-3);
+    list-style:none;margin:0;padding:0;
+  }
+}
+
+#conf-aia .aia-garanties{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--e-6) var(--e-10);
+}
+#conf-aia .aia-garanties li{display:flex;gap:var(--e-3);align-items:flex-start;}
+@media (max-width:860px){
+  #conf-aia .aia-garanties{grid-template-columns:1fr;}
+}
+</style>
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/theme.css">
+
+</head>
+<body class="sub page-conformite-ai-act">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="logo" href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="109" height="23"></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-methode">Méthode<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu" id="menu-methode"><a href="methode-entretiens.html"><span class="k">01</span><span><b>Mener les entretiens</b><small>Note de cadrage, lien d&#x27;entretien nominatif par collaborateur, relevé des tâches et des blocages</small></span></a><a href="methode-comprendre.html"><span class="k">02</span><span><b>Comprendre votre fonctionnement</b><small>Cartographie des processus, cartographie du système d&#x27;information, maturité des données</small></span></a><a href="methode-cible.html"><span class="k">03</span><span><b>Identifier les opportunités IA</b><small>Portefeuille d&#x27;opportunités chiffrées, matrice impact/effort, feuille de route</small></span></a><a href="methode-agents.html"><span class="k">04</span><span><b>Créer et déployer vos agents IA</b><small>Cahier des charges, arbitrage build ou buy, agents en production</small></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-usage.html">Cas d'usage</a>
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-secteurs">Secteurs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu menu-simple" id="menu-secteurs"><a href="secteur-industrie-energie.html"><span><b>Industrie, énergie et construction</b></span></a><a href="secteur-conseil-services.html"><span><b>Conseil et services aux entreprises</b></span></a><a href="secteur-commerce-logistique.html"><span><b>Commerce, distribution et logistique</b></span></a><a href="secteur-finance-assurance.html"><span><b>Finance et assurance</b></span></a><a href="secteur-sante-formation.html"><span><b>Santé, formation et économie sociale</b></span></a><a href="secteur-technologie.html"><span><b>Technologie et logiciel</b></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-clients.html">Cas clients</a>
+    <a class="nav-link" href="offre.html">Offre</a>
+    <a class="nav-link" href="carriere.html">Carrière</a>
+    <a class="btn nav-cta" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a>
+  </nav>
+  <div class="top-actions">
+    <a class="btn btn-sm" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Démo</a>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenu">
+<div id="conf-aia">
+
+
+
+
+  <section class="ps-section ps-section--lavande ps-section--plein-ecran">
+    <div class="ps-contenu">
+      <div class="ps-grille aia-hero">
+        <div class="ps-col-6 ps-pile aia-hero__texte">
+          <div class="ps-entete">
+            <span class="ps-surtitre"><span>Conformité · volet 2 sur 3</span></span>
+            <h1><span>Personne ne parle à une IA sans le savoir.</span></h1>
+            <p class="ps-chapeau">
+              <span>Notre méthode fait dialoguer un système d'IA avec chaque collaborateur du périmètre.</span>
+            </p>
+          </div>
+          <ul class="ps-rangee">
+            <li class="ps-pastille ps-pastille--accent">
+              <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+              <span><span>Règlement (UE) 2024/1689</span></span>
+            </li>
+            <li class="ps-pastille ps-pastille--accent">
+              <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+              <span><span>Information des personnes, article 50</span></span>
+            </li>
+            <li class="ps-pastille ps-pastille--accent">
+              <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+              <span><span>Système d'entretien à risque limité</span></span>
+            </li>
+          </ul>
+          <p class="ps-mini">
+            <span>Dernière mise à jour : 20 septembre 2026</span>
+          </p>
+        </div>
+        <div class="ps-col-6 aia-hero__vue">
+      <figure class="aia-schema aia-etoile">
+        <svg class="aia-schema__dessin aia-etoile__dessin" viewbox="0 0 660 460" role="img" aria-labelledby="aia-etoile-t aia-etoile-d">
+          <title id="aia-etoile-t">Ce qui qualifie le système d'IA d'une mission : son niveau de risque, la transparence, la supervision humaine, l'enregistrement des événements et la littératie des utilisateurs.</title>
+          <desc id="aia-etoile-d">Un noyau nommé Système d'IA de la mission, relié en pointillés à cinq blocs : Risque limité, Transparence au titre de l'article 50, Supervision humaine par relecture consultant, Journal des événements attaché au régime à haut risque, Littératie en IA.</desc>
+          <line x1="281" y1="202" x2="160" y2="108" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="379" y1="202" x2="500" y2="108" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="268" y1="240" x2="224" y2="240" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="392" y1="240" x2="436" y2="240" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="330" y1="302" x2="330" y2="372" fill="none" stroke="var(--c-mauve-200)" stroke-width="1" stroke-dasharray="3 5"/>
+          <circle cx="330" cy="240" r="62" fill="var(--fond-lavande-fort)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text class="aia-noyau" x="330" y="235" fill="var(--texte)" text-anchor="middle">Système d'IA</text>
+          
+          <text class="aia-noyau" x="330" y="253" fill="var(--texte)" text-anchor="middle">de la mission</text>
+          
+          <rect x="14" y="44" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="aia-titre" x="28" y="70" fill="var(--texte)">Risque limité</text>
+          
+          <text class="aia-legende" x="28" y="90" fill="var(--texte-second)">(notre système d'entretien)</text>
+          
+          <rect x="436" y="44" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="aia-titre" x="450" y="70" fill="var(--texte)">Transparence</text>
+          
+          <text class="aia-legende" x="450" y="90" fill="var(--texte-second)">(article 50)</text>
+          
+          <rect x="14" y="208" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="aia-titre" x="28" y="234" fill="var(--texte)">Supervision humaine</text>
+          
+          <text class="aia-legende" x="28" y="254" fill="var(--texte-second)">(relecture consultant)</text>
+          
+          <rect x="436" y="208" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="aia-titre" x="450" y="234" fill="var(--texte)">Journal des événements</text>
+          
+          <text class="aia-legende" x="450" y="254" fill="var(--texte-second)">(régime à haut risque)</text>
+          
+          <rect x="225" y="372" width="210" height="64" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <text class="aia-titre" x="239" y="398" fill="var(--texte)">Littératie en IA</text>
+          
+          <text class="aia-legende" x="239" y="418" fill="var(--texte-second)">(depuis le 2 février 2025)</text>
+          
+          <circle cx="220" cy="155" r="3" fill="var(--accent)" stroke="none"/>
+          <circle cx="440" cy="155" r="3" fill="var(--accent)" stroke="none"/>
+          <circle cx="246" cy="240" r="3" fill="var(--accent)" stroke="none"/>
+          <circle cx="414" cy="240" r="3" fill="var(--accent)" stroke="none"/>
+          <circle cx="330" cy="337" r="3" fill="var(--accent)" stroke="none"/>
+        </svg>
+        <ul class="aia-schema__liste">
+          <li>
+            <strong><span>Système d'IA de la mission</span></strong>
+          </li>
+          <li>
+            <strong><span>Risque limité</span></strong>
+            <span> (notre système d'entretien)</span>
+          </li>
+          <li>
+            <strong><span>Transparence</span></strong>
+            <span> (article 50)</span>
+          </li>
+          <li>
+            <strong><span>Supervision humaine</span></strong>
+            <span> (relecture consultant)</span>
+          </li>
+          <li>
+            <strong><span>Journal des événements</span></strong>
+            <span> (régime à haut risque)</span>
+          </li>
+          <li>
+            <strong><span>Littératie en IA</span></strong>
+            <span> (depuis le 2 février 2025)</span>
+          </li>
+        </ul>
+      </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--blanc">
+    <div class="ps-contenu ps-contenu--medium ps-pile ps-pile--bloc">
+
+      <nav class="ps-carte ps-carte--creme ps-carte--compacte" aria-labelledby="sommaire-titre">
+        <h2 class="ps-t5" id="sommaire-titre"><span>Sommaire</span></h2>
+        <ol class="ps-grille">
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#texte">01&#160;· <span>Le texte qui s'applique</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#information">02&#160;· <span>L'information des personnes interviewées</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#risque-limite">03&#160;· <span>Notre système relève du risque limité</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#haut-risque">04&#160;· <span>Le haut risque concerne vos cas d'usage</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#supervision">05&#160;· <span>La supervision humaine</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#echeances">06&#160;· <span>Les échéances du règlement</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#equipes">07&#160;· <span>Les équipes montent en compétence</span></a></li>
+          <li class="ps-col-6"><a class="ps-lien ps-lien--sourd" href="#livrables">08&#160;· <span>Ce qui est remis au client</span></a></li>
+        </ol>
+      </nav>
+
+      <article class="ps-pile aia-article" id="texte">
+        <span class="ps-surtitre">01</span>
+        <h2 class="ps-t3"><span>Le texte qui s'applique</span></h2>
+        <p class="ps-texte">
+          <span>Le Règlement (UE) 2024/1689, appelé AI Act, encadre la mise sur le marché et l'usage des systèmes d'intelligence artificielle dans l'Union européenne. Il classe les systèmes par niveau de risque et attache des obligations différentes à chaque niveau.</span>
+        </p>
+        <p class="ps-texte">
+          <span>Deux rôles coexistent pendant une mission. Prismia SRL fournit un système d'IA d'entretien. Le client, lui, déploie ou envisage de déployer ses propres systèmes d'IA sur ses métiers. Les obligations ne sont pas les mêmes des deux côtés, et cette page distingue les deux.</span>
+        </p>
+      </article>
+
+      <article class="ps-pile aia-article" id="information">
+        <span class="ps-surtitre">02</span>
+        <h2 class="ps-t3"><span>L'information des personnes interviewées</span></h2>
+        <p class="ps-texte">
+          <span>Chaque collaborateur interviewé est informé de manière claire qu'il dialogue avec un système d'IA, comme le prévoit l'article 50 du règlement. Le système ne se présente jamais comme une personne et ne laisse aucune ambiguïté sur sa nature.</span>
+        </p>
+        <p class="ps-texte">
+          <span>Prismia remet au client, avant le lancement des entretiens, un kit d'information destiné aux personnes interviewées ; le client le diffuse. L'information sur la nature du système est ensuite rappelée au début de chaque entretien. Elle précise aussi ce que devient le contenu de l'entretien et à quel niveau les résultats seront restitués.</span>
+        </p>
+      </article>
+
+      <article class="ps-pile aia-article" id="risque-limite">
+        <span class="ps-surtitre">03</span>
+        <h2 class="ps-t3"><span>Notre système relève du risque limité</span></h2>
+        <p class="ps-texte">
+          <span>Le système d'entretien de Prismia relève de la catégorie à risque limité, sous réserve du respect par le client des restrictions d'usage inscrites au contrat. Ce classement découle de ce que le système ne fait pas, et ces limites sont inscrites dans notre modèle de protection des données comme dans nos documents contractuels.</span>
+        </p>
+        <dl class="ps-paire">
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span>Aucune notation sociale</span></dt>
+            <dd class="ps-texte"><span>Le système ne note ni ne classe les personnes. Il décrit des processus, des tâches et des outils.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span>Aucune identification biométrique</span></dt>
+            <dd class="ps-texte"><span>Aucune donnée biométrique n'est collectée, ni image, ni empreinte vocale exploitée à des fins d'identification.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span>Aucune décision automatisée à effet juridique</span></dt>
+            <dd class="ps-texte"><span>Le système ne produit aucune décision relative à l'emploi, à la rémunération ou à la carrière. Utiliser ses données à cette fin est contractuellement interdit.</span></dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="ps-pile aia-article" id="haut-risque">
+        <span class="ps-surtitre">04</span>
+        <h2 class="ps-t3"><span>Le haut risque concerne vos cas d'usage</span></h2>
+        <p class="ps-texte">
+          <span>Le régime à haut risque du règlement vise des usages comme le recrutement, la notation des personnes, l'accès au crédit ou la sécurité des produits. Il impose une documentation technique, une gestion des risques, une supervision humaine formalisée et un enregistrement des événements.</span>
+        </p>
+        <div class="aia-note">
+          <p class="ps-petit">
+            <span>Ce régime ne qualifie pas le produit de Prismia, qui relève du risque limité tant que les restrictions d'usage contractuelles sont respectées. Il sert pendant le diagnostic : quand nous priorisons vos cas d'usage, ceux qui tomberaient sous le haut risque sont identifiés comme tels, avec la charge de conformité qu'ils entraînent. C'est un critère de priorisation, pas une caractéristique de notre système.</span>
+          </p>
+        </div>
+      </article>
+
+      <article class="ps-pile aia-article" id="supervision">
+        <span class="ps-surtitre">05</span>
+        <h2 class="ps-t3"><span>La supervision humaine</span></h2>
+        <p class="ps-texte">
+          <span>L'IA collecte, structure et propose. La décision reste humaine. Chaque livrable est revu par les consultants Prismia avant d'être remis au client, et aucune conclusion ne part sans cette relecture.</span>
+        </p>
+        <p class="ps-texte">
+          <span>Sur les contenus produits avec l'assistance d'une IA, les prestations de Prismia restent soumises à une obligation de moyens. C'est écrit dans les conditions d'intervention, à l'article consacré à l'exécution des prestations.</span>
+        </p>
+      </article>
+
+      <article class="ps-pile aia-article" id="echeances">
+        <span class="ps-surtitre">06</span>
+        <h2 class="ps-t3"><span>Les échéances du règlement</span></h2>
+        <p class="ps-texte">
+          <span>Ces dates sont celles du texte européen, elles ne sont pas propres à Prismia. Elles sont rappelées ici parce qu'elles pèsent sur le calendrier de nos clients.</span>
+        </p>
+        <dl class="ps-paire">
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span>2 février 2025</span></dt>
+            <dd class="ps-texte"><span>Entrée en vigueur de l'obligation de littératie en intelligence artificielle pour les organisations qui déploient ces systèmes.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span>2 août 2026</span></dt>
+            <dd class="ps-texte"><span>Entrée en application du régime applicable aux systèmes à haut risque.</span></dd>
+          </div>
+          <div class="ps-pile ps-pile--serre">
+            <dt class="ps-t5"><span>Sanctions prévues par le texte</span></dt>
+            <dd class="ps-texte"><span>Jusqu'à 35 millions d'euros ou 7 % du chiffre d'affaires mondial annuel pour les pratiques interdites par l'article 5 du règlement, le montant le plus élevé des deux étant retenu. Les autres manquements relèvent de plafonds inférieurs.</span></dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="ps-pile aia-article" id="equipes">
+        <span class="ps-surtitre">07</span>
+        <h2 class="ps-t3"><span>Les équipes montent en compétence</span></h2>
+        <p class="ps-texte">
+          <span>Une entreprise ne change pas de méthode contre ses équipes. Nos missions sont conçues pour augmenter les collaborateurs : documenter leur savoir-faire, le leur rendre sous une forme utilisable, et leur laisser la main sur les outils construits pendant la mission.</span>
+        </p>
+        <p class="ps-texte">
+          <span>C'est aussi ce que demande l'obligation de littératie en intelligence artificielle rappelée plus haut : une organisation qui déploie ces systèmes doit s'assurer que les personnes qui les utilisent savent ce qu'elles manipulent. La formation continue fait partie de l'offre pour cette raison.</span>
+        </p>
+      </article>
+
+      <article class="ps-pile aia-article" id="livrables">
+        <span class="ps-surtitre">08</span>
+        <h2 class="ps-t3"><span>Ce qui est remis au client</span></h2>
+        <p class="ps-texte">
+          <span>Le diagnostic rend une cartographie des processus, un portefeuille d'opportunités chiffré et une feuille de route. Chaque opportunité retenue porte son niveau de risque au sens de l'AI Act, pour que la priorisation tienne compte de la charge de conformité et pas seulement du gain attendu.</span>
+        </p>
+        <p class="ps-texte">
+          <span>Les engagements de cette page sont repris dans les documents contractuels d'une mission : conditions d'intervention, contrat de mission et accord de sous-traitance.</span>
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--creme">
+    <div class="ps-contenu">
+      <div class="ps-entete">
+        <span class="ps-surtitre"><span>De la classification aux obligations</span></span>
+        <h2><span>Le niveau de risque commande les obligations, et la décision reste humaine</span></h2>
+        <p class="ps-chapeau"><span>Le système d'entretien de Prismia relève du risque limité.</span></p>
+      </div>
+      <figure class="aia-schema aia-archi">
+        <svg class="aia-schema__dessin aia-archi__dessin" viewbox="0 0 1040 400" role="img" aria-labelledby="aia-archi-t aia-archi-d">
+          <title id="aia-archi-t">La chaîne de classification et d'obligations, du système d'IA vers son niveau de risque puis vers les obligations qui en découlent.</title>
+          <desc id="aia-archi-d">Le collaborateur interviewé entre dans le périmètre du Règlement (UE) 2024/1689. Le système d'IA reçoit son niveau de risque, ici le risque limité, dont découlent les obligations d'information des personnes. Les livrables sont relus avant remise, sous la supervision humaine posée à l'extérieur du cadre. Un flux en pointillé mène aux cas d'usage du client.</desc>
+          <defs>
+            <marker id="aia-fleche" viewbox="0 0 6 6" refx="5.5" refy="3" markerwidth="6" markerheight="6" orient="auto">
+              <path fill="var(--c-taupe)" stroke="none" d="M0 0 L6 3 L0 6 z"/>
+            </marker>
+          </defs>
+          <rect x="192" y="20" width="700" height="344" rx="12" fill="var(--fond-lavande)" stroke="var(--filet-mauve)" stroke-width="1"/>
+          <text class="aia-cadre" x="216" y="348" fill="var(--texte-second)">RÈGLEMENT (UE) 2024/1689</text>
+          
+          <rect x="216" y="72" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="216" y="72" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="aia-titre" x="232" y="102" fill="var(--texte)">Système d'IA</text>
+          
+          <text class="aia-legende" x="232" y="124" fill="var(--texte-second)">(entretien des</text>
+          
+          <text class="aia-legende" x="232" y="140" fill="var(--texte-second)">collaborateurs)</text>
+          
+          <rect x="444" y="72" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="444" y="72" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="aia-titre" x="460" y="102" fill="var(--texte)">Niveau de risque</text>
+          
+          <text class="aia-legende" x="460" y="124" fill="var(--texte-second)">(risque limité)</text>
+          
+          <rect x="672" y="72" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="672" y="72" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="aia-titre" x="688" y="102" fill="var(--texte)">Obligations</text>
+          
+          <text class="aia-legende" x="688" y="124" fill="var(--texte-second)">(information des</text>
+          
+          <text class="aia-legende" x="688" y="140" fill="var(--texte-second)">personnes, article 50)</text>
+          
+          <rect x="672" y="218" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="672" y="218" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="aia-titre" x="688" y="248" fill="var(--texte)">Livrables</text>
+          
+          <text class="aia-legende" x="688" y="270" fill="var(--texte-second)">(relus avant remise)</text>
+          
+          <rect x="216" y="218" width="196" height="100" rx="8" fill="var(--c-blanc)" stroke="var(--filet-fort)" stroke-width="1"/>
+          <rect x="216" y="218" width="4" height="100" rx="8" fill="var(--accent)" stroke="none"/>
+          <text class="aia-titre" x="232" y="248" fill="var(--texte)">Vos cas d'usage</text>
+          
+          <text class="aia-legende" x="232" y="270" fill="var(--texte-second)">(niveau de risque porté</text>
+          
+          <text class="aia-legende" x="232" y="286" fill="var(--texte-second)">au portefeuille)</text>
+          
+          <rect x="8" y="96" width="168" height="52" rx="26" fill="var(--c-encre)" stroke="none"/>
+          <text class="aia-acteur" x="92" y="120" fill="var(--texte-sur-encre)" text-anchor="middle">Collaborateur</text>
+          
+          <text class="aia-acteur" x="92" y="138" fill="var(--texte-sur-encre)" text-anchor="middle">interviewé</text>
+          
+          <rect x="908" y="244" width="124" height="48" rx="24" fill="var(--c-encre)" stroke="none"/>
+          <text class="aia-acteur" x="970" y="266" fill="var(--texte-sur-encre)" text-anchor="middle">Supervision</text>
+          
+          <text class="aia-acteur" x="970" y="282" fill="var(--texte-sur-encre)" text-anchor="middle">humaine</text>
+          
+          <path d="M180 122 L212 122" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#aia-fleche)"/>
+          <path d="M416 122 L440 122" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#aia-fleche)"/>
+          <path d="M644 122 L668 122" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#aia-fleche)"/>
+          <path d="M770 176 L770 214" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#aia-fleche)"/>
+          <path d="M666 268 L418 268" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#aia-fleche)"/>
+          <path d="M904 268 L876 268" fill="none" stroke="var(--c-taupe)" stroke-width="1.5" marker-end="url(#aia-fleche)"/>
+        </svg>
+        <ol class="aia-schema__liste">
+          <li>
+            <strong><span>Collaborateur interviewé</span></strong>
+          </li>
+          <li>
+            <strong><span>Système d'IA</span></strong>
+            <span> (entretien des collaborateurs)</span>
+          </li>
+          <li>
+            <strong><span>Niveau de risque</span></strong>
+            <span> (risque limité)</span>
+          </li>
+          <li>
+            <strong><span>Obligations</span></strong>
+            <span> (information des personnes, article 50)</span>
+          </li>
+          <li>
+            <strong><span>Livrables</span></strong>
+            <span> (relus avant remise)</span>
+          </li>
+          <li>
+            <strong><span>Vos cas d'usage</span></strong>
+            <span> (niveau de risque porté au portefeuille)</span>
+          </li>
+          <li>
+            <strong><span>Supervision humaine</span></strong>
+          </li>
+        </ol>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--papier">
+    <div class="ps-contenu">
+      <div class="ps-entete">
+        <span class="ps-surtitre"><span>En résumé</span></span>
+        <h2><span>Six points sur l'application de l'AI Act à une mission</span></h2>
+      </div>
+      <div class="ps-grille">
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-balance"/></svg>
+            <h3 class="ps-t4"><span>Règlement (UE) 2024/1689</span></h3>
+            <p class="ps-texte"><span>Il encadre la mise sur le marché et l'usage des systèmes d'intelligence artificielle, les classe par niveau de risque et attache des obligations à chaque niveau.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-conversation"/></svg>
+            <h3 class="ps-t4"><span>Information des personnes</span></h3>
+            <p class="ps-texte"><span>Chaque collaborateur interviewé sait qu'il dialogue avec un système d'IA. L'information est donnée dans l'invitation, puis rappelée au début de l'échange.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-cible"/></svg>
+            <h3 class="ps-t4"><span>Risque limité</span></h3>
+            <p class="ps-texte"><span>Aucune notation sociale, aucune identification biométrique, aucune décision automatisée à effet juridique. Ces limites sont contractuelles.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-equipe"/></svg>
+            <h3 class="ps-t4"><span>Supervision humaine</span></h3>
+            <p class="ps-texte"><span>L'IA collecte, structure et propose. Chaque livrable est revu par les consultants Prismia avant d'être remis au client.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-opportunite"/></svg>
+            <h3 class="ps-t4"><span>Vos cas d'usage</span></h3>
+            <p class="ps-texte"><span>Chaque opportunité retenue porte son niveau de risque au sens de l'AI Act, pour que la priorisation tienne compte de la charge de conformité.</span></p>
+          </article>
+        </div>
+        <div class="ps-col-4">
+          <article class="ps-carte">
+            <svg class="ps-picto ps-picto--md" aria-hidden="true"><use href="assets/pictos.svg#pi-lecture"/></svg>
+            <h3 class="ps-t4"><span>Littératie en IA</span></h3>
+            <p class="ps-texte"><span>L'obligation de littératie en intelligence artificielle s'applique aux organisations qui déploient ces systèmes. La formation continue fait partie de l'offre pour cette raison.</span></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps-section ps-section--encre ps-section--serre">
+    <div class="ps-contenu">
+      <ul class="aia-garanties">
+        <li>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+          <span class="ps-texte"><span>Chaque collaborateur interviewé est informé qu'il dialogue avec un système d'IA.</span></span>
+        </li>
+        <li>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+          <span class="ps-texte"><span>Le système ne produit aucune décision relative à l'emploi, à la rémunération ou à la carrière.</span></span>
+        </li>
+        <li>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-coche"/></svg>
+          <span class="ps-texte"><span>Chaque livrable est revu par les consultants Prismia avant d'être remis au client.</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre ps-ban">
+    <div class="ps-contenu">
+      <div class="ps-ban__grille ps-ban__grille--seul">
+        <div class="ps-ban__texte">
+          <h2 class="ps-t1 ps-ban__titre"><span>Chaque cas d'usage est classé avant d'être outillé</span></h2>
+          <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener noreferrer">
+            <span>Demander une démonstration</span>
+            <span class="ps-invisible"><span>, ouvre un nouvel onglet</span></span>
+            <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="104" height="22"></a>
+      <p>Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</p>
+      <p>Esplanade Simone Veil 1, 4000 Liège, Belgique<br>BCE et TVA BE 1037.102.719</p>
+      <p class="contact"><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a><a href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">Prismia sur LinkedIn</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="Pied de page"><div><h4>Méthode</h4><ul><li><a href="methode-entretiens.html">Mener les entretiens</a></li><li><a href="methode-comprendre.html">Comprendre votre fonctionnement</a></li><li><a href="methode-cible.html">Identifier les opportunités IA</a></li><li><a href="methode-agents.html">Créer et déployer vos agents IA</a></li><li><a href="cas-usage.html">Cas d'usage par industrie</a></li><li><a href="offre.html">Offre</a></li></ul></div><div><h4>Entreprise</h4><ul><li><a href="cas-clients.html">Cas clients</a></li><li><a href="faq.html">Questions fréquentes</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="partenariats.html">Partenariats</a></li><li><a href="presse.html">Presse</a></li><li><a href="contact.html">Contact</a></li><li><a href="carriere.html">Carrière</a></li></ul></div><div><h4>Confiance et légal</h4><ul><li><a href="conformite-rgpd.html">Conformité RGPD</a></li><li><a href="conformite-ai-act.html">Conformité AI Act</a></li><li><a href="conformite-souverainete.html">Souveraineté des données</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="cookies.html">Politique cookies</a></li><li><a href="conditions-intervention.html">Conditions d'intervention</a></li></ul></div></nav>
+    <div class="foot-base"><span>© 2026 Prismia SRL. Tous droits réservés.</span><span>Accord de sous-traitance article&nbsp;28</span><span>Information des personnes, article&nbsp;50</span><span>Données de mission stockées dans l'Union européenne</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a></div>
+
+<script src="assets/base.js" defer></script>
+<script src="assets/chrome.js" defer></script>
+<script src="assets/main.js" defer></script>
+</body>
+</html>

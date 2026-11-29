@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cas clients · Prismia</title>
+<meta name="description" content="Neuf missions Prismia racontées par ce qu&#x27;elles ont changé, du courtage en assurance à l&#x27;aéronautique, chaque chiffre accompagné de ce qui le produit.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.prismia.be/cas-clients">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="Cas clients · Prismia">
+<meta property="og:description" content="Neuf missions Prismia racontées par ce qu&#x27;elles ont changé, du courtage en assurance à l&#x27;aéronautique, chaque chiffre accompagné de ce qui le produit.">
+<meta property="og:url" content="https://www.prismia.be/cas-clients">
+<link rel="icon" href="assets/favicon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ds.css">
+<style>#cli .cli-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--ecart-grille);}
+#cli .cli-carte{position:relative;display:block;overflow:hidden;isolation:isolate;
+  aspect-ratio:3 / 2;border-radius:var(--r-md);background:var(--fond-encre-2);
+  text-decoration:none;}
+#cli .cli-carte__media{position:absolute;inset:0;display:block;}
+#cli .cli-carte__image{position:absolute;inset:0;inline-size:100%;block-size:100%;
+  max-inline-size:none;object-fit:cover;
+  transition:transform var(--t-long) var(--courbe);}
+#cli .cli-carte:hover .cli-carte__image{transform:scale(1.03);}
+#cli .cli-carte__voile{position:absolute;inset:0;
+  background:
+    linear-gradient(to top,
+      var(--c-encre) 0%,
+      color-mix(in srgb,var(--c-encre) 62%,transparent) 34%,
+      transparent 68%),
+    linear-gradient(to bottom,
+      color-mix(in srgb,var(--c-encre) 72%,transparent) 0%,
+      color-mix(in srgb,var(--c-encre) 34%,transparent) 22%,
+      transparent 42%);}
+#cli .cli-carte__marque{position:absolute;
+  inset-block-start:var(--e-6);inset-inline:var(--e-6);
+  display:flex;align-items:center;min-block-size:24px;}
+#cli .cli-carte__logo{block-size:22px;inline-size:auto;max-inline-size:100%;
+  filter:brightness(0) invert(1);}
+#cli .cli-carte__mot{font-family:var(--f-texte);font-size:var(--fs-petit);
+  font-weight:var(--g-appui);letter-spacing:var(--ls-sous-titre);
+  line-height:var(--lh-un);color:var(--texte-sur-encre);}
+#cli .cli-carte__anonyme{font-family:var(--f-texte);font-size:var(--fs-petit);
+  font-weight:var(--g-normal);line-height:var(--lh-serre);
+  color:var(--texte-sur-encre);}
+#cli .cli-carte__titre{position:absolute;
+  inset-block-end:var(--e-6);inset-inline:var(--e-6);
+  font-family:var(--f-texte);font-size:var(--fs-t4);font-weight:var(--g-moyen);
+  line-height:var(--lh-sous-titre);letter-spacing:var(--ls-sous-titre);
+  color:var(--texte-sur-encre);text-wrap:balance;}
+#cli .cli-cloture{display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between;gap:var(--e-8) var(--e-16);}
+@media (max-width:1023px){
+  #cli .cli-grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:767px){
+  #cli .cli-grille{grid-template-columns:minmax(0,1fr);}
+  #cli .cli-carte__marque{inset-block-start:var(--e-5);inset-inline:var(--e-5);}
+  #cli .cli-carte__titre{inset-block-end:var(--e-5);inset-inline:var(--e-5);}
+}
+@media (prefers-reduced-motion:reduce){
+  #cli .cli-carte:hover .cli-carte__image{transform:none;}
+}
+
+/* --- Constellation de logos clients, premiere section de la page. Reprise
+   de l'accueil telle quelle, reprefixee. Les seules valeurs litterales sont
+   les coordonnees en pourcentage portees par --x et --y sur chaque carte :
+   une disposition asymetrique ne peut pas sortir du bareme d'espacement. --- */
+#cli .cl-scene{position:relative;display:grid;place-items:center;}
+#cli .cl-centre{
+  position:relative;z-index:var(--z-contenu);
+  display:flex;flex-direction:column;align-items:center;
+  gap:var(--pile-bloc);text-align:center;
+  max-inline-size:calc(var(--e-40) * 3);}
+#cli .cl-constellation{margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:var(--e-3);inline-size:100%;margin-block-start:var(--pile-entete);}
+#cli .cl-astre{
+  display:flex;align-items:center;justify-content:center;
+  padding-inline:var(--e-5);background:var(--fond-surface);
+  border-radius:var(--r-lg);box-shadow:var(--ombre-2);
+  block-size:var(--e-16);}
+#cli .cl-astre img{inline-size:auto;max-inline-size:100%;object-fit:contain;
+  block-size:var(--e-5);}
+#cli .cl-astre--long img{block-size:var(--e-4);}
+#cli .cl-astre--compact img{block-size:var(--e-7);}
+@media (max-width:767px){
+  #cli .cl-constellation{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e-2);}
+  #cli .cl-astre{block-size:var(--e-14);padding-inline:var(--e-4);}
+}
+@media (min-width:1024px){
+  #cli .cl-scene{min-block-size:calc(var(--e-40) * 4);}
+  #cli .cl-constellation{position:absolute;inset:0;display:block;
+    inline-size:auto;margin-block-start:0;z-index:var(--z-fond);}
+  #cli .cl-astre{position:absolute;
+    inset-inline-start:var(--x);inset-block-start:var(--y);
+    transform:translate(-50%,-50%);block-size:var(--e-14);}
+  #cli .cl-astre--s{inline-size:var(--e-28);}
+  #cli .cl-astre--m{inline-size:var(--e-32);}
+  #cli .cl-astre--l{inline-size:var(--e-40);}
+}</style>
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/theme.css">
+
+</head>
+<body class="sub page-cas-clients">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="logo" href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="109" height="23"></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-methode">Méthode<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu" id="menu-methode"><a href="methode-entretiens.html"><span class="k">01</span><span><b>Mener les entretiens</b><small>Note de cadrage, lien d&#x27;entretien nominatif par collaborateur, relevé des tâches et des blocages</small></span></a><a href="methode-comprendre.html"><span class="k">02</span><span><b>Comprendre votre fonctionnement</b><small>Cartographie des processus, cartographie du système d&#x27;information, maturité des données</small></span></a><a href="methode-cible.html"><span class="k">03</span><span><b>Identifier les opportunités IA</b><small>Portefeuille d&#x27;opportunités chiffrées, matrice impact/effort, feuille de route</small></span></a><a href="methode-agents.html"><span class="k">04</span><span><b>Créer et déployer vos agents IA</b><small>Cahier des charges, arbitrage build ou buy, agents en production</small></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-usage.html">Cas d'usage</a>
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-secteurs">Secteurs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu menu-simple" id="menu-secteurs"><a href="secteur-industrie-energie.html"><span><b>Industrie, énergie et construction</b></span></a><a href="secteur-conseil-services.html"><span><b>Conseil et services aux entreprises</b></span></a><a href="secteur-commerce-logistique.html"><span><b>Commerce, distribution et logistique</b></span></a><a href="secteur-finance-assurance.html"><span><b>Finance et assurance</b></span></a><a href="secteur-sante-formation.html"><span><b>Santé, formation et économie sociale</b></span></a><a href="secteur-technologie.html"><span><b>Technologie et logiciel</b></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-clients.html">Cas clients</a>
+    <a class="nav-link" href="offre.html">Offre</a>
+    <a class="nav-link" href="carriere.html">Carrière</a>
+    <a class="btn nav-cta" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a>
+  </nav>
+  <div class="top-actions">
+    <a class="btn btn-sm" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Démo</a>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenu">
+
+<div id="cli">
+
+
+
+<section class="ps-section ps-section--lavande-fort ps-section--serre ps-section--plein-ecran">
+  <div class="ps-contenu">
+    <div class="cl-scene">
+
+      <div class="cl-centre">
+        <h1 class="ps-t1" id="constellation-titre"><span>75 entreprises ont déjà travaillé avec Prismia</span></h1>
+        <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener noreferrer">
+          <span>Demander une démonstration</span>
+          <span class="ps-invisible"><span>, ouvre un nouvel onglet</span></span>
+          <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+        </a>
+      </div>
+
+      <ul class="cl-constellation" aria-labelledby="constellation-titre">
+        <li class="cl-astre cl-astre--l cl-astre--long" style="--x:14%;--y:13%">
+          <img src="assets/logos/clients/anestheasy.png" alt="Anestheasy" width="966" height="126" loading="lazy" decoding="async">
+        </li>
+        <li class="cl-astre cl-astre--m" style="--x:33%;--y:7%">
+          <img src="assets/logos/clients/daylindo.png" alt="Daylindo" width="435" height="124" loading="lazy" decoding="async">
+        </li>
+        <li class="cl-astre cl-astre--s cl-astre--compact" style="--x:65%;--y:6%">
+          <img src="assets/logos/clients/akammak.png" alt="Akammak" width="1600" height="903" loading="lazy" decoding="async">
+        </li>
+        <li class="cl-astre cl-astre--l cl-astre--long" style="--x:85%;--y:19%">
+          <img src="assets/logos/clients/car-market.png" alt="Car Market" width="227" height="33" loading="lazy" decoding="async">
+        </li>
+        <li class="cl-astre cl-astre--m" style="--x:8.5%;--y:37%">
+          <img src="assets/logos/clients/gilance.jpg" alt="Gilance" width="358" height="95" loading="lazy" decoding="async">
+        </li>
+        <li class="cl-astre cl-astre--s cl-astre--compact" style="--x:73%;--y:38%">
+          <img src="assets/logos/clients/alma-group.svg" alt="Alma Group" width="450" height="231" loading="lazy" decoding="async">
+        </li>
+        <li class="cl-astre cl-astre--m" style="--x:92%;--y:45%">
+          <img src="assets/logos/clients/dejeond.jpg" alt="Dejeond" width="466" height="160" loading="lazy" decoding="async">
+        </li>
+        <li class="cl-astre cl-astre--s cl-astre--compact" style="--x:19%;--y:57%">
+          <img src="assets/logos/clients/ovb.svg" alt="OVB" width="350" height="350" loading="lazy" decoding="async">
+        </li>
+        <li class="cl-astre cl-astre--m" style="--x:81%;--y:64%">
+          <img src="assets/logos/clients/mojo-agency.png" alt="Mojo Agency" width="978" height="251" loading="lazy" decoding="async">
+        </li>
+        <li class="cl-astre cl-astre--s" style="--x:92%;--y:77%">
+          <img src="assets/logos/clients/recma.png" alt="Recma Groupe" width="348" height="119" loading="lazy" decoding="async">
+        </li>
+        <li class="cl-astre cl-astre--s" style="--x:38%;--y:92%">
+          <img src="assets/logos/clients/blush.png" alt="Blush" width="1600" height="485" loading="lazy" decoding="async">
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</section>
+
+<section class="ps-section ps-section--encre">
+  <div class="ps-contenu">
+    <div class="ps-entete">
+      <h2><span>Neuf missions, racontées par ce qu'elles ont changé</span></h2>
+      <p class="ps-mini"><span>Certaines sociétés sont citées, les autres restent anonymes tant que leur accord n'est pas écrit.</span></p>
+    </div>
+    <div class="cli-grille">
+      <a class="cli-carte" href="cas/degauquier-partners.html" aria-label="Degauquier et Partners">
+        <span class="cli-carte__media"><img class="cli-carte__image" src="assets/cas/cas-courtage-assurance.webp" srcset="assets/cas/cas-courtage-assurance.webp 1x, assets/cas/cas-courtage-assurance@2x.webp 2x" alt="Deux personnes signent un document au bureau, stylo a la main." width="1200" height="800" loading="lazy" decoding="async"></span>
+        <span class="cli-carte__voile" aria-hidden="true"></span>
+        <span class="cli-carte__marque"><span class="cli-carte__mot">Degauquier et Partners</span></span>
+        <span class="cli-carte__titre"><span>Moins 85 % de temps de recherche par dossier</span></span>
+      </a>
+      <a class="cli-carte" href="cas/gilance.html" aria-label="Gilance">
+        <span class="cli-carte__media"><img class="cli-carte__image" src="assets/cas/cas-commerce-specialise.webp" srcset="assets/cas/cas-commerce-specialise.webp 1x, assets/cas/cas-commerce-specialise@2x.webp 2x" alt="Etabli de maroquinerie : pieces de cuir decoupees et outils poses sur le plan de travail." width="1200" height="800" loading="lazy" decoding="async"></span>
+        <span class="cli-carte__voile" aria-hidden="true"></span>
+        <span class="cli-carte__marque"><span class="cli-carte__mot">Gilance</span></span>
+        <span class="cli-carte__titre"><span>Du diagnostic à un agent en production en dix semaines</span></span>
+      </a>
+      <a class="cli-carte" href="cas/alma-group.html" aria-label="Alma Group">
+        <span class="cli-carte__media"><img class="cli-carte__image" src="assets/cas/cas-industrie-raccords.webp" srcset="assets/cas/cas-industrie-raccords.webp 1x, assets/cas/cas-industrie-raccords@2x.webp 2x" alt="Reseau de tuyauteries industrielles et de raccords a brides." width="1200" height="800" loading="lazy" decoding="async"></span>
+        <span class="cli-carte__voile" aria-hidden="true"></span>
+        <span class="cli-carte__marque"><img class="cli-carte__logo" src="assets/logos/clients/alma-group.svg" alt="Alma Group" width="128" height="22" loading="lazy" decoding="async"></span>
+        <span class="cli-carte__titre"><span>Trois pilotes votés en comité de direction</span></span>
+      </a>
+      <a class="cli-carte" href="cas/amarile.html" aria-label="Amarile">
+        <span class="cli-carte__media"><img class="cli-carte__image" src="assets/cas/cas-bureau-etudes.webp" srcset="assets/cas/cas-bureau-etudes.webp 1x, assets/cas/cas-bureau-etudes@2x.webp 2x" alt="Plan technique annote, avec ses coupes et ses cotes." width="1200" height="800" loading="lazy" decoding="async"></span>
+        <span class="cli-carte__voile" aria-hidden="true"></span>
+        <span class="cli-carte__marque"><span class="cli-carte__mot">Amarile</span></span>
+        <span class="cli-carte__titre"><span>L'assistant de support qui lit les captures d'écran</span></span>
+      </a>
+      <a class="cli-carte" href="cas/car-market.html" aria-label="Car-market">
+        <span class="cli-carte__media"><img class="cli-carte__image" src="assets/cas/cas-distribution-automobile.webp" srcset="assets/cas/cas-distribution-automobile.webp 1x, assets/cas/cas-distribution-automobile@2x.webp 2x" alt="Vue aerienne d&#x27;un parc de vehicules ranges en allees." width="1200" height="800" loading="lazy" decoding="async"></span>
+        <span class="cli-carte__voile" aria-hidden="true"></span>
+        <span class="cli-carte__marque"><span class="cli-carte__mot">Car-market</span></span>
+        <span class="cli-carte__titre"><span>Productivité multipliée par sept</span></span>
+      </a>
+      <a class="cli-carte" href="cas/cabinet-controle-performance.html" aria-label="Une société de contrôle et de conseil en performance">
+        <span class="cli-carte__media"><img class="cli-carte__image" src="assets/cas/cas-conseil-performance.webp" srcset="assets/cas/cas-conseil-performance.webp 1x, assets/cas/cas-conseil-performance@2x.webp 2x" alt="Reunion de travail autour d&#x27;une table, participants prenant des notes." width="1200" height="800" loading="lazy" decoding="async"></span>
+        <span class="cli-carte__voile" aria-hidden="true"></span>
+        <span class="cli-carte__marque"><span class="cli-carte__anonyme"><span>Une société de contrôle et de conseil en performance</span></span></span>
+        <span class="cli-carte__titre"><span>La fabrication du support automatisée, l'analyse laissée au manager</span></span>
+      </a>
+      <a class="cli-carte" href="cas/groupe-services-entreprises.html" aria-label="Un groupe de services aux entreprises">
+        <span class="cli-carte__media"><img class="cli-carte__image" src="assets/cas/cas-services-financiers.webp" srcset="assets/cas/cas-services-financiers.webp 1x, assets/cas/cas-services-financiers@2x.webp 2x" alt="Poste de travail vu du dessus : ordinateur portable, calculatrice et documents." width="1200" height="800" loading="lazy" decoding="async"></span>
+        <span class="cli-carte__voile" aria-hidden="true"></span>
+        <span class="cli-carte__marque"><span class="cli-carte__anonyme"><span>Un groupe de services aux entreprises</span></span></span>
+        <span class="cli-carte__titre"><span>Le savoir d'une fonction Finance repris avant son départ</span></span>
+      </a>
+      <a class="cli-carte" href="cas/equipementier-aeronautique.html" aria-label="Un équipementier aéronautique">
+        <span class="cli-carte__media"><img class="cli-carte__image" src="assets/cas/cas-aeronautique.webp" srcset="assets/cas/cas-aeronautique.webp 1x, assets/cas/cas-aeronautique@2x.webp 2x" alt="Soufflante de reacteur d&#x27;avion vue de face." width="1200" height="800" loading="lazy" decoding="async"></span>
+        <span class="cli-carte__voile" aria-hidden="true"></span>
+        <span class="cli-carte__marque"><span class="cli-carte__anonyme"><span>Un équipementier aéronautique</span></span></span>
+        <span class="cli-carte__titre"><span>Quarante-quatre producteurs identifiés en neuf minutes</span></span>
+      </a>
+      <a class="cli-carte" href="cas/courtier-grossiste.html" aria-label="Un courtier grossiste en assurance">
+        <span class="cli-carte__media"><img class="cli-carte__image" src="assets/cas/cas-courtage-grossiste.webp" srcset="assets/cas/cas-courtage-grossiste.webp 1x, assets/cas/cas-courtage-grossiste@2x.webp 2x" alt="Plateau de bureaux ouvert, postes de travail alignes et vides." width="1200" height="800" loading="lazy" decoding="async"></span>
+        <span class="cli-carte__voile" aria-hidden="true"></span>
+        <span class="cli-carte__marque"><span class="cli-carte__anonyme"><span>Un courtier grossiste en assurance</span></span></span>
+        <span class="cli-carte__titre"><span>Plus 350 % de dossiers traités par an</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre">
+  <div class="ps-contenu">
+    <div class="ps-ban__grille">
+
+      <div class="ps-ban__texte">
+        <h2 class="ps-t1 ps-ban__titre"><span>Vos cas confrontés à ceux des autres</span></h2>
+        <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener noreferrer">
+          <span>Parler de votre situation</span>
+          <span class="ps-invisible"><span>, ouvre un nouvel onglet</span></span>
+          <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+        </a>
+      </div>
+
+      <figure class="ps-ban__figure">
+        <svg class="ps-ban__dessin" viewbox="0 0 264 176" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">
+          <rect class="ps-ban__dessin--surface" x="2" y="72" width="50" height="32" rx="3"/>
+          <path d="M12 88h30" fill="none"/>
+          <path d="M52 88h18" fill="none"/>
+          <circle class="ps-ban__dessin--surface" cx="76" cy="88" r="6"/>
+          <path class="ps-ban__dessin--sourd" stroke-dasharray="3 4" d="M82 84L114 36" fill="none"/>
+          <path class="ps-ban__dessin--sourd" stroke-dasharray="3 4" d="M82 88h32" fill="none"/>
+          <path class="ps-ban__dessin--sourd" stroke-dasharray="3 4" d="M82 92L114 140" fill="none"/>
+          <rect class="ps-ban__dessin--surface" x="114" y="20" width="46" height="28" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="114" y="74" width="46" height="28" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="114" y="128" width="46" height="28" rx="3"/>
+          <path class="ps-ban__dessin--sourd" d="M122 34h24" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M122 88h24" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M122 142h24" fill="none"/>
+          <path d="M160 34h12v48" fill="none"/>
+          <path d="M160 88h12" fill="none"/>
+          <path d="M160 142h12V94" fill="none"/>
+          <path d="M172 88h8" fill="none"/>
+          <path d="M178 84l4 4-4 4" fill="none"/>
+          <rect class="ps-ban__dessin--surface" x="188" y="48" width="72" height="80" rx="4"/>
+          <rect class="ps-ban__dessin--surface" x="198" y="64" width="52" height="10" rx="2"/>
+          <rect class="ps-ban__dessin--point" x="198" y="64" width="38" height="10" rx="2"/>
+          <rect class="ps-ban__dessin--surface" x="198" y="83" width="52" height="10" rx="2"/>
+          <rect class="ps-ban__dessin--point" x="198" y="83" width="26" height="10" rx="2"/>
+          <rect class="ps-ban__dessin--surface" x="198" y="102" width="52" height="10" rx="2"/>
+          <rect class="ps-ban__dessin--point" x="198" y="102" width="15" height="10" rx="2"/>
+        </svg>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="104" height="22"></a>
+      <p>Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</p>
+      <p>Esplanade Simone Veil 1, 4000 Liège, Belgique<br>BCE et TVA BE 1037.102.719</p>
+      <p class="contact"><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a><a href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">Prismia sur LinkedIn</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="Pied de page"><div><h4>Méthode</h4><ul><li><a href="methode-entretiens.html">Mener les entretiens</a></li><li><a href="methode-comprendre.html">Comprendre votre fonctionnement</a></li><li><a href="methode-cible.html">Identifier les opportunités IA</a></li><li><a href="methode-agents.html">Créer et déployer vos agents IA</a></li><li><a href="cas-usage.html">Cas d'usage par industrie</a></li><li><a href="offre.html">Offre</a></li></ul></div><div><h4>Entreprise</h4><ul><li><a href="cas-clients.html">Cas clients</a></li><li><a href="faq.html">Questions fréquentes</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="partenariats.html">Partenariats</a></li><li><a href="presse.html">Presse</a></li><li><a href="contact.html">Contact</a></li><li><a href="carriere.html">Carrière</a></li></ul></div><div><h4>Confiance et légal</h4><ul><li><a href="conformite-rgpd.html">Conformité RGPD</a></li><li><a href="conformite-ai-act.html">Conformité AI Act</a></li><li><a href="conformite-souverainete.html">Souveraineté des données</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="cookies.html">Politique cookies</a></li><li><a href="conditions-intervention.html">Conditions d'intervention</a></li></ul></div></nav>
+    <div class="foot-base"><span>© 2026 Prismia SRL. Tous droits réservés.</span><span>Accord de sous-traitance article&nbsp;28</span><span>Information des personnes, article&nbsp;50</span><span>Données de mission stockées dans l'Union européenne</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a></div>
+
+<script src="assets/base.js" defer></script>
+<script src="assets/chrome.js" defer></script>
+<script src="assets/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Créer et déployer vos agents IA · Prismia</title>
+<meta name="description" content="Étape 4 de la méthode Prismia : des agents spécifient chaque solution à partir de votre note de cadrage, vos équipes essaient une première version, les verrous sont levés, puis les solutions passent en production sprint après sprint.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.prismia.be/methode-agents">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="Créer et déployer vos agents IA · Prismia">
+<meta property="og:description" content="Étape 4 de la méthode Prismia : des agents spécifient chaque solution à partir de votre note de cadrage, vos équipes essaient une première version, les verrous sont levés, puis les solutions passent en production sprint après sprint.">
+<meta property="og:url" content="https://www.prismia.be/methode-agents">
+<link rel="icon" href="assets/favicon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ds.css">
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/theme.css">
+
+</head>
+<body class="sub page-methode">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="logo" href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="109" height="23"></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-methode">Méthode<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu" id="menu-methode"><a href="methode-entretiens.html"><span class="k">01</span><span><b>Mener les entretiens</b><small>Note de cadrage, lien d&#x27;entretien nominatif par collaborateur, relevé des tâches et des blocages</small></span></a><a href="methode-comprendre.html"><span class="k">02</span><span><b>Comprendre votre fonctionnement</b><small>Cartographie des processus, cartographie du système d&#x27;information, maturité des données</small></span></a><a href="methode-cible.html"><span class="k">03</span><span><b>Identifier les opportunités IA</b><small>Portefeuille d&#x27;opportunités chiffrées, matrice impact/effort, feuille de route</small></span></a><a href="methode-agents.html"><span class="k">04</span><span><b>Créer et déployer vos agents IA</b><small>Cahier des charges, arbitrage build ou buy, agents en production</small></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-usage.html">Cas d'usage</a>
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-secteurs">Secteurs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu menu-simple" id="menu-secteurs"><a href="secteur-industrie-energie.html"><span><b>Industrie, énergie et construction</b></span></a><a href="secteur-conseil-services.html"><span><b>Conseil et services aux entreprises</b></span></a><a href="secteur-commerce-logistique.html"><span><b>Commerce, distribution et logistique</b></span></a><a href="secteur-finance-assurance.html"><span><b>Finance et assurance</b></span></a><a href="secteur-sante-formation.html"><span><b>Santé, formation et économie sociale</b></span></a><a href="secteur-technologie.html"><span><b>Technologie et logiciel</b></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-clients.html">Cas clients</a>
+    <a class="nav-link" href="offre.html">Offre</a>
+    <a class="nav-link" href="carriere.html">Carrière</a>
+    <a class="btn nav-cta" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a>
+  </nav>
+  <div class="top-actions">
+    <a class="btn btn-sm" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Démo</a>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenu">
+
+<section id="etape" class="ps-section ps-section--lavande ps-section--plein-ecran ps-section--prisme">
+  <div class="ps-contenu">
+
+    <div class="ps-etape-entete">
+
+      <div class="ps-etape-entete__texte">
+
+        <div class="ps-etape-rang">
+          <span class="ps-etape-rang__numero" aria-hidden="true">04</span>
+          <span class="ps-etape-rang__libelle"><span>La méthode Prismia</span></span>
+        </div>
+
+        <h1 class="ps-etape-entete__titre"><span>Construire vos solutions IA, puis les mettre en production</span></h1>
+
+        <p class="ps-chapeau ps-etape-entete__objet">
+          <span>Il ne s'agit pas d'un agent unique. Ce sont les solutions retenues à l'étape précédente, agents, automatisations et outils branchés sur vos systèmes, spécifiées par nos agents à partir de votre note de cadrage, construites sur ce que nous avons déjà livré ailleurs, essayées par vos équipes, puis déployées sprint après sprint.</span>
+        </p>
+
+        <a class="ps-lien" href="index.html#methode">
+          <span>Les quatre étapes de la méthode</span>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-fleche-droite"/></svg>
+        </a>
+      </div>
+
+      <div class="ps-etape-recu">
+        <p class="ps-etape-recu__titre"><span>Ce que vous recevez</span></p>
+        <ul class="ps-etape-recu__liste">
+          <li class="ps-etape-recu__item ps-etape-recu__item--a">
+            <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-document"/></svg>
+            <span>
+              <span class="ps-etape-recu__nom"><span>Cahier des charges de chaque solution</span></span>
+            </span>
+          </li>
+          <li class="ps-etape-recu__item ps-etape-recu__item--b">
+            <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-agent"/></svg>
+            <span>
+              <span class="ps-etape-recu__nom"><span>Première version fonctionnelle</span></span>
+            </span>
+          </li>
+          <li class="ps-etape-recu__item ps-etape-recu__item--c">
+            <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-bouclier-coche"/></svg>
+            <span>
+              <span class="ps-etape-recu__nom"><span>Verrous levés, un par un</span></span>
+            </span>
+          </li>
+          <li class="ps-etape-recu__item ps-etape-recu__item--d">
+            <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-couches"/></svg>
+            <span>
+              <span class="ps-etape-recu__nom"><span>Solutions en service</span></span>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="deroule" class="ps-section ps-section--blanc">
+  <div class="ps-contenu">
+
+    <div class="ps-entete">
+      <span class="ps-surtitre"><span>Le déroulé</span></span>
+      <h2><span>Six temps, du cahier des charges à la mise en service</span></h2>
+    </div>
+
+    <div class="ps-etape-suite">
+
+      <div class="story-body">
+      <div class="stage">
+        <div class="device" data-state="1">
+          <div class="dev-top"><span class="live">Créer et déployer vos agents IA</span><span class="dev-count" id="devCount">Temps 1 / 6</span></div>
+          <div class="screen"><div class="scr on"><img src="assets/produit/etape4/e4-specification-v3-20260920.webp" width="1240" height="757" loading="lazy" decoding="async" alt="La rubrique de la fiche de solution qui décrit le fonctionnement : sept étapes enchaînées, chacune étiquetée Agent IA, Humain ou Système."></div><div class="scr"><video muted playsinline loop preload="none" poster="assets/produit/anim/e3-bibliotheque-20260920-poster.webp" width="1240" height="698" aria-label="La bibliotheque de cas d&#x27;usage de Prismia, parcourue : plus de 3 800 cas releves en mission, avec leur secteur, leur pole, la technologie employee et leur statut."><source src="assets/produit/anim/e3-bibliotheque-20260920.webm" type="video/webm"><source src="assets/produit/anim/e3-bibliotheque-20260920.mp4" type="video/mp4"></video></div><div class="scr"><video muted playsinline loop preload="none" poster="assets/produit/anim/etape4-agent-support-20260920-poster.webp" width="1240" height="698" aria-label="Un agent de support en fonctionnement : la question métier posée, la recherche dans la base de connaissances, puis la trace de ses appels d&#x27;outils avec leur durée."><source src="assets/produit/anim/etape4-agent-support-20260920.webm" type="video/webm"><source src="assets/produit/anim/etape4-agent-support-20260920.mp4" type="video/mp4"></video></div><div class="scr"><img src="assets/produit/etape4/e4-verrous-v2-20260920.webp" width="1240" height="816" loading="lazy" decoding="async" alt="La rubrique des verrous d&#x27;une fiche de solution : chaque condition à lever porte sa famille, données, technique, organisation ou conformité, et la colonne de droite liste ce qui reste à trancher en cadrage."></div><div class="scr"><img src="assets/produit/etape4/e4-sprints-v2-20260920.webp" width="1240" height="766" loading="lazy" decoding="async" alt="La feuille de route de transformation : chaque solution posée sur son horizon, du premier trimestre aux intégrations avancées, avec son délai avant le premier usage et son type."></div><div class="scr"><img src="assets/produit/deploiement-poc/poc-agent-normatif-cycles-de-veille.webp" width="1400" height="722" loading="lazy" decoding="async" alt="Le journal des cycles d&#x27;un agent de veille normative déployé : source par source, le nombre de documents vérifiés, les nouveautés relevées et la durée de chaque cycle."></div></div>
+          <p class="dev-cap" id="devLabel">Ce que les agents écrivent, fonctionnalité par fonctionnalité : l&#x27;enchaînement des étapes de la solution, avec à chaque étape qui agit, un agent IA, une personne ou un système. Mission réelle, anonymisée.</p>
+          <div class="dev-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <ol class="steps" data-mot="Temps"><li class="step on" data-s="1" data-label="Ce que les agents écrivent, fonctionnalité par fonctionnalité : l&#x27;enchaînement des étapes de la solution, avec à chaque étape qui agit, un agent IA, une personne ou un système. Mission réelle, anonymisée."><span class="n">Temps 1</span><h3><span>Des centaines d'agents instruisent votre note de cadrage</span></h3><p><span>La note de cadrage, la cartographie des processus et le relevé des entretiens entrent dans un dispositif d'agents. Chacun prend un objet réel de votre fonctionnement, un processus, une chaîne d'outils, un point de blocage, et écrit les fonctionnalités que la solution devra couvrir. Comme chaque agent est attaché à un objet de la cartographie, la couverture se vérifie plutôt qu'elle ne se promet.</span></p><p class="also"><span>Le périmètre, les exclusions et les objectifs viennent du document arrêté avec votre sponsor. Chaque affirmation chiffrée porte sa source, ou elle est marquée indisponible. Rien n'est spécifié sur un processus qui n'a pas été cartographié à l'étape précédente.</span></p></li><li class="step" data-s="2" data-label="La bibliotheque interrogee : plus de 3 800 cas d&#x27;usage releves en mission, filtrables par secteur, par pole et par technologie."><span class="n">Temps 2</span><h3><span>On construit sur ce qui a déjà été livré ailleurs</span></h3><p><span>Chaque fonctionnalité spécifiée est rapprochée des cas d'usage que nous avons déjà traités en mission. Trois réponses sortent de ce rapprochement : un outil du marché qui fait déjà le travail, un développement sur mesure, ou une formation quand l'outil est déjà chez vous et sous-employé. L'arbitrage est écrit solution par solution, avec ce qui le justifie.</span></p><p class="also"><span>Plus de 3 800 cas d'usage documentés servent de base de comparaison. Un gain constaté ailleurs reste une référence, jamais une promesse sur votre périmètre. Le type retenu, sur mesure, outil du marché ou formation, figure en clair sur chaque ligne.</span></p></li><li class="step" data-s="3" data-label="Une première version en fonctionnement : la question métier, la recherche dans la base de connaissances et la trace des appels d&#x27;outils. Jeu de données de démonstration."><span class="n">Temps 3</span><h3><span>Vos équipes essaient la solution sur leurs propres dossiers</span></h3><p><span>Avant tout engagement de développement, la solution de tête est montée en version fonctionnelle. Vos équipes l'ouvrent, posent leurs vraies questions, regardent ce que l'agent va chercher et jugent sur pièces. Ce qui remonte de ces séances change la spécification, et c'est exactement ce qu'on leur demande.</span></p><p class="also"><span>Une version qu'on ouvre et qu'on essaie, pas une suite d'écrans qui s'enchaînent. Chaque appel d'outil est tracé, avec sa durée et son nombre de résultats. Les retours d'usage sont repris avant la moindre ligne de code de production.</span></p></li><li class="step" data-s="4" data-label="La rubrique des verrous d&#x27;une fiche de solution : chaque condition à lever porte sa famille, données, technique, organisation ou conformité, et la colonne de droite liste ce qui reste à trancher en cadrage avant la mise en production."><span class="n">Temps 4</span><h3><span>Rien ne part en production tant qu'un verrou reste ouvert</span></h3><p><span>Chaque solution porte sa liste de conditions : d'où viennent les données et qui y a droit, comment la solution s'accroche à vos outils, qui signe le résultat, ce que la conformité autorise. Chaque condition reçoit une réponse écrite, ou elle repart en cadrage. Les questions se posent ici, avant l'engagement, plutôt qu'à mi-chantier.</span></p><p class="also"><span>Les données personnelles sont détectées et masquées avant tout appel à un modèle tiers. Un valideur nommé relit et signe ce que la solution produit, avant envoi. Les étapes les plus sensibles tournent en local, sans qu'aucune donnée ne sorte du périmètre.</span></p></li><li class="step" data-s="5" data-label="La feuille de route telle qu&#x27;elle est tenue en mission : chaque solution posée sur son horizon, avec son délai avant le premier usage et son type. Mission réelle, anonymisée."><span class="n">Temps 5</span><h3><span>Un sprint, une brique livrée, utilisée, puis la suivante</span></h3><p><span>Le développement se mène avec vos équipes, dans votre environnement, par cycles courts. Chaque cycle prend la solution suivante dans l'ordre de la feuille de route, fixe son périmètre et ses critères de réussite, la construit, la met en service et mesure son usage réel. La décision du cycle suivant se prend ensemble, sur ce qui a été mesuré.</span></p><p class="also"><span>Les solutions sont séquencées par horizon, avec leurs dépendances et leurs prérequis de données. La production existante continue de tourner en parallèle jusqu'à la recette. Un ingénieur Prismia construit sur place, et vos équipes gardent la main sur ce qui est livré.</span></p></li><li class="step" data-s="6" data-label="Un agent déployé et en service : le journal de ses cycles, source par source, avec ce qui a été vérifié, ce qui est remonté et le temps passé. Déploiement réel, anonymisé."><span class="n">Temps 6</span><h3><span>La solution tourne chez vous, sur l'infrastructure que vos données commandent</span></h3><p><span>La mise en service se règle avec votre informatique. Selon la sensibilité des données, la solution s'installe sur vos propres serveurs avec des briques ouvertes, ou sur une infrastructure stockée en France avec des traitements IA encadrés par clauses contractuelles types. Une fois en service, elle tourne seule et rend compte de chaque cycle.</span></p><p class="also"><span>Trois niveaux de sécurité des données, du serveur dédié chez vous jusqu'à l'infrastructure européenne sous DPA. Aucune donnée de mission n'alimente l'entraînement d'un modèle. Chaque exécution laisse un journal : ce qui a été vérifié, ce qui a changé, combien de temps cela a pris.</span></p></li></ol>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="suite" class="ps-section ps-section--encre ps-section--serre">
+  <div class="ps-contenu">
+
+    <div class="ps-etape-suivante">
+      <div class="ps-etape-suivante__texte">
+        <span class="ps-surtitre"><span>La méthode est complète</span></span>
+
+        <div class="ps-etape-rang">
+          <span class="ps-etape-rang__libelle"><span>Étape 4 sur 4</span></span>
+          <ul class="ps-etape-rang__piste" aria-hidden="true">
+            <li class="ps-etape-rang__pas est-atteint"></li>
+            <li class="ps-etape-rang__pas est-atteint"></li>
+            <li class="ps-etape-rang__pas est-atteint"></li>
+            <li class="ps-etape-rang__pas est-atteint"></li>
+          </ul>
+        </div>
+
+        <h2 class="ps-etape-suivante__titre"><span>De l'entretien de vos équipes à l'agent en service</span></h2>
+        <p class="ps-texte ps-etape-suivante__phrase">
+          <span>Les quatre étapes travaillent une seule matière, ce que vos équipes ont dit de leur travail. La suite se voit mieux qu'elle ne se raconte : une démonstration sur vos propres processus, et vous jugez sur pièces.</span>
+        </p>
+        <a class="ps-lien" href="contact.html">
+          <span>Nous écrire plutôt que réserver un créneau</span>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-fleche-droite"/></svg>
+        </a>
+      </div>
+
+      <div class="ps-etape-suivante__action">
+        <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">
+          <span>Obtenir une démonstration</span>
+          <span class="ps-bouton__pastille" aria-hidden="true">
+            <svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre">
+  <div class="ps-contenu">
+    <div class="ps-ban__grille">
+
+      <div class="ps-ban__texte">
+        <h2 class="ps-t1 ps-ban__titre"><span>Des agents qui tournent chez vous</span></h2>
+        <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener noreferrer">
+          <span>Demander une démonstration</span>
+          <span class="ps-invisible"><span>, ouvre un nouvel onglet</span></span>
+          <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+        </a>
+      </div>
+
+      <figure class="ps-ban__figure">
+        <svg class="ps-ban__dessin" viewbox="0 0 264 176" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">
+          <rect class="ps-ban__dessin--surface" x="8" y="64" width="46" height="40" rx="4"/>
+          <rect class="ps-ban__dessin--surface" x="78" y="64" width="46" height="40" rx="4"/>
+          <rect class="ps-ban__dessin--surface" x="148" y="64" width="46" height="40" rx="4"/>
+          <rect class="ps-ban__dessin--surface" x="212" y="56" width="44" height="56" rx="4"/>
+          <path d="M54 84h24"/>
+          <path d="M74 80l4 4-4 4"/>
+          <path d="M124 84h24"/>
+          <path d="M144 80l4 4-4 4"/>
+          <path d="M194 84h18"/>
+          <path d="M208 80l4 4-4 4"/>
+          <path class="ps-ban__dessin--sourd" stroke-dasharray="3 4" d="M171 108v26H101v-26"/>
+          <path class="ps-ban__dessin--sourd" d="M97 112l4-4 4 4"/>
+          <circle class="ps-ban__dessin--point" cx="31" cy="40" r="3"/>
+          <path class="ps-ban__dessin--sourd" d="M31 46v18"/>
+          <path d="M224 74h20"/>
+          <path class="ps-ban__dessin--sourd" d="M224 86h20"/>
+          <path class="ps-ban__dessin--sourd" d="M224 96h12"/>
+        </svg>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="104" height="22"></a>
+      <p>Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</p>
+      <p>Esplanade Simone Veil 1, 4000 Liège, Belgique<br>BCE et TVA BE 1037.102.719</p>
+      <p class="contact"><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a><a href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">Prismia sur LinkedIn</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="Pied de page"><div><h4>Méthode</h4><ul><li><a href="methode-entretiens.html">Mener les entretiens</a></li><li><a href="methode-comprendre.html">Comprendre votre fonctionnement</a></li><li><a href="methode-cible.html">Identifier les opportunités IA</a></li><li><a href="methode-agents.html">Créer et déployer vos agents IA</a></li><li><a href="cas-usage.html">Cas d'usage par industrie</a></li><li><a href="offre.html">Offre</a></li></ul></div><div><h4>Entreprise</h4><ul><li><a href="cas-clients.html">Cas clients</a></li><li><a href="faq.html">Questions fréquentes</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="partenariats.html">Partenariats</a></li><li><a href="presse.html">Presse</a></li><li><a href="contact.html">Contact</a></li><li><a href="carriere.html">Carrière</a></li></ul></div><div><h4>Confiance et légal</h4><ul><li><a href="conformite-rgpd.html">Conformité RGPD</a></li><li><a href="conformite-ai-act.html">Conformité AI Act</a></li><li><a href="conformite-souverainete.html">Souveraineté des données</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="cookies.html">Politique cookies</a></li><li><a href="conditions-intervention.html">Conditions d'intervention</a></li></ul></div></nav>
+    <div class="foot-base"><span>© 2026 Prismia SRL. Tous droits réservés.</span><span>Accord de sous-traitance article&nbsp;28</span><span>Information des personnes, article&nbsp;50</span><span>Données de mission stockées dans l'Union européenne</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a></div>
+
+<script src="assets/base.js" defer></script>
+<script src="assets/chrome.js" defer></script>
+<script src="assets/main.js" defer></script>
+</body>
+</html>

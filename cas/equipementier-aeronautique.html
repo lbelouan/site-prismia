@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Équipementier aéronautique, cas client · Prismia</title>
+<meta name="description" content="Quarante-quatre producteurs identifiés et cent quarante et un documents techniques lus en neuf minutes, dans dix zones du monde et dans la langue de chaque zone.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.prismia.be/cas/equipementier-aeronautique">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="Équipementier aéronautique, cas client · Prismia">
+<meta property="og:description" content="Quarante-quatre producteurs identifiés et cent quarante et un documents techniques lus en neuf minutes, dans dix zones du monde et dans la langue de chaque zone.">
+<meta property="og:url" content="https://www.prismia.be/cas/equipementier-aeronautique">
+<link rel="icon" href="../assets/favicon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/ds.css">
+<style>
+  /* Le releve chiffre, section creme entre le papier et l encre. Le fond doit deborder l ecran, sinon la couleur du
+     dessus et celle du dessous se lisent dans la meme vue. Le reglage
+     passe par le padding, symetrique, et non par une hauteur minimale :
+     une hauteur minimale gagne des que le padding est plus petit qu elle
+     et la consigne cesse d avoir un effet visible.
+     Contenu mesure 529 px, plus deux fois 200 px, soit 929 px. */
+  @media (min-width:1024px) and (min-height:700px){
+    #releve.ps-section{padding-block:calc(var(--section-y) + var(--e-16) + var(--e-2));}
+  }
+  </style>
+<style>
+  /* Meme defaut, meme correction : le titre reste a gauche, le propos et sa
+     ligne de provenance passent a droite. L entete ne porte plus de boite a
+     elle pour que ses deux enfants deviennent les cases de la grille, et sa
+     mesure de 56 caracteres cesse de brider la colonne. */
+  @media (min-width:1024px){
+    #limite .ps-contenu{
+      display:grid;
+      grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+      gap:var(--e-5) var(--e-16);
+      align-items:start;
+    }
+    #limite .ps-entete{display:contents;}
+    #limite .ps-contenu > .ps-mini{grid-column:1;margin-block-start:0;}
+  }
+  </style>
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/chrome.css">
+<link rel="stylesheet" href="../assets/theme.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://www.prismia.be/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cas d'usage et secteurs",
+      "item": "https://www.prismia.be/cas-usage"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Équipementier aéronautique",
+      "item": "https://www.prismia.be/cas/equipementier-aeronautique"
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Équipementier aéronautique, cas client",
+  "description": "Quarante-quatre producteurs identifiés et cent quarante et un documents techniques lus en neuf minutes, dans dix zones du monde et dans la langue de chaque zone.",
+  "url": "https://www.prismia.be/cas/equipementier-aeronautique",
+  "image": "https://www.prismia.be/assets/cas/cas-aeronautique.webp",
+  "inLanguage": "fr",
+  "publisher": {
+    "@id": "https://www.prismia.be/#organization"
+  }
+}</script>
+</head>
+<body class="sub page-cas">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="logo" href="../index.html" aria-label="Prismia, accueil"><img src="../assets/logos/logo-prismia.svg" alt="Prismia" width="109" height="23"></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-methode">Méthode<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu" id="menu-methode"><a href="../methode-entretiens.html"><span class="k">01</span><span><b>Mener les entretiens</b><small>Note de cadrage, lien d&#x27;entretien nominatif par collaborateur, relevé des tâches et des blocages</small></span></a><a href="../methode-comprendre.html"><span class="k">02</span><span><b>Comprendre votre fonctionnement</b><small>Cartographie des processus, cartographie du système d&#x27;information, maturité des données</small></span></a><a href="../methode-cible.html"><span class="k">03</span><span><b>Identifier les opportunités IA</b><small>Portefeuille d&#x27;opportunités chiffrées, matrice impact/effort, feuille de route</small></span></a><a href="../methode-agents.html"><span class="k">04</span><span><b>Créer et déployer vos agents IA</b><small>Cahier des charges, arbitrage build ou buy, agents en production</small></span></a></div>
+    </div>
+    <a class="nav-link" href="../cas-usage.html">Cas d'usage</a>
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-secteurs">Secteurs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu menu-simple" id="menu-secteurs"><a href="../secteur-industrie-energie.html"><span><b>Industrie, énergie et construction</b></span></a><a href="../secteur-conseil-services.html"><span><b>Conseil et services aux entreprises</b></span></a><a href="../secteur-commerce-logistique.html"><span><b>Commerce, distribution et logistique</b></span></a><a href="../secteur-finance-assurance.html"><span><b>Finance et assurance</b></span></a><a href="../secteur-sante-formation.html"><span><b>Santé, formation et économie sociale</b></span></a><a href="../secteur-technologie.html"><span><b>Technologie et logiciel</b></span></a></div>
+    </div>
+    <a class="nav-link" href="../cas-clients.html">Cas clients</a>
+    <a class="nav-link" href="../offre.html">Offre</a>
+    <a class="nav-link" href="../carriere.html">Carrière</a>
+    <a class="btn nav-cta" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a>
+  </nav>
+  <div class="top-actions">
+    <a class="btn btn-sm" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Démo</a>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenu">
+
+<section class="ps-section ps-section--lavande-fort ps-section--ample">
+  <div class="ps-contenu fic-hero">
+    <div class="fic-hero__texte">
+      <a class="ps-lien" href="../cas-clients.html">
+        <svg class="ps-picto" aria-hidden="true"><use href="../assets/pictos.svg#pi-fleche-gauche"/></svg>
+        <span>Tous les cas clients</span>
+      </a>
+      <div class="ps-entete">
+        <span class="ps-surtitre"><span>Cas client</span></span>
+        <h1><span>Quarante-quatre producteurs identifiés en neuf minutes</span></h1>
+        <p class="ps-chapeau ps-mesure"><span>Un équipementier aéronautique, en activité depuis plus de trente ans.</span></p>
+      </div>
+      <dl class="fic-meta">
+        <div class="fic-meta__ligne"><dt><span>Secteur</span></dt><dd><span>Aéronautique</span></dd></div><div class="fic-meta__ligne"><dt><span>Périmètre</span></dt><dd><span>Un composant métallique, une nuance et un dimensionnel précis</span></dd></div><div class="fic-meta__ligne"><dt><span>Balayage</span></dt><dd><span>Dix zones du monde, chacune interrogée dans sa langue</span></dd></div>
+      </dl>
+    </div>
+    <figure class="fic-visuel">
+      <span class="fic-visuel__cadre"><img class="fic-visuel__image" src="../assets/cas/cas-aeronautique.webp" srcset="../assets/cas/cas-aeronautique.webp 1x, ../assets/cas/cas-aeronautique@2x.webp 2x" alt="Soufflante de reacteur d&#x27;avion vue de face." width="1200" height="800" loading="lazy" decoding="async"></span>
+    </figure>
+  </div>
+</section>
+
+<section class="ps-section">
+  <div class="ps-contenu">
+    <div class="ps-entete">
+      <h2><span>Le point de départ</span></h2>
+    </div>
+    <div class="fic-colonnes">
+      <div class="fic-colonne">
+        <h3 class="fic-colonne__titre"><span>Une seule zone d'approvisionnement</span></h3>
+        <p class="ps-texte"><span>Un composant métallique entrant dans leurs produits venait presque entièrement d'une seule zone géographique, faute d'avoir trouvé ailleurs la combinaison exacte de nuance et de dimensions dont ils ont besoin. L'acheteur était en poste et disponible : ce n'est pas le temps qui manquait, c'est la recherche elle-même qui ne donnait rien.</span></p>
+      </div>
+      <div class="fic-colonne">
+        <h3 class="fic-colonne__titre"><span>Des producteurs que le web indexe mal</span></h3>
+        <p class="ps-texte"><span>Des usines capables de produire ce type de tôle, il en existe des centaines. Le point dur est le croisement entre une nuance précise et un dimensionnel particulier. S'y ajoute une difficulté bête : dans cette filière, beaucoup de producteurs ont un site peu à jour, rédigé dans leur seule langue, et mal indexé.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ps-section ps-section--creme">
+  <div class="ps-contenu">
+    <div class="ps-entete">
+      <h2><span>Ce que nous avons fait</span></h2>
+      <p class="ps-texte ps-mesure"><span>Nous avons commencé par écrire la spécification avec eux, critère par critère, en séparant ce qui est éliminatoire de ce qui se pondère. La console lance ensuite un agent par zone du monde, chacun interrogeant le web dans la langue de sa zone, parce qu'un lamineur turc ou coréen ne se décrit pas en anglais sur son propre site.</span></p>
+      <p class="ps-texte ps-mesure"><span>Les agents ouvrent les sites des usines crédibles et lisent leurs documents techniques pour en tirer des capacités publiées plutôt que des déclarations. Une caractéristique qui n'est pas publiée reste vide et fait baisser le taux de documentation affiché, au lieu d'être comblée par une valeur plausible. Chaque acteur écarté l'est avec son motif, consigné dans un journal exportable.</span></p>
+    </div>
+
+    <figure class="fic-figure fic-corps">
+      <figcaption class="fic-figure__titre"><span>Le circuit d'un balayage fournisseurs</span></figcaption>
+      <div class="fic-meca">
+        <ol class="fic-meca__liste">
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang" aria-hidden="true"></span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="none" aria-hidden="true" focusable="false"><rect x="4" y="4" width="8" height="8" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__etiquette"><span>L'acheteur</span></span>
+            </span>
+          </li>
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang">01</span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.5" fill="var(--fic-meca-fond)" stroke="currentColor" stroke-width="1"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__nom"><span>La spécification</span></span>
+            </span>
+            <span class="fic-meca__note"><span>Critère par critère, l'éliminatoire séparé de ce qui se pondère.</span></span>
+          </li>
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang">02</span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.5" fill="var(--fic-meca-fond)" stroke="currentColor" stroke-width="1"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__nom"><span>Un agent par zone</span></span>
+            </span>
+            <span class="fic-meca__note"><span>Chacun interroge le web dans la langue de sa zone.</span></span>
+          </li>
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang">03</span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.5" fill="var(--fic-meca-fond)" stroke="currentColor" stroke-width="1"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__nom"><span>La lecture des documents techniques</span></span>
+            </span>
+            <span class="fic-meca__note"><span>Les capacités publiées sont retenues, les déclarations ne le sont pas.</span></span>
+          </li>
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang">04</span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.5" fill="var(--fic-meca-fond)" stroke="currentColor" stroke-width="1"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__nom"><span>Le classement sur sept critères</span></span>
+            </span>
+            <span class="fic-meca__note"><span>Trois critères éliminatoires, des pondérations que l'acheteur déplace lui-même, un classement qui se recalcule devant lui.</span></span>
+          </li>
+          <li class="fic-meca__pas">
+            <span class="fic-meca__rang">05</span>
+            <span class="fic-meca__rail">
+              <span class="fic-meca__trait fic-meca__trait--fin"></span>
+              <svg class="fic-meca__noeud" viewbox="0 0 16 16" fill="none" stroke="none" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.5" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="fic-meca__cle">
+              <span class="fic-meca__nom"><span>Le courrier préparé</span></span>
+            </span>
+            <span class="fic-meca__note"><span>Modifiable, et rien ne part sans un geste de l'acheteur.</span></span>
+          </li>
+        </ol>
+        <p class="fic-meca__pied">
+          <span class="fic-meca__perimetre"><span>Console livrée à l'équipementier</span></span>
+        </p>
+      </div>
+      <p class="fic-figure__source"><span>Schéma de la console livrée, repris de la spécification écrite avec l'acheteur et du journal du balayage horodaté du 2 septembre 2026.</span></p>
+    </figure>
+  </div>
+</section>
+
+<section class="ps-section">
+  <div class="ps-contenu fic-bande fic-bande--figure-fin">
+    <div class="fic-bande__texte">
+      <h2><span>Ce que ça donne</span></h2>
+      <p class="ps-texte"><span>Sur une recherche mondiale réelle, dix zones interrogées, quarante-quatre producteurs identifiés et cent quarante et un documents techniques lus en neuf minutes. Trois fournisseurs passent tous les critères éliminatoires, quarante et un sont écartés avec leur motif.</span></p>
+      <p class="ps-texte"><span>Une réponse négative devient elle aussi documentée, avec le motif de chaque acteur écarté.</span></p>
+    </div>
+    <figure class="fic-bande__figure fic-figure">
+      <figcaption class="fic-figure__titre"><span>Les 44 producteurs remontés, une fois triés</span></figcaption>
+      <div class="fic-part">
+        <p class="fic-part__total">
+          <span class="fic-part__total-valeur"><span>44</span></span>
+          <span class="fic-part__total-lib"><span>producteurs remontés par le balayage du 2 septembre 2026</span></span>
+        </p>
+        <div class="fic-part__ruban">
+          <svg class="fic-part__pas" style="--part:3" viewbox="0 0 10 10" preserveaspectratio="none" aria-hidden="true" focusable="false"><rect width="10" height="10" fill="var(--c-mauve-600)"/></svg>
+          <svg class="fic-part__pas" style="--part:41" viewbox="0 0 10 10" preserveaspectratio="none" aria-hidden="true" focusable="false"><rect width="10" height="10" fill="var(--c-mauve-100)"/></svg>
+        </div>
+        <ul class="fic-part__legende">
+          <li class="fic-part__entree">
+            <svg class="fic-part__jeton" viewbox="0 0 10 10" preserveaspectratio="none" aria-hidden="true" focusable="false"><rect width="10" height="10" fill="var(--c-mauve-600)"/></svg>
+            <span class="fic-part__entree-valeur"><span>3</span></span>
+            <span class="fic-part__entree-lib"><span>Retenus, ils passent les trois critères éliminatoires</span></span>
+          </li>
+          <li class="fic-part__entree">
+            <svg class="fic-part__jeton" viewbox="0 0 10 10" preserveaspectratio="none" aria-hidden="true" focusable="false"><rect width="10" height="10" fill="var(--c-mauve-100)"/></svg>
+            <span class="fic-part__entree-valeur"><span>41</span></span>
+            <span class="fic-part__entree-lib"><span>Écartés, chacun avec son motif consigné</span></span>
+          </li>
+        </ul>
+      </div>
+      <p class="fic-figure__source"><span>Balayage web horodaté du 2 septembre 2026 : dix zones interrogées, course de 9 minutes et 1 seconde, 141 documents techniques lus sur les 44 acteurs remontés.</span></p>
+    </figure>
+  </div>
+</section>
+
+<section id="releve" class="ps-section ps-section--creme">
+
+  
+
+  <div class="ps-contenu">
+    <div class="ps-entete">
+      <h2><span>Le relevé</span></h2>
+      <p class="ps-texte ps-mesure"><span>Chaque chiffre de cette fiche est accompagné de ce qui le produit.</span></p>
+    </div>
+    <dl class="fic-releve fic-corps">
+      <div class="fic-chiffre">
+        <dt class="fic-chiffre__libelle">
+          <span class="fic-chiffre__texte"><span>Producteurs identifiés dans dix zones, en neuf minutes de balayage</span></span>
+          <span class="fic-chiffre__provenance"><span>Balayage web réel et horodaté du 2 septembre 2026 : dix zones interrogées, course de 9 minutes et 1 seconde.</span></span>
+        </dt>
+        <dd class="fic-chiffre__valeur"><span>44</span></dd>
+      </div>
+      <div class="fic-chiffre">
+        <dt class="fic-chiffre__libelle">
+          <span class="fic-chiffre__texte"><span>Documents techniques lus pendant le balayage</span></span>
+          <span class="fic-chiffre__provenance"><span>Journal du même balayage : 141 documents ouverts et lus sur les 44 acteurs remontés.</span></span>
+        </dt>
+        <dd class="fic-chiffre__valeur"><span>141</span></dd>
+      </div>
+      <div class="fic-chiffre">
+        <dt class="fic-chiffre__libelle">
+          <span class="fic-chiffre__texte"><span>Fournisseurs retenus, quarante et un écartés avec leur motif</span></span>
+          <span class="fic-chiffre__provenance"><span>Même balayage : trois fournisseurs passent les trois critères éliminatoires, quarante et un sont écartés avec leur motif consigné.</span></span>
+        </dt>
+        <dd class="fic-chiffre__valeur fic-chiffre__valeur--compose"><span>3 sur 44</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section id="limite" class="ps-section ps-section--encre ps-section--serre">
+  
+  <div class="ps-contenu">
+    <div class="ps-entete">
+      <h2><span>La limite apparue pendant le balayage</span></h2>
+      <p class="ps-chapeau ps-mesure"><span>Presque aucune usine ne publie sa tolérance d'épaisseur, donc ce critère doit être confirmé auprès des fournisseurs retenus.</span></p>
+    </div>
+    <p class="ps-mini"><span>Constat du balayage du 2 septembre 2026, non corrigé à ce jour.</span></p>
+  </div>
+</section>
+
+<section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre">
+  <div class="ps-contenu">
+    <div class="ps-ban__grille">
+
+      <div class="ps-ban__texte">
+        <h2 class="ps-t1 ps-ban__titre"><span>Dix zones balayées en neuf minutes</span></h2>
+        <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener noreferrer">
+          <span>Parler de votre situation</span>
+          <span class="ps-invisible"><span>, ouvre un nouvel onglet</span></span>
+          <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="../assets/pictos.svg#pi-fleche-droite"/></svg></span>
+        </a>
+      </div>
+
+      <figure class="ps-ban__figure">
+        <svg class="ps-ban__dessin" viewbox="0 0 264 176" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">
+          <rect class="ps-ban__dessin--surface" x="2" y="62" width="50" height="48" rx="3"/>
+          <path d="M12 80h30" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M12 92h20" fill="none"/>
+          <path d="M52 86L72 42" fill="none"/>
+          <path d="M52 86h20" fill="none"/>
+          <path d="M52 86L72 130" fill="none"/>
+          <circle class="ps-ban__dessin--surface" cx="78" cy="40" r="6"/>
+          <circle class="ps-ban__dessin--surface" cx="78" cy="86" r="6"/>
+          <circle class="ps-ban__dessin--surface" cx="78" cy="132" r="6"/>
+          <path d="M84 40h18" fill="none"/>
+          <path d="M84 86h18" fill="none"/>
+          <path d="M84 132h18" fill="none"/>
+          <rect class="ps-ban__dessin--surface" x="104" y="36" width="74" height="8" rx="2"/>
+          <rect class="ps-ban__dessin--point" x="104" y="36" width="50" height="8" rx="2"/>
+          <rect class="ps-ban__dessin--surface" x="104" y="82" width="74" height="8" rx="2"/>
+          <rect class="ps-ban__dessin--point" x="104" y="82" width="36" height="8" rx="2"/>
+          <rect class="ps-ban__dessin--surface" x="104" y="128" width="74" height="8" rx="2"/>
+          <rect class="ps-ban__dessin--point" x="104" y="128" width="22" height="8" rx="2"/>
+          <path d="M178 40h12v42" fill="none"/>
+          <path d="M178 86h12" fill="none"/>
+          <path d="M178 132h12V90" fill="none"/>
+          <path d="M190 86h8" fill="none"/>
+          <path d="M196 82l4 4-4 4" fill="none"/>
+          <rect class="ps-ban__dessin--surface" x="206" y="50" width="54" height="72" rx="4"/>
+          <path d="M216 68h32" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M216 82h34" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M216 92h22" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M216 102h28" fill="none"/>
+          <path class="ps-ban__dessin--sourd" stroke-dasharray="3 4" d="M233 122v34H27v-46" fill="none"/>
+        </svg>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="../index.html" aria-label="Prismia, accueil"><img src="../assets/logos/logo-prismia.svg" alt="Prismia" width="104" height="22"></a>
+      <p>Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</p>
+      <p>Esplanade Simone Veil 1, 4000 Liège, Belgique<br>BCE et TVA BE 1037.102.719</p>
+      <p class="contact"><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a><a href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">Prismia sur LinkedIn</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="Pied de page"><div><h4>Méthode</h4><ul><li><a href="../methode-entretiens.html">Mener les entretiens</a></li><li><a href="../methode-comprendre.html">Comprendre votre fonctionnement</a></li><li><a href="../methode-cible.html">Identifier les opportunités IA</a></li><li><a href="../methode-agents.html">Créer et déployer vos agents IA</a></li><li><a href="../cas-usage.html">Cas d'usage par industrie</a></li><li><a href="../offre.html">Offre</a></li></ul></div><div><h4>Entreprise</h4><ul><li><a href="../cas-clients.html">Cas clients</a></li><li><a href="../faq.html">Questions fréquentes</a></li><li><a href="../glossaire.html">Glossaire</a></li><li><a href="../partenariats.html">Partenariats</a></li><li><a href="../presse.html">Presse</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../carriere.html">Carrière</a></li></ul></div><div><h4>Confiance et légal</h4><ul><li><a href="../conformite-rgpd.html">Conformité RGPD</a></li><li><a href="../conformite-ai-act.html">Conformité AI Act</a></li><li><a href="../conformite-souverainete.html">Souveraineté des données</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li><li><a href="../confidentialite.html">Politique de confidentialité</a></li><li><a href="../cookies.html">Politique cookies</a></li><li><a href="../conditions-intervention.html">Conditions d'intervention</a></li></ul></div></nav>
+    <div class="foot-base"><span>© 2026 Prismia SRL. Tous droits réservés.</span><span>Accord de sous-traitance article&nbsp;28</span><span>Information des personnes, article&nbsp;50</span><span>Données de mission stockées dans l'Union européenne</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a></div>
+
+<script src="../assets/base.js" defer></script>
+<script src="../assets/chrome.js" defer></script>
+<script src="../assets/main.js" defer></script>
+</body>
+</html>

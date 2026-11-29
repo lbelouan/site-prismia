@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cas d&#x27;usage et secteurs · Prismia</title>
+<meta name="description" content="Plus de 3 800 cas d&#x27;usage IA relevés en entretien chez nos clients, rangés par secteur, par pôle d&#x27;entreprise et par famille de solution.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.prismia.be/cas-usage">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="Cas d&#x27;usage et secteurs · Prismia">
+<meta property="og:description" content="Plus de 3 800 cas d&#x27;usage IA relevés en entretien chez nos clients, rangés par secteur, par pôle d&#x27;entreprise et par famille de solution.">
+<meta property="og:url" content="https://www.prismia.be/cas-usage">
+<link rel="icon" href="assets/favicon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ds.css">
+<style>
+/* Page bibliothèque de cas d'usage. Règles propres à cette page, préfixées
+   par #cu. Elles ne composent que des jetons existants. */
+
+/* --- Référence 20 : bandeau de chiffres, bas, sans carte ni pictogramme --- */
+#cu .cu-chiffres{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1fr));
+  align-items:center;
+  column-gap:var(--gouttiere);row-gap:var(--e-10);
+}
+#cu .cu-chiffres__sortie{display:flex;flex-direction:column;gap:var(--e-4);align-items:flex-start;}
+#cu .cu-chiffres__intitule{
+  font-size:var(--fs-t5);font-weight:var(--g-moyen);
+  line-height:var(--lh-sous-titre);color:var(--texte-sur-encre);
+}
+#cu .cu-chiffre{
+  display:flex;flex-direction:column;gap:var(--e-3);
+  padding-inline-start:var(--e-10);
+  border-inline-start:1px solid var(--filet-sur-encre);
+}
+#cu .cu-chiffre b{
+  font-family:var(--f-texte);font-size:var(--fs-t3);font-weight:var(--g-normal);
+  line-height:var(--lh-titre);letter-spacing:var(--ls-titre);
+  color:var(--texte-sur-encre);font-variant-numeric:tabular-nums;
+}
+#cu .cu-chiffre > span{font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);}
+@media (max-width:1023px){
+  #cu .cu-chiffres{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #cu .cu-chiffres__sortie{grid-column:1 / -1;}
+  #cu .cu-chiffre{padding-inline-start:var(--e-6);}
+  #cu .cu-chiffre--tete{padding-inline-start:0;border-inline-start:0;}
+}
+@media (max-width:599px){
+  #cu .cu-chiffres{grid-template-columns:minmax(0,1fr);row-gap:var(--e-8);}
+  #cu .cu-chiffre{padding-inline-start:0;border-inline-start:0;
+    padding-block-start:var(--e-5);border-block-start:1px solid var(--filet-sur-encre);}
+  #cu .cu-chiffre--tete{padding-block-start:var(--e-5);border-block-start:1px solid var(--filet-sur-encre);}
+}
+
+/* --- Référence 17 : grille des secteurs, reprise de la page d'accueil ----- */
+#cu .ind-grille{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1px;background:var(--filet);
+  border:1px solid var(--filet);
+}
+#cu .ind-cellule{
+  display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:space-between;gap:var(--e-16);
+  inline-size:100%;min-block-size:var(--e-40);
+  padding:var(--e-8);
+  background:var(--fond);
+  text-align:start;font-size:var(--fs-texte);font-weight:var(--g-normal);
+  text-decoration:none;
+}
+#cu .ind-cartouche{flex:0 0 auto;}
+#cu .ind-pied{display:flex;flex-direction:column;align-items:flex-start;gap:var(--e-2);}
+#cu .ind-nom{
+  font-family:var(--f-texte);font-size:var(--fs-t4);font-weight:var(--g-moyen);
+  line-height:var(--lh-sous-titre);letter-spacing:var(--ls-sous-titre);
+  color:var(--texte-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#cu .ind-cellule:hover .ind-nom,
+#cu .ind-cellule:focus-visible .ind-nom{color:var(--texte);}
+#cu .ind-entree{
+  display:inline-flex;align-items:center;gap:var(--e-2);
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--texte-second);
+  opacity:0;transition:opacity var(--t-normal) var(--courbe);
+}
+#cu .ind-entree .ps-picto{inline-size:14px;block-size:14px;
+  transition:transform var(--t-normal) var(--courbe);}
+#cu .ind-cellule:hover .ind-entree,
+#cu .ind-cellule:focus-visible .ind-entree{opacity:1;}
+#cu .ind-cellule:hover .ind-entree .ps-picto{transform:translateX(3px);}
+#cu .ind-note{margin-inline:auto;text-align:center;}
+@media (max-width:1023px){
+  #cu .ind-grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #cu .ind-cellule{gap:var(--e-12);min-block-size:var(--e-32);}
+}
+@media (max-width:767px){
+  #cu .ind-grille{grid-template-columns:minmax(0,1fr);}
+  #cu .ind-cellule{gap:var(--e-8);min-block-size:0;padding:var(--e-6);}
+  #cu .ind-nom{font-size:var(--fs-t5);}
+  #cu .ind-entree{opacity:1;}
+}
+
+/* --- Référence 15 : planches sombres, une figure au trait par famille -- */
+#cu .fam-planches{
+  background:var(--fond-encre);
+  color:var(--texte-sur-encre);
+  --fam-trait:var(--texte-sur-encre-second);
+  --fam-trait-sourd:var(--c-taupe);
+  --fam-fond:var(--fond-encre);
+}
+#cu .fam-planches h2{color:var(--texte-sur-encre);}
+#cu .fam-planches .ps-surtitre{color:var(--texte-sur-encre-second);}
+#cu .fam-planches .ps-chapeau{color:var(--texte-sur-encre-second);}
+/* L entete et les six planches tiennent ensemble dans un ecran. Le poste qui
+   coute est le dessin, pas le texte : sa largeur de rendu passe de 340 a 160
+   px, soit une hauteur de 102 px au lieu de 218. Le trait suit l echelle,
+   1,25 pour une viewBox de 200 rendue a 160, sinon il devient flou. */
+#cu #familles.ps-section{padding-block:var(--section-y-serre);}
+#cu .fam-planches__corps{gap:var(--e-6);margin-block-start:var(--pile-bloc);}
+#cu .fam-planches__grille{
+  display:grid;grid-template-columns:1fr;
+  gap:1px;background:var(--filet-sur-encre);
+}
+#cu .fam-planche{
+  display:flex;flex-direction:column;gap:var(--e-3);
+  background:var(--fond-encre);
+  padding:var(--e-6);
+}
+#cu .fam-planche__figure{display:block;inline-size:100%;max-inline-size:var(--e-40);}
+#cu .fam-planche__nom{
+  font-size:var(--fs-t4);line-height:var(--lh-sous-titre);
+  letter-spacing:var(--ls-sous-titre);
+  color:var(--texte-sur-encre);margin:0;
+}
+#cu .fam-planche__texte{
+  font-size:var(--fs-petit);line-height:var(--lh-texte);
+  color:var(--texte-sur-encre-second);margin:0;
+}
+#cu .fam-figure{
+  display:block;inline-size:100%;block-size:auto;aspect-ratio:200 / 128;
+  color:var(--fam-trait);fill:none;
+  stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;
+}
+#cu .fam-figure__sourd{stroke:var(--fam-trait-sourd);}
+#cu .fam-figure__plein{fill:var(--fam-trait);stroke:none;}
+#cu .fam-figure__fond{fill:var(--fam-fond);stroke:currentColor;}
+@media (min-width:768px){
+  #cu .fam-planches__grille{grid-template-columns:repeat(2,1fr);}
+}
+@media (min-width:1024px){
+  #cu .fam-planches__grille{grid-template-columns:repeat(3,1fr);}
+  #cu .fam-planche{padding:var(--e-6);}
+}
+
+/* --- Référence 22 : trois colonnes nues, ni carte ni filet ni fond -------- */
+#cu .cu-colonnes{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--e-12);
+}
+#cu .cu-colonne{display:flex;flex-direction:column;gap:var(--e-4);align-items:flex-start;}
+#cu .cu-colonne .ps-picto{inline-size:20px;block-size:20px;color:var(--texte);}
+#cu .cu-colonne h3{
+  font-family:var(--f-texte);font-size:var(--fs-t4);font-weight:var(--g-moyen);
+  line-height:var(--lh-sous-titre);letter-spacing:var(--ls-sous-titre);
+}
+#cu .cu-colonne p{max-inline-size:40ch;}
+@media (max-width:767px){
+  #cu .cu-colonnes{grid-template-columns:minmax(0,1fr);}
+}
+
+/* --- Reference 19 : figure de la base, trois disques empiles entoures des
+   pastilles de secteurs. Figure abstraite, seule exception admise a la regle
+   de provenance : elle n'imite ni un ecran ni un livrable. Le mauve n'y porte
+   que des surfaces, jamais un texte ni un pictogramme. Les remplissages du
+   SVG sont explicites, sinon la figure sort en noir. Les positions des
+   pastilles sont en pourcentages : une disposition en orbite ne peut pas
+   sortir du bareme d'espacement, c'est le seul litteral de ce bloc. --- */
+#cu .cu-hero{
+  display:grid;grid-template-columns:repeat(var(--colonnes),minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);align-items:center;
+}
+/* Pas de gap ici : .ps-entete + * pose deja l'ecart, le cumuler doublait
+   l'espace entre le chapeau et le bouton. */
+#cu .cu-hero__texte{grid-column:span 7;display:flex;flex-direction:column;}
+/* Le titre du hero dispose des sept colonnes : la mesure de 56 caracteres
+   de .ps-entete est calee sur le corps de texte, pas sur un titre de hero. */
+#cu .cu-hero__texte .ps-entete{max-inline-size:none;}
+#cu .cu-hero__texte .ps-chapeau{max-inline-size:var(--largeur-mesure);}
+#cu .cu-hero__figure{grid-column:9 / span 4;margin:0;position:relative;aspect-ratio:1;}
+#cu .cu-socle{
+  position:absolute;inset-inline-start:50%;inset-block-start:50%;
+  transform:translate(-50%,-50%);inline-size:52%;block-size:auto;display:block;
+}
+/* Les pastilles s'ancrent sur un bord, jamais sur un centre : une pastille
+   centree sur un pourcentage et non secable peut depasser la boite et pousser
+   la page. Ancrees, elles ne peuvent pas deborder. */
+#cu .cu-orbe{
+  position:absolute;transform:translateY(-50%);
+  inset-block-start:var(--y);max-inline-size:100%;
+  padding:var(--e-2) var(--e-4);
+  background:var(--fond-surface);border-radius:var(--r-pastille);
+  box-shadow:var(--ombre-1);
+  font-size:var(--fs-mini);line-height:var(--lh-un);color:var(--texte);
+}
+#cu .cu-orbe--g{inset-inline-start:var(--x);}
+#cu .cu-orbe--d{inset-inline-end:var(--x);}
+/* Les pastilles du second plan sont estompees : il y en a davantage que ce
+   que la figure montre. */
+#cu .cu-orbe--fond{opacity:.45;font-size:var(--fs-micro);}
+@media (max-width:1023px){
+  #cu .cu-hero__texte{grid-column:1 / -1;}
+  #cu .cu-hero__figure{grid-column:1 / -1;inline-size:min(360px,100%);margin-inline:auto;}
+}
+@media (max-width:767px){
+  #cu .cu-hero__figure{display:none;}
+}
+
+#cu .cu-clients{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:var(--e-8);
+}
+#cu .cu-clients .ps-entete{flex:1 1 34rem;}
+#cu .cu-clients__action{flex:0 0 auto;margin-block-start:0;}
+
+@media (max-width:1023px){
+  #cu .cu-clients{display:block;}
+  #cu .cu-clients__action{margin-block-start:var(--pile-entete);}
+}
+</style>
+<style>
+  /* Section claire entre deux fonds d encre. A 841 px elle laissait
+     voir le noir du dessus et celui du dessous dans la meme vue. Meme
+     reglage que la section En mission : padding symetrique, pas de
+     hauteur minimale, contenu mesure 713 px plus deux fois 108 px. */
+  @media (min-width:1024px) and (min-height:700px){
+    #secteurs.ps-section{padding-block:calc(var(--e-24) + var(--e-3));}
+  }
+  </style>
+<style>
+  /* La section tient un ecran a elle seule. Le reglage passe par le
+     padding-block et non par une hauteur minimale : avec une hauteur
+     minimale, c est elle qui gagne des que le padding est plus petit,
+     et la consigne n a plus d effet visible.
+     Le contenu mesure 419 px a partir de 1024 px de large. 419 plus deux
+     fois 256 font 931, soit 31 px de plus que l ecran de reference : c est
+     le blanc de la section qui deborde, donc ni l encre du dessus ni le
+     creme du dessous ne peuvent reparaitre dans la meme vue.
+     Le padding est strictement symetrique, et aucun bloc interieur ne
+     porte de marge haute residuelle qui le desequilibrerait. */
+  @media (min-width:1024px) and (min-height:700px){
+    #mission.ps-section{padding-block:calc(var(--section-y-ample) + var(--e-24));}
+  }
+  </style>
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/theme.css">
+
+</head>
+<body class="sub page-cas-usage">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="logo" href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="109" height="23"></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-methode">Méthode<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu" id="menu-methode"><a href="methode-entretiens.html"><span class="k">01</span><span><b>Mener les entretiens</b><small>Note de cadrage, lien d&#x27;entretien nominatif par collaborateur, relevé des tâches et des blocages</small></span></a><a href="methode-comprendre.html"><span class="k">02</span><span><b>Comprendre votre fonctionnement</b><small>Cartographie des processus, cartographie du système d&#x27;information, maturité des données</small></span></a><a href="methode-cible.html"><span class="k">03</span><span><b>Identifier les opportunités IA</b><small>Portefeuille d&#x27;opportunités chiffrées, matrice impact/effort, feuille de route</small></span></a><a href="methode-agents.html"><span class="k">04</span><span><b>Créer et déployer vos agents IA</b><small>Cahier des charges, arbitrage build ou buy, agents en production</small></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-usage.html">Cas d'usage</a>
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-secteurs">Secteurs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu menu-simple" id="menu-secteurs"><a href="secteur-industrie-energie.html"><span><b>Industrie, énergie et construction</b></span></a><a href="secteur-conseil-services.html"><span><b>Conseil et services aux entreprises</b></span></a><a href="secteur-commerce-logistique.html"><span><b>Commerce, distribution et logistique</b></span></a><a href="secteur-finance-assurance.html"><span><b>Finance et assurance</b></span></a><a href="secteur-sante-formation.html"><span><b>Santé, formation et économie sociale</b></span></a><a href="secteur-technologie.html"><span><b>Technologie et logiciel</b></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-clients.html">Cas clients</a>
+    <a class="nav-link" href="offre.html">Offre</a>
+    <a class="nav-link" href="carriere.html">Carrière</a>
+    <a class="btn nav-cta" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a>
+  </nav>
+  <div class="top-actions">
+    <a class="btn btn-sm" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Démo</a>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenu">
+<div id="cu">
+
+
+
+
+<section class="ps-section ps-section--lavande-fort ps-section--ample ps-section--plein-ecran">
+  <div class="ps-contenu cu-hero">
+    <div class="cu-hero__texte">
+    <div class="ps-entete">
+      <span class="ps-surtitre"><span>Bibliothèque de cas d'usage</span></span>
+      <h1><span>Ce qu'on vous recommande est confronté à plus de 3 800 cas relevés chez nos clients</span></h1>
+      <p class="ps-chapeau ps-mesure">
+        <span>Chaque entretien de diagnostic produit des cas d'usage, rangés par pôle d'entreprise et par famille de solution.</span>
+      </p>
+    </div>
+    <div class="ps-rangee">
+      <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">
+        <span>Comparer votre situation</span>
+        <span class="ps-bouton__pastille" aria-hidden="true">
+          <svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg>
+        </span>
+      </a>
+    </div>
+    </div>
+      <figure class="cu-hero__figure" aria-hidden="true">
+        <svg class="cu-socle" viewbox="0 0 200 186" role="presentation" focusable="false">
+          <ellipse cx="100" cy="150" rx="78" ry="26" fill="var(--c-mauve-900)"/>
+          <path d="M22 118v32a78 26 0 0 0 156 0v-32z" fill="var(--c-mauve-900)"/>
+          <ellipse cx="100" cy="118" rx="78" ry="26" fill="var(--c-mauve-700)"/>
+          <path d="M22 86v32a78 26 0 0 0 156 0v-32z" fill="var(--c-mauve-700)"/>
+          <ellipse cx="100" cy="86" rx="78" ry="26" fill="var(--c-mauve-600)"/>
+          <path d="M22 54v32a78 26 0 0 0 156 0v-32z" fill="var(--c-mauve-600)"/>
+          <ellipse cx="100" cy="54" rx="78" ry="26" fill="var(--c-mauve-300)"/>
+        </svg>
+        <span class="cu-orbe cu-orbe--g" style="--x:0%;--y:22%"><span>Industrie et énergie</span></span>
+        <span class="cu-orbe cu-orbe--d" style="--x:0%;--y:15%"><span>Conseil et services</span></span>
+        <span class="cu-orbe cu-orbe--d" style="--x:0%;--y:47%"><span>Finance et assurance</span></span>
+        <span class="cu-orbe cu-orbe--d" style="--x:4%;--y:82%"><span>Commerce et logistique</span></span>
+        <span class="cu-orbe cu-orbe--fond cu-orbe--g" style="--x:4%;--y:76%"><span>Santé et formation</span></span>
+        <span class="cu-orbe cu-orbe--fond cu-orbe--g" style="--x:0%;--y:49%"><span>Technologie</span></span>
+      </figure>
+  </div>
+</section>
+
+
+<section class="ps-section ps-section--encre ps-section--serre">
+  <div class="ps-contenu">
+    <div class="cu-chiffres">
+      <div class="cu-chiffres__sortie">
+        <p class="cu-chiffres__intitule"><span>D'où sortent ces cas</span></p>
+        <a class="ps-lien" href="methode-comprendre.html">
+          <span>La méthode de relevé</span>
+          <svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-fleche-droite"/></svg>
+        </a>
+      </div>
+      <p class="cu-chiffre cu-chiffre--tete">
+        <b><span>Plus de 3 800</span></b>
+        <span><span>cas relevés en entretien</span></span>
+      </p>
+      <p class="cu-chiffre">
+        <b><span>Près de 1 500</span></b>
+        <span><span>déployés ou en preuve de concept</span></span>
+      </p>
+      <p class="cu-chiffre">
+        <b>75</b>
+        <span><span>clients accompagnés</span></span>
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<section id="secteurs" class="ps-section ps-section--papier ps-section--serre">
+
+  
+
+  <div class="ps-contenu">
+    <div class="ps-entete ps-entete--centre">
+      <span class="ps-surtitre"><span>Cas d'usage par industrie</span></span>
+      <h2><span>Chaque secteur a sa page, avec ses pôles et ses cas les plus fréquents</span></h2>
+    </div>
+    <div class="ps-pile ps-pile--bloc">
+      <div class="ind-grille">
+        <a class="ind-cellule" href="secteur-industrie-energie.html">
+          <span class="ps-cartouche ps-cartouche--lavande ind-cartouche" aria-hidden="true"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-industrie"/></svg></span>
+          <span class="ind-pied">
+            <span class="ind-nom"><span>Industrie, énergie et construction</span></span>
+            <span class="ind-entree"><span>Voir le secteur</span><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+          </span>
+        </a>
+        <a class="ind-cellule" href="secteur-conseil-services.html">
+          <span class="ps-cartouche ps-cartouche--lavande ind-cartouche" aria-hidden="true"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-immeuble"/></svg></span>
+          <span class="ind-pied">
+            <span class="ind-nom"><span>Conseil et services aux entreprises</span></span>
+            <span class="ind-entree"><span>Voir le secteur</span><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+          </span>
+        </a>
+        <a class="ind-cellule" href="secteur-commerce-logistique.html">
+          <span class="ps-cartouche ps-cartouche--lavande ind-cartouche" aria-hidden="true"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-commerce"/></svg></span>
+          <span class="ind-pied">
+            <span class="ind-nom"><span>Commerce, distribution et logistique</span></span>
+            <span class="ind-entree"><span>Voir le secteur</span><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+          </span>
+        </a>
+        <a class="ind-cellule" href="secteur-finance-assurance.html">
+          <span class="ps-cartouche ps-cartouche--lavande ind-cartouche" aria-hidden="true"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-graphique"/></svg></span>
+          <span class="ind-pied">
+            <span class="ind-nom"><span>Finance et assurance</span></span>
+            <span class="ind-entree"><span>Voir le secteur</span><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+          </span>
+        </a>
+        <a class="ind-cellule" href="secteur-sante-formation.html">
+          <span class="ps-cartouche ps-cartouche--lavande ind-cartouche" aria-hidden="true"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-equipe"/></svg></span>
+          <span class="ind-pied">
+            <span class="ind-nom"><span>Santé, formation et économie sociale</span></span>
+            <span class="ind-entree"><span>Voir le secteur</span><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+          </span>
+        </a>
+        <a class="ind-cellule" href="secteur-technologie.html">
+          <span class="ps-cartouche ps-cartouche--lavande ind-cartouche" aria-hidden="true"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-couches"/></svg></span>
+          <span class="ind-pied">
+            <span class="ind-nom"><span>Technologie et logiciel</span></span>
+            <span class="ind-entree"><span>Voir le secteur</span><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="familles" class="ps-section fam-planches">
+  <div class="ps-contenu">
+    <div class="ps-entete">
+      <span class="ps-surtitre"><span>Ce que la bibliothèque contient</span></span>
+      <h2><span>Six familles de solutions couvrent quatre cas sur cinq</span></h2>
+    </div>
+    <div class="ps-pile ps-pile--bloc fam-planches__corps">
+      <div class="fam-planches__grille">
+      <article class="fam-planche">
+        <span class="fam-planche__figure"><svg class="fam-figure" viewbox="0 0 200 128" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><rect x="12" y="34" width="32" height="28" rx="4"/><path class="fam-figure__sourd" d="M20 48h16"/><rect x="60" y="34" width="32" height="28" rx="4"/><path class="fam-figure__sourd" d="M68 48h16"/><rect x="108" y="34" width="32" height="28" rx="4"/><path class="fam-figure__sourd" d="M116 48h16"/><rect x="156" y="34" width="32" height="28" rx="4"/><path class="fam-figure__sourd" d="M164 48h16"/><path d="M46 48h12"/><path d="M54 45l4 3-4 3"/><path d="M94 48h12"/><path d="M102 45l4 3-4 3"/><path d="M142 48h12"/><path d="M150 45l4 3-4 3"/><path class="fam-figure__sourd" stroke-dasharray="3 4" d="M172 62v24H28V66"/><path class="fam-figure__sourd" d="M25 70l3-4 3 4"/></svg></span>
+        <h3 class="fam-planche__nom"><span>Automatisation</span></h3>
+        <p class="fam-planche__texte"><span>Des enchaînements administratifs qui tournent sans personne derrière : saisie, relance, mise à jour de fiche.</span></p>
+      </article>
+      <article class="fam-planche">
+        <span class="fam-planche__figure"><svg class="fam-figure" viewbox="0 0 200 128" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><rect x="76" y="46" width="48" height="36" rx="6"/><path class="fam-figure__sourd" d="M86 58h28M86 68h18"/><rect x="12" y="14" width="40" height="24" rx="3"/><rect x="148" y="14" width="40" height="24" rx="3"/><rect x="12" y="90" width="40" height="24" rx="3"/><rect x="148" y="90" width="40" height="24" rx="3"/><path d="M76 58 L52 34"/><path stroke-dasharray="3 4" d="M124 58 L148 34"/><path stroke-dasharray="3 4" d="M76 72 L52 96"/><path d="M124 72 L148 96"/><circle class="fam-figure__plein" cx="64" cy="46" r="2.4"/><circle class="fam-figure__plein" cx="136" cy="84" r="2.4"/></svg></span>
+        <h3 class="fam-planche__nom"><span>Agent IA</span></h3>
+        <p class="fam-planche__texte"><span>Un agent reçoit une demande, va chercher dans les outils de la maison et rend une réponse.</span></p>
+      </article>
+      <article class="fam-planche">
+        <span class="fam-planche__figure"><svg class="fam-figure" viewbox="0 0 200 128" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><rect class="fam-figure__fond" x="52" y="18" width="76" height="46" rx="3"/><rect class="fam-figure__fond" x="56" y="28" width="76" height="46" rx="3"/><rect class="fam-figure__fond" x="60" y="38" width="76" height="46" rx="3"/><rect class="fam-figure__fond" x="64" y="48" width="76" height="46" rx="3"/><path class="fam-figure__sourd" d="M74 60h44M74 82h34"/><path d="M74 71h56"/><path class="fam-figure__sourd" d="M22 71h42"/><circle class="fam-figure__plein" cx="18" cy="71" r="3"/><path class="fam-figure__sourd" d="M140 71h38"/><path d="M174 67l4 4-4 4"/></svg></span>
+        <h3 class="fam-planche__nom"><span>RAG documentaire</span></h3>
+        <p class="fam-planche__texte"><span>La documentation interne devient interrogeable en langage courant : normes, contrats, historiques de projet, procédures qualité.</span></p>
+      </article>
+      <article class="fam-planche">
+        <span class="fam-planche__figure"><svg class="fam-figure" viewbox="0 0 200 128" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path class="fam-figure__sourd" stroke-width=".8" d="M10 24 h180"/><path class="fam-figure__sourd" stroke-width=".8" d="M10 64 h180"/><path class="fam-figure__sourd" stroke-width=".8" d="M10 104 h180"/><path d="M16 24h28"/><path d="M58 24h14v40h18"/><path d="M102 64h14v40h18"/><path d="M148 104h14V64h26"/><path d="M185 61l4 3-4 3"/><rect class="fam-figure__fond" x="44" y="18" width="14" height="12" rx="2"/><rect class="fam-figure__fond" x="88" y="58" width="14" height="12" rx="2"/><rect class="fam-figure__fond" x="134" y="98" width="14" height="12" rx="2"/></svg></span>
+        <h3 class="fam-planche__nom"><span>Audit et cartographie</span></h3>
+        <p class="fam-planche__texte"><span>Relever comment le travail circule avant de toucher à quoi que ce soit.</span></p>
+      </article>
+      <article class="fam-planche">
+        <span class="fam-planche__figure"><svg class="fam-figure" viewbox="0 0 200 128" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path class="fam-figure__sourd" d="M20 12v10"/><path class="fam-figure__sourd" d="M34 12v10"/><path class="fam-figure__sourd" d="M48 12v10"/><path class="fam-figure__sourd" d="M62 12v10"/><path class="fam-figure__sourd" d="M76 12v10"/><path class="fam-figure__sourd" d="M90 12v10"/><path class="fam-figure__sourd" d="M104 12v10"/><path class="fam-figure__sourd" d="M118 12v10"/><path class="fam-figure__sourd" d="M132 12v10"/><path class="fam-figure__sourd" d="M146 12v10"/><path class="fam-figure__sourd" d="M160 12v10"/><path class="fam-figure__sourd" d="M174 12v10"/><path d="M16 28 L86 88"/><path d="M184 28 L114 88"/><path d="M16 28h168"/><path class="fam-figure__sourd" d="M37 46 H163"/><path class="fam-figure__sourd" d="M58 64 H142"/><path class="fam-figure__sourd" d="M79 82 H121"/><path d="M86 88v12h28V88"/><circle class="fam-figure__plein" cx="91" cy="112" r="2.6"/><circle class="fam-figure__plein" cx="100" cy="112" r="2.6"/><circle class="fam-figure__plein" cx="109" cy="112" r="2.6"/></svg></span>
+        <h3 class="fam-planche__nom"><span>Prospection IA</span></h3>
+        <p class="fam-planche__texte"><span>Constitution de listes, enrichissement, séquences de relance.</span></p>
+      </article>
+      <article class="fam-planche">
+        <span class="fam-planche__figure"><svg class="fam-figure" viewbox="0 0 200 128" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path class="fam-figure__sourd" stroke-width=".8" d="M10 112h180"/><path d="M16 96 L37 88 L58 92 L79 74 L100 68 L121 56"/><circle class="fam-figure__plein" cx="16" cy="96" r="2.4"/><circle class="fam-figure__plein" cx="37" cy="88" r="2.4"/><circle class="fam-figure__plein" cx="58" cy="92" r="2.4"/><circle class="fam-figure__plein" cx="79" cy="74" r="2.4"/><circle class="fam-figure__plein" cx="100" cy="68" r="2.4"/><circle class="fam-figure__plein" cx="121" cy="56" r="2.4"/><path class="fam-figure__sourd" d="M121 18v94"/><path class="fam-figure__sourd" stroke-width=".7" d="M121 56 L188 22"/><path class="fam-figure__sourd" stroke-width=".7" d="M121 56 L188 54"/><path stroke-dasharray="4 4" d="M121 56 L148 46 L170 36 L188 30"/></svg></span>
+        <h3 class="fam-planche__nom"><span>Modèles prédictifs</span></h3>
+        <p class="fam-planche__texte"><span>Prévoir une charge, un planning, une panne.</span></p>
+      </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="mission" class="ps-section ps-section--blanc">
+
+  
+
+  <div class="ps-contenu">
+    <div class="ps-entete">
+      <span class="ps-surtitre"><span>En mission</span></span>
+      <h2><span>Une friction relevée chez vous se compare à ce que d'autres ont déjà tenté</span></h2>
+    </div>
+    <div class="cu-colonnes">
+      <div class="cu-colonne">
+        <svg class="ps-picto ps-picto--fin" aria-hidden="true"><use href="assets/pictos.svg#pi-recherche"/></svg>
+        <h3><span>Confronter</span></h3>
+        <p class="ps-texte"><span>Chaque point de blocage relevé en entretien est rapproché des cas du même pôle et de la même famille de solution. On voit tout de suite si la situation est isolée ou courante.</span></p>
+      </div>
+      <div class="cu-colonne">
+        <svg class="ps-picto ps-picto--fin" aria-hidden="true"><use href="assets/pictos.svg#pi-graphique"/></svg>
+        <h3><span>Chiffrer</span></h3>
+        <p class="ps-texte"><span>Le statut des cas comparables dit ce qui a tenu en production et ce qui en est resté au stade de l'idée. L'estimation d'effort et de gain part de là, pas d'un avis.</span></p>
+      </div>
+      <div class="cu-colonne">
+        <svg class="ps-picto ps-picto--fin" aria-hidden="true"><use href="assets/pictos.svg#pi-opportunite"/></svg>
+        <h3><span>Prioriser</span></h3>
+        <p class="ps-texte"><span>Le portefeuille d'opportunités est classé sur impact et effort. Chaque ligne cite les cas de la bibliothèque qui l'appuient, et votre comité peut les demander.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre">
+  <div class="ps-contenu">
+    <div class="ps-ban__grille">
+
+      <div class="ps-ban__texte">
+        <h2 class="ps-t1 ps-ban__titre"><span>Neuf missions racontées en entier</span></h2>
+        <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="cas-clients.html">
+          <span>Voir neuf missions racontées</span>
+          <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+        </a>
+      </div>
+
+      <figure class="ps-ban__figure">
+        <svg class="ps-ban__dessin" viewbox="0 0 264 176" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">
+          <rect class="ps-ban__dessin--surface" x="4" y="12" width="32" height="36" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="42" y="12" width="32" height="36" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="80" y="12" width="32" height="36" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="4" y="70" width="32" height="36" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="42" y="70" width="32" height="36" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="80" y="70" width="32" height="36" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="4" y="128" width="32" height="36" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="42" y="128" width="32" height="36" rx="3"/>
+          <rect class="ps-ban__dessin--surface" x="80" y="128" width="32" height="36" rx="3"/>
+          <path class="ps-ban__dessin--sourd" d="M11 40h18" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M49 40h18" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M87 40h18" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M11 98h18" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M49 98h18" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M87 98h18" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M11 156h18" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M49 156h18" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M87 156h18" fill="none"/>
+          <path d="M112 88h18" fill="none"/>
+          <path d="M126 84l4 4-4 4" fill="none"/>
+          <rect class="ps-ban__dessin--surface" x="138" y="40" width="122" height="96" rx="4"/>
+          <path d="M152 60h64" fill="none"/>
+          <rect class="ps-ban__dessin--surface" x="152" y="76" width="94" height="11" rx="2"/>
+          <rect class="ps-ban__dessin--point" x="152" y="76" width="62" height="11" rx="2"/>
+          <path class="ps-ban__dessin--sourd" d="M152 102h78" fill="none"/>
+          <path class="ps-ban__dessin--sourd" d="M152 112h52" fill="none"/>
+          <path class="ps-ban__dessin--sourd" stroke-dasharray="3 4" d="M199 136v24h-93v-54" fill="none"/>
+        </svg>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="104" height="22"></a>
+      <p>Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</p>
+      <p>Esplanade Simone Veil 1, 4000 Liège, Belgique<br>BCE et TVA BE 1037.102.719</p>
+      <p class="contact"><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a><a href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">Prismia sur LinkedIn</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="Pied de page"><div><h4>Méthode</h4><ul><li><a href="methode-entretiens.html">Mener les entretiens</a></li><li><a href="methode-comprendre.html">Comprendre votre fonctionnement</a></li><li><a href="methode-cible.html">Identifier les opportunités IA</a></li><li><a href="methode-agents.html">Créer et déployer vos agents IA</a></li><li><a href="cas-usage.html">Cas d'usage par industrie</a></li><li><a href="offre.html">Offre</a></li></ul></div><div><h4>Entreprise</h4><ul><li><a href="cas-clients.html">Cas clients</a></li><li><a href="faq.html">Questions fréquentes</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="partenariats.html">Partenariats</a></li><li><a href="presse.html">Presse</a></li><li><a href="contact.html">Contact</a></li><li><a href="carriere.html">Carrière</a></li></ul></div><div><h4>Confiance et légal</h4><ul><li><a href="conformite-rgpd.html">Conformité RGPD</a></li><li><a href="conformite-ai-act.html">Conformité AI Act</a></li><li><a href="conformite-souverainete.html">Souveraineté des données</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="cookies.html">Politique cookies</a></li><li><a href="conditions-intervention.html">Conditions d'intervention</a></li></ul></div></nav>
+    <div class="foot-base"><span>© 2026 Prismia SRL. Tous droits réservés.</span><span>Accord de sous-traitance article&nbsp;28</span><span>Information des personnes, article&nbsp;50</span><span>Données de mission stockées dans l'Union européenne</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a></div>
+
+<script src="assets/base.js" defer></script>
+<script src="assets/chrome.js" defer></script>
+<script src="assets/main.js" defer></script>
+</body>
+</html>

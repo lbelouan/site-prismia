@@ -1,0 +1,14 @@
+# dépendance de la fonction du formulaire : réinstallée par « npm install »
+node_modules/
+
+# lien local avec un projet d'hébergement, et secrets
+.vercel
+.env*
+
+# fichiers propres à un poste de travail
+.DS_Store
+__pycache__/
+.claude/
+
+# sortie de tools/apercu-mail.mjs
+tools/apercu-mail.html

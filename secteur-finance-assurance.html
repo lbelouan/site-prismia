@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L&#x27;IA dans la finance et l&#x27;assurance · Prismia</title>
+<meta name="description" content="Les cas d&#x27;usage IA relevés chez nos clients de la banque, de la finance et du courtage en assurance, par fonction et par famille de solution.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.prismia.be/secteur-finance-assurance">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prismia">
+<meta property="og:title" content="L&#x27;IA dans la finance et l&#x27;assurance · Prismia">
+<meta property="og:description" content="Les cas d&#x27;usage IA relevés chez nos clients de la banque, de la finance et du courtage en assurance, par fonction et par famille de solution.">
+<meta property="og:url" content="https://www.prismia.be/secteur-finance-assurance">
+<link rel="icon" href="assets/favicon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ds.css">
+<style>
+/* ------------------------------------------------------------------
+   Pages de secteur. Regles propres a ces six pages, prefixees #sec.
+   Elles ne composent que des jetons de la feuille commune : aucune couleur
+   ecrite en clair, aucune valeur d'espacement hors jetons. Le seul litteral
+   est le filet d'un pixel, qui est une epaisseur de trait.
+   ------------------------------------------------------------------ */
+
+/* ---- En-tete de page. La promesse tient la colonne large, le releve du
+   secteur tient la colonne etroite. Avant cette reprise, la moitie droite
+   de l'aplat lavande restait vide sur plus de 700 pixels. La hauteur vient
+   de .ps-section--plein-ecran : 100svh moins la barre collante, et un
+   centrage sur (safe center) qui retombe en haut si le contenu deborde. */
+
+#sec .sec-entete__texte .ps-entete + *{margin-block-start:0;}
+/* Arbitrage de Timéo, 21/09/2026 : à l'arrivée sur une page secteur, le mauve
+   remplit exactement le premier écran, et le contenu se cale en haut. Le vide
+   sous le bouton est voulu, c'est lui qui fait tenir la couleur sur toute la
+   hauteur. Réglage par hauteur minimale, pas par marge : une marge ne suit pas
+   la hauteur de fenêtre. Ne pas rétablir le réglage par marge. */
+#sec .sec-haut{padding-block:var(--section-y-serre);justify-content:flex-start;min-block-size:calc(100svh - var(--h-nav));}
+/* Forme propre au secteur : elle remplace le disque commun et occupe la
+   moitié basse de l'écran d'arrivée, restée vide. */
+#sec .sec-haut::after{
+  inline-size:clamp(210px,23vw,390px);aspect-ratio:1;
+  inset-block-end:12%;inset-inline-end:26%;inset-inline-start:auto;
+  border-radius:0;clip-path:polygon(0% 100%,100% 0%,100% 100%);opacity:.09;
+}
+@media (max-width:1023px){#sec .sec-haut::after{display:none;}}
+#sec .sec-entete{display:grid;grid-template-columns:minmax(0,1fr);
+  gap:var(--section-y-serre) var(--e-16);align-items:center;}
+#sec .sec-entete__texte{display:flex;flex-direction:column;align-items:flex-start;
+  gap:var(--e-8);min-inline-size:0;}
+#sec .sec-haut .ps-entete{gap:var(--e-4);}
+#sec .sec-haut .ps-entete h1{margin-block:var(--e-2) 0;}
+#sec .sec-haut .ps-cartouche{margin-block-end:var(--e-1);}
+#sec .sec-haut h1{font-size:clamp(2rem,3.4vw,3rem);line-height:1.1;}
+
+/* ---- L'illustration du secteur, moitie droite de l'en-tete. Elle ne
+   demontre rien : elle pose le secteur par une structure, dans le trait de la
+   marque, et remplit l'aplat lavande qui restait vide sur plus de 700 pixels.
+   Le dessin vit dans un fichier a part, appele comme les pictogrammes, et
+   prend sa couleur de la page par currentColor. ---- */
+#sec .sec-ill{margin:0;min-inline-size:0;display:flex;justify-content:flex-end;}
+#sec .sec-ill__dessin{display:block;inline-size:100%;
+  max-inline-size:calc(var(--e-40) * 3);color:var(--texte);}
+
+/* ---- Les six poles sur un seul ecran. La section porte le sujet entier :
+   l'entete et les six cartes fermees tiennent dans la hauteur que la barre
+   laisse, et .ps-section--plein-ecran les y centre. Le resserrement porte sur
+   l'entete, sur l'ecart interne des cartes et sur leur retrait, jamais sur le
+   nombre de poles, sur les trois colonnes ni sur ce qui s'ouvre au clic. ---- */
+#sec .sec-poles .ps-entete + *{margin-block-start:var(--e-10);}
+@media (min-width:1024px){
+  #sec .sec-poles .pol-tete{gap:var(--e-8);min-block-size:var(--e-32);
+    padding:var(--e-6);}
+}
+
+/* ---- Aucun mauve sur une carte de pole, dans aucun etat. Le cercle de focus
+   de la feuille commune est mauve : sur ces cartes il passe a l'encre. Le
+   survol reste lisible par son fond creme et par un filet interne, plus le
+   libelle d'entree qui apparait. Un trait ne porte jamais le mauve. ---- */
+#sec .sec-poles .pol-tete:focus-visible{outline-color:var(--texte);}
+#sec .sec-poles .pol-tete:hover,
+#sec .sec-poles .pol-tete:focus-visible,
+#sec .sec-poles .pol-tete:active,
+#sec .sec-poles .pol-tete[aria-expanded="true"]{
+  color:var(--texte);background:var(--fond-creme);
+  box-shadow:inset 0 0 0 1px var(--filet-fort);}
+#sec .sec-poles .pol-tete:hover .pol-nom,
+#sec .sec-poles .pol-tete:focus-visible .pol-nom,
+#sec .sec-poles .pol-tete:active .pol-nom,
+#sec .sec-poles .pol-tete[aria-expanded="true"] .pol-nom{color:var(--texte);}
+#sec .sec-poles .pol-entree,
+#sec .sec-poles .pol-tete:hover .pol-entree,
+#sec .sec-poles .pol-tete:focus-visible .pol-entree,
+#sec .sec-poles .pol-tete:active .pol-entree,
+#sec .sec-poles .pol-tete[aria-expanded="true"] .pol-entree{color:var(--texte-second);}
+#sec .sec-poles .pol-entree .ps-picto{color:var(--texte-second);}
+#sec .sec-poles .pol-cartouche,
+#sec .sec-poles .pol-cartouche .ps-picto{color:var(--texte);}
+
+/* ---- Ecrans larges. L'en-tete passe a deux colonnes, et la section se
+   remplit par son padding : une hauteur minimale plus petite que le
+   padding n'aurait aucun effet, et le fond lavande doit depasser le bas
+   de la fenetre pour qu'aucune bande sombre ne reapparaisse dessous.
+   Les deux paliers tiennent compte de la taille du dessin, qui grandit
+   avec la colonne. Sous 900 pixels de large ou sur un ecran bas, la
+   contrainte tombe et la section reprend son padding serre. ---- */
+@media (min-width:1024px){
+  #sec .sec-entete{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);}
+}
+@media (min-width:900px) and (min-height:640px){
+  
+}
+@media (min-width:1280px) and (min-height:640px){
+  
+}
+</style>
+<style>
+/* Pied de page. Règles propres à cette section, préfixées par #pied.
+   Elles ne composent que des jetons existants. */
+#pied .pied__grille{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));
+  gap:var(--pile-bloc) var(--gouttiere);
+}
+#pied .pied__identite{display:flex;flex-direction:column;gap:var(--e-5);max-inline-size:34ch;}
+#pied .pied__logo{block-size:22px;inline-size:auto;}
+#pied .pied__coordonnees{display:flex;flex-direction:column;gap:var(--e-2);font-style:normal;}
+#pied .pied__colonne{display:flex;flex-direction:column;gap:var(--e-4);}
+#pied .pied__titre{
+  font-family:var(--f-mono);font-size:var(--fs-micro);font-weight:var(--g-moyen);
+  text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--texte-sur-encre-second);
+}
+#pied .pied__liens{display:flex;flex-direction:column;gap:var(--e-3);}
+#pied .pied__lien{
+  font-size:var(--fs-petit);line-height:var(--lh-serre);color:var(--texte-sur-encre-second);
+  transition:color var(--t-normal) var(--courbe);
+}
+#pied .pied__lien:hover{color:var(--texte-sur-encre);}
+#pied .pied__bas{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--e-5) var(--e-8);
+  margin-block-start:var(--pile-entete);padding-block-start:var(--e-6);
+  border-block-start:1px solid var(--filet-sur-encre);
+}
+#pied .pied__conformite{display:flex;flex-wrap:wrap;gap:var(--e-2) var(--e-3);}
+#pied .pied__conformite .ps-pastille{white-space:normal;}
+#pied .ps-langue{background:transparent;border-color:var(--filet-sur-encre);color:var(--texte-sur-encre-second);}
+#pied .ps-langue:hover{border-color:var(--texte-sur-encre-second);color:var(--texte-sur-encre);}
+@media (max-width:1279px){
+  #pied .pied__grille{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 3;max-inline-size:var(--largeur-mesure);}
+}
+@media (max-width:1023px){
+  #pied .pied__grille{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pied .pied__identite{grid-column:span 2;}
+}
+@media (max-width:767px){
+  #pied .pied__grille{grid-template-columns:minmax(0,1fr);}
+  #pied .pied__identite{grid-column:span 1;}
+  #pied .pied__bas{flex-direction:column;align-items:flex-start;}
+}
+</style>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/theme.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://www.prismia.be/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cas d'usage et secteurs",
+      "item": "https://www.prismia.be/cas-usage"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Finance et assurance",
+      "item": "https://www.prismia.be/secteur-finance-assurance"
+    }
+  ]
+}</script>
+</head>
+<body class="sub page-secteur">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="logo" href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="109" height="23"></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-methode">Méthode<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu" id="menu-methode"><a href="methode-entretiens.html"><span class="k">01</span><span><b>Mener les entretiens</b><small>Note de cadrage, lien d&#x27;entretien nominatif par collaborateur, relevé des tâches et des blocages</small></span></a><a href="methode-comprendre.html"><span class="k">02</span><span><b>Comprendre votre fonctionnement</b><small>Cartographie des processus, cartographie du système d&#x27;information, maturité des données</small></span></a><a href="methode-cible.html"><span class="k">03</span><span><b>Identifier les opportunités IA</b><small>Portefeuille d&#x27;opportunités chiffrées, matrice impact/effort, feuille de route</small></span></a><a href="methode-agents.html"><span class="k">04</span><span><b>Créer et déployer vos agents IA</b><small>Cahier des charges, arbitrage build ou buy, agents en production</small></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-usage.html">Cas d'usage</a>
+    <div class="nav-item">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-secteurs">Secteurs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+      <div class="menu menu-simple" id="menu-secteurs"><a href="secteur-industrie-energie.html"><span><b>Industrie, énergie et construction</b></span></a><a href="secteur-conseil-services.html"><span><b>Conseil et services aux entreprises</b></span></a><a href="secteur-commerce-logistique.html"><span><b>Commerce, distribution et logistique</b></span></a><a href="secteur-finance-assurance.html"><span><b>Finance et assurance</b></span></a><a href="secteur-sante-formation.html"><span><b>Santé, formation et économie sociale</b></span></a><a href="secteur-technologie.html"><span><b>Technologie et logiciel</b></span></a></div>
+    </div>
+    <a class="nav-link" href="cas-clients.html">Cas clients</a>
+    <a class="nav-link" href="offre.html">Offre</a>
+    <a class="nav-link" href="carriere.html">Carrière</a>
+    <a class="btn nav-cta" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a>
+  </nav>
+  <div class="top-actions">
+    <a class="btn btn-sm" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Démo</a>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenu">
+
+<div id="sec">
+
+
+<section class="ps-section ps-section--lavande-fort ps-section--plein-ecran sec-haut">
+  <div class="ps-contenu">
+    <div class="sec-entete">
+      <div class="sec-entete__texte">
+        <div class="ps-entete ps-anime">
+          <span class="ps-cartouche" aria-hidden="true"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-graphique"/></svg></span>
+          <span class="ps-surtitre"><span>Finance et assurance</span></span>
+          <h1 class="ps-mesure"><span>Le regroupement le plus concentré de la bibliothèque</span></h1>
+          <p class="ps-chapeau ps-mesure">
+            <span>Finance et assurance : ce que les entretiens y relèvent, du commerce à la souscription.</span>
+            
+          </p>
+        </div>
+        <div class="ps-rangee ps-anime ps-anime--2">
+          <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">
+            <span>Obtenir une démonstration</span>
+            <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <figure class="sec-ill ps-anime ps-anime--3">
+        <svg class="sec-ill__dessin" viewbox="0 0 480 420" aria-hidden="true" focusable="false">
+          <use href="assets/illustrations/secteurs/secteur-finance-assurance.svg#ill" y="30"/>
+        </svg>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="ps-section ps-section--encre">
+  <div class="ps-contenu">
+    <div class="ps-entete">
+      <span class="ps-surtitre"><span>Densité</span></span>
+      <h2><span>Pôles et familles de solutions, case par case</span></h2>
+    </div>
+    <div class="ps-pile ps-pile--bloc">
+      <div class="sec-matrice-tete">
+        <p class="ps-surtitre ps-surtitre--sourd"><span>Volume par case</span></p>
+        <ul class="sec-echelle">
+          <li><i data-niveau="0" aria-hidden="true"></i><span>Aucun cas</span></li>
+          <li><i data-niveau="1" aria-hidden="true"></i><span>1er quartile</span></li>
+          <li><i data-niveau="2" aria-hidden="true"></i><span>2e quartile</span></li>
+          <li><i data-niveau="3" aria-hidden="true"></i><span>3e quartile</span></li>
+          <li><i data-niveau="4" aria-hidden="true"></i><span>4e quartile</span></li>
+        </ul>
+      </div>
+      <div class="sec-matrice-cadre" tabindex="0" role="group" aria-label="Matrice de densité, Finance et assurance">
+        <table class="sec-matrice">
+          <caption class="ps-invisible"><span>Nombre de cas d'usage par pôle et par famille de solution, secteur finance et assurance. L'intensité de l'aplat encode le volume, la valeur exacte est en infobulle.</span></caption>
+          <thead><tr><td class="sec-matrice__coin"></td>
+            <th scope="col"><span class="sec-matrice__col"><span>Agent IA</span></span></th>
+            <th scope="col"><span class="sec-matrice__col"><span>Automat­isation</span></span></th>
+            <th scope="col"><span class="sec-matrice__col"><span>RAG</span></span></th>
+            <th scope="col"><span class="sec-matrice__col"><span>Prospec­tion</span></span></th>
+            <th scope="col"><span class="sec-matrice__col"><span>Chatbot</span></span></th>
+            <th scope="col"><span class="sec-matrice__col"><span>Prédic­tion</span></span></th>
+            <th scope="col"><span class="sec-matrice__col"><span>Audit</span></span></th>
+            <th scope="col"><span class="sec-matrice__col"><span>Extrac­tion</span></span></th>
+            <th scope="col"><span class="sec-matrice__col"><span>Vision</span></span></th>
+            <th scope="col"><span class="sec-matrice__col"><span>Forma­tion</span></span></th>
+            <th scope="col"><span class="sec-matrice__col"><span>Tableau de bord</span></span></th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row"><span>Développement commercial</span></th>
+              <td data-niveau="4" title="Agent IA · 58 cas" aria-label="Agent IA · 58 cas"></td>
+              <td data-niveau="4" title="Automatisation · 91 cas" aria-label="Automatisation · 91 cas"></td>
+              <td data-niveau="4" title="RAG · 35 cas" aria-label="RAG · 35 cas"></td>
+              <td data-niveau="4" title="Prospection · 41 cas" aria-label="Prospection · 41 cas"></td>
+              <td data-niveau="2" title="Chatbot · 4 cas" aria-label="Chatbot · 4 cas"></td>
+              <td data-niveau="2" title="Prédiction · 5 cas" aria-label="Prédiction · 5 cas"></td>
+              <td data-niveau="0" title="Audit · 0 cas" aria-label="Audit · 0 cas"></td>
+              <td data-niveau="3" title="Extraction · 10 cas" aria-label="Extraction · 10 cas"></td>
+              <td data-niveau="1" title="Vision · 1 cas" aria-label="Vision · 1 cas"></td>
+              <td data-niveau="1" title="Formation · 2 cas" aria-label="Formation · 2 cas"></td>
+              <td data-niveau="3" title="Tableau de bord · 6 cas" aria-label="Tableau de bord · 6 cas"></td>
+            </tr>
+            <tr><th scope="row"><span>Opérations et logistique</span></th>
+              <td data-niveau="4" title="Agent IA · 14 cas" aria-label="Agent IA · 14 cas"></td>
+              <td data-niveau="4" title="Automatisation · 24 cas" aria-label="Automatisation · 24 cas"></td>
+              <td data-niveau="3" title="RAG · 13 cas" aria-label="RAG · 13 cas"></td>
+              <td data-niveau="0" title="Prospection · 0 cas" aria-label="Prospection · 0 cas"></td>
+              <td data-niveau="0" title="Chatbot · 0 cas" aria-label="Chatbot · 0 cas"></td>
+              <td data-niveau="3" title="Prédiction · 12 cas" aria-label="Prédiction · 12 cas"></td>
+              <td data-niveau="1" title="Audit · 2 cas" aria-label="Audit · 2 cas"></td>
+              <td data-niveau="4" title="Extraction · 22 cas" aria-label="Extraction · 22 cas"></td>
+              <td data-niveau="0" title="Vision · 0 cas" aria-label="Vision · 0 cas"></td>
+              <td data-niveau="1" title="Formation · 1 cas" aria-label="Formation · 1 cas"></td>
+              <td data-niveau="2" title="Tableau de bord · 3 cas" aria-label="Tableau de bord · 3 cas"></td>
+            </tr>
+            <tr><th scope="row"><span>Fonctions support</span></th>
+              <td data-niveau="3" title="Agent IA · 10 cas" aria-label="Agent IA · 10 cas"></td>
+              <td data-niveau="4" title="Automatisation · 14 cas" aria-label="Automatisation · 14 cas"></td>
+              <td data-niveau="3" title="RAG · 7 cas" aria-label="RAG · 7 cas"></td>
+              <td data-niveau="1" title="Prospection · 1 cas" aria-label="Prospection · 1 cas"></td>
+              <td data-niveau="1" title="Chatbot · 1 cas" aria-label="Chatbot · 1 cas"></td>
+              <td data-niveau="2" title="Prédiction · 5 cas" aria-label="Prédiction · 5 cas"></td>
+              <td data-niveau="3" title="Audit · 12 cas" aria-label="Audit · 12 cas"></td>
+              <td data-niveau="2" title="Extraction · 3 cas" aria-label="Extraction · 3 cas"></td>
+              <td data-niveau="0" title="Vision · 0 cas" aria-label="Vision · 0 cas"></td>
+              <td data-niveau="3" title="Formation · 10 cas" aria-label="Formation · 10 cas"></td>
+              <td data-niveau="2" title="Tableau de bord · 3 cas" aria-label="Tableau de bord · 3 cas"></td>
+            </tr>
+            <tr><th scope="row"><span>Transverse</span></th>
+              <td data-niveau="2" title="Agent IA · 5 cas" aria-label="Agent IA · 5 cas"></td>
+              <td data-niveau="2" title="Automatisation · 4 cas" aria-label="Automatisation · 4 cas"></td>
+              <td data-niveau="2" title="RAG · 4 cas" aria-label="RAG · 4 cas"></td>
+              <td data-niveau="0" title="Prospection · 0 cas" aria-label="Prospection · 0 cas"></td>
+              <td data-niveau="0" title="Chatbot · 0 cas" aria-label="Chatbot · 0 cas"></td>
+              <td data-niveau="0" title="Prédiction · 0 cas" aria-label="Prédiction · 0 cas"></td>
+              <td data-niveau="4" title="Audit · 14 cas" aria-label="Audit · 14 cas"></td>
+              <td data-niveau="0" title="Extraction · 0 cas" aria-label="Extraction · 0 cas"></td>
+              <td data-niveau="0" title="Vision · 0 cas" aria-label="Vision · 0 cas"></td>
+              <td data-niveau="2" title="Formation · 3 cas" aria-label="Formation · 3 cas"></td>
+              <td data-niveau="1" title="Tableau de bord · 1 cas" aria-label="Tableau de bord · 1 cas"></td>
+            </tr>
+            <tr><th scope="row"><span>Qualité et conformité</span></th>
+              <td data-niveau="0" title="Agent IA · 0 cas" aria-label="Agent IA · 0 cas"></td>
+              <td data-niveau="0" title="Automatisation · 0 cas" aria-label="Automatisation · 0 cas"></td>
+              <td data-niveau="1" title="RAG · 1 cas" aria-label="RAG · 1 cas"></td>
+              <td data-niveau="0" title="Prospection · 0 cas" aria-label="Prospection · 0 cas"></td>
+              <td data-niveau="0" title="Chatbot · 0 cas" aria-label="Chatbot · 0 cas"></td>
+              <td data-niveau="0" title="Prédiction · 0 cas" aria-label="Prédiction · 0 cas"></td>
+              <td data-niveau="0" title="Audit · 0 cas" aria-label="Audit · 0 cas"></td>
+              <td data-niveau="1" title="Extraction · 2 cas" aria-label="Extraction · 2 cas"></td>
+              <td data-niveau="0" title="Vision · 0 cas" aria-label="Vision · 0 cas"></td>
+              <td data-niveau="0" title="Formation · 0 cas" aria-label="Formation · 0 cas"></td>
+              <td data-niveau="0" title="Tableau de bord · 0 cas" aria-label="Tableau de bord · 0 cas"></td>
+            </tr>
+            <tr><th scope="row"><span>Recherche et produit</span></th>
+              <td data-niveau="1" title="Agent IA · 1 cas" aria-label="Agent IA · 1 cas"></td>
+              <td data-niveau="0" title="Automatisation · 0 cas" aria-label="Automatisation · 0 cas"></td>
+              <td data-niveau="0" title="RAG · 0 cas" aria-label="RAG · 0 cas"></td>
+              <td data-niveau="0" title="Prospection · 0 cas" aria-label="Prospection · 0 cas"></td>
+              <td data-niveau="0" title="Chatbot · 0 cas" aria-label="Chatbot · 0 cas"></td>
+              <td data-niveau="0" title="Prédiction · 0 cas" aria-label="Prédiction · 0 cas"></td>
+              <td data-niveau="0" title="Audit · 0 cas" aria-label="Audit · 0 cas"></td>
+              <td data-niveau="0" title="Extraction · 0 cas" aria-label="Extraction · 0 cas"></td>
+              <td data-niveau="0" title="Vision · 0 cas" aria-label="Vision · 0 cas"></td>
+              <td data-niveau="0" title="Formation · 0 cas" aria-label="Formation · 0 cas"></td>
+              <td data-niveau="0" title="Tableau de bord · 0 cas" aria-label="Tableau de bord · 0 cas"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ps-section ps-section--papier ps-section--plein-ecran sec-poles">
+  <div class="ps-contenu">
+    <div class="ps-entete">
+      <span class="ps-surtitre"><span>Les six pôles</span></span>
+      <h2><span>Ouvrez un pôle pour voir ce qui y est relevé</span></h2>
+    </div>
+    <div class="ps-pile ps-pile--bloc">
+<div class="ps-accordeon pol-grille" data-exclusif>
+  <div class="pol-cellule">
+    <button class="ps-accordeon__tete pol-tete" type="button" id="pol-go-to-market" aria-expanded="false" aria-controls="panneau-go-to-market">
+      <span class="pol-haut">
+        <span class="ps-cartouche ps-cartouche--lavande pol-cartouche" aria-hidden="true"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-cible"/></svg></span>
+      </span>
+      <span class="pol-pied">
+        <span class="pol-nom"><span>Développement commercial</span></span>
+        <span class="pol-entree"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-chevron-bas"/></svg><span class="pol-entree__mot"><span>Voir les cas</span></span></span>
+      </span>
+    </button>
+  </div>
+  <div class="ps-accordeon__corps pol-panneau" id="panneau-go-to-market" data-ouvert="non" role="region" aria-labelledby="pol-go-to-market">
+    <div>
+      <div class="pol-panneau__corps">
+        <ul class="pol-liste">
+        <li><span>Séquences et relances commerciales</span></li>
+        <li><span>RAG documentaire interne</span></li>
+        <li><span>Génération de devis et d'offres</span></li>
+        <li><span>Agent IA de tri et de réponse aux emails</span></li>
+        <li><span>Prospection B2B assistée par IA</span></li>
+        <li><span>Rédaction de contenu et de publications</span></li>
+        <li><span>Agent IA de support client</span></li>
+        <li><span>Comparaison de contrats</span></li>
+        <li><span>CRM alimenté automatiquement</span></li>
+        <li><span>Constitution et enrichissement de listes</span></li>
+        <li><span>Scoring des leads</span></li>
+        <li><span>Automatisation administrative</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pol-cellule">
+    <button class="ps-accordeon__tete pol-tete" type="button" id="pol-operations-logistique" aria-expanded="false" aria-controls="panneau-operations-logistique">
+      <span class="pol-haut">
+        <span class="ps-cartouche ps-cartouche--lavande pol-cartouche" aria-hidden="true"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-processus"/></svg></span>
+      </span>
+      <span class="pol-pied">
+        <span class="pol-nom"><span>Opérations et logistique</span></span>
+        <span class="pol-entree"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-chevron-bas"/></svg><span class="pol-entree__mot"><span>Voir les cas</span></span></span>
+      </span>
+    </button>
+  </div>
+  <div class="ps-accordeon__corps pol-panneau" id="panneau-operations-logistique" data-ouvert="non" role="region" aria-labelledby="pol-operations-logistique">
+    <div>
+      <div class="pol-panneau__corps">
+        <ul class="pol-liste">
+        <li><span>Extraction de données documentaires</span></li>
+        <li><span>Automatisation administrative</span></li>
+        <li><span>RAG documentaire interne</span></li>
+        <li><span>Comparaison de contrats</span></li>
+        <li><span>Détection de fraude</span></li>
+        <li><span>Agent IA de tri et de réponse aux emails</span></li>
+        <li><span>Génération de devis et d'offres</span></li>
+        <li><span>Agent IA de support client</span></li>
+        <li><span>Gestion des sinistres</span></li>
+        <li><span>Extraction de clauses contractuelles</span></li>
+        <li><span>Audit IA et cartographie des processus</span></li>
+        <li><span>Tableaux de bord et indicateurs</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pol-cellule">
+    <button class="ps-accordeon__tete pol-tete" type="button" id="pol-fonctions-support" aria-expanded="false" aria-controls="panneau-fonctions-support">
+      <span class="pol-haut">
+        <span class="ps-cartouche ps-cartouche--lavande pol-cartouche" aria-hidden="true"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-immeuble"/></svg></span>
+      </span>
+      <span class="pol-pied">
+        <span class="pol-nom"><span>Fonctions support</span></span>
+        <span class="pol-entree"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-chevron-bas"/></svg><span class="pol-entree__mot"><span>Voir les cas</span></span></span>
+      </span>
+    </button>
+  </div>
+  <div class="ps-accordeon__corps pol-panneau" id="panneau-fonctions-support" data-ouvert="non" role="region" aria-labelledby="pol-fonctions-support">
+    <div>
+      <div class="pol-panneau__corps">
+        <ul class="pol-liste">
+        <li><span>Audit IA et cartographie des processus</span></li>
+        <li><span>RAG documentaire interne</span></li>
+        <li><span>Automatisation administrative</span></li>
+        <li><span>Onboarding automatisé des collaborateurs</span></li>
+        <li><span>Formation IA sur mesure</span></li>
+        <li><span>Tableaux de bord et indicateurs</span></li>
+        <li><span>Rapprochement des offres et des candidatures</span></li>
+        <li><span>Veille concurrentielle et de marché</span></li>
+        <li><span>Prévision commerciale</span></li>
+        <li><span>Extraction de données documentaires</span></li>
+        <li><span>Agent IA de support client</span></li>
+        <li><span>Transcription et comptes rendus de réunion</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pol-cellule">
+    <button class="ps-accordeon__tete pol-tete" type="button" id="pol-transverse" aria-expanded="false" aria-controls="panneau-transverse">
+      <span class="pol-haut">
+        <span class="ps-cartouche ps-cartouche--lavande pol-cartouche" aria-hidden="true"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-reseau"/></svg></span>
+      </span>
+      <span class="pol-pied">
+        <span class="pol-nom"><span>Transverse</span></span>
+        <span class="pol-entree"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-chevron-bas"/></svg><span class="pol-entree__mot"><span>Voir les cas</span></span></span>
+      </span>
+    </button>
+  </div>
+  <div class="ps-accordeon__corps pol-panneau" id="panneau-transverse" data-ouvert="non" role="region" aria-labelledby="pol-transverse">
+    <div>
+      <div class="pol-panneau__corps">
+        <ul class="pol-liste">
+        <li><span>Audit IA et cartographie des processus</span></li>
+        <li><span>RAG documentaire interne</span></li>
+        <li><span>Formation IA sur mesure</span></li>
+        <li><span>Base de connaissance d'entreprise</span></li>
+        <li><span>Transcription et comptes rendus de réunion</span></li>
+        <li><span>Veille concurrentielle et de marché</span></li>
+        <li><span>Automatisation administrative</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pol-cellule">
+    <button class="ps-accordeon__tete pol-tete" type="button" id="pol-qualite-conformite" aria-expanded="false" aria-controls="panneau-qualite-conformite">
+      <span class="pol-haut">
+        <span class="ps-cartouche ps-cartouche--lavande pol-cartouche" aria-hidden="true"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-bouclier-coche"/></svg></span>
+      </span>
+      <span class="pol-pied">
+        <span class="pol-nom"><span>Qualité et conformité</span></span>
+        <span class="pol-entree"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-chevron-bas"/></svg><span class="pol-entree__mot"><span>Voir les cas</span></span></span>
+      </span>
+    </button>
+  </div>
+  <div class="ps-accordeon__corps pol-panneau" id="panneau-qualite-conformite" data-ouvert="non" role="region" aria-labelledby="pol-qualite-conformite">
+    <div>
+      <div class="pol-panneau__corps">
+        <ul class="pol-liste">
+        <li><span>Extraction de clauses contractuelles</span></li>
+        <li><span>Extraction de données documentaires</span></li>
+        <li><span>RAG documentaire interne</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pol-cellule">
+    <button class="ps-accordeon__tete pol-tete" type="button" id="pol-recherche-produit" aria-expanded="false" aria-controls="panneau-recherche-produit">
+      <span class="pol-haut">
+        <span class="ps-cartouche ps-cartouche--lavande pol-cartouche" aria-hidden="true"><svg class="ps-picto ps-picto--md"><use href="assets/pictos.svg#pi-couches"/></svg></span>
+      </span>
+      <span class="pol-pied">
+        <span class="pol-nom"><span>Recherche et produit</span></span>
+        <span class="pol-entree"><svg class="ps-picto" aria-hidden="true"><use href="assets/pictos.svg#pi-chevron-bas"/></svg><span class="pol-entree__mot"><span>Voir les cas</span></span></span>
+      </span>
+    </button>
+  </div>
+  <div class="ps-accordeon__corps pol-panneau" id="panneau-recherche-produit" data-ouvert="non" role="region" aria-labelledby="pol-recherche-produit">
+    <div>
+      <div class="pol-panneau__corps">
+        <ul class="pol-liste">
+        <li><span>Agent IA de support client</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="bandeau" class="ps-section ps-section--lavande-fort ps-section--serre">
+  <div class="ps-contenu">
+    <div class="ps-ban__grille">
+
+      <div class="ps-ban__texte">
+        <h2 class="ps-t1 ps-ban__titre"><span>Vos dossiers se cartographient de la même façon</span></h2>
+        <a class="ps-bouton ps-bouton--principal ps-bouton--grand" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">
+          <span>Obtenir une démonstration</span>
+          <span class="ps-invisible"><span>, ouvre un nouvel onglet</span></span>
+          <span class="ps-bouton__pastille" aria-hidden="true"><svg class="ps-picto"><use href="assets/pictos.svg#pi-fleche-droite"/></svg></span>
+        </a>
+      </div>
+
+      <figure class="ps-ban__figure">
+        <svg class="ps-ban__dessin" viewbox="0 0 480 360" aria-hidden="true" focusable="false">
+          <use href="assets/illustrations/secteurs/secteur-finance-assurance.svg#ill"/>
+        </svg>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="index.html" aria-label="Prismia, accueil"><img src="assets/logos/logo-prismia.svg" alt="Prismia" width="104" height="22"></a>
+      <p>Prismia SRL, cabinet de conseil en IA établi en Belgique : nous cartographions les processus d'une entreprise, puis nous construisons les agents qui les prennent en charge.</p>
+      <p>Esplanade Simone Veil 1, 4000 Liège, Belgique<br>BCE et TVA BE 1037.102.719</p>
+      <p class="contact"><a href="mailto:timeo.lejeune@prismia.be">timeo.lejeune@prismia.be</a><a href="https://www.linkedin.com/company/prismia-ia" target="_blank" rel="noopener">Prismia sur LinkedIn</a></p>
+    </div>
+    <nav class="foot-cols" aria-label="Pied de page"><div><h4>Méthode</h4><ul><li><a href="methode-entretiens.html">Mener les entretiens</a></li><li><a href="methode-comprendre.html">Comprendre votre fonctionnement</a></li><li><a href="methode-cible.html">Identifier les opportunités IA</a></li><li><a href="methode-agents.html">Créer et déployer vos agents IA</a></li><li><a href="cas-usage.html">Cas d'usage par industrie</a></li><li><a href="offre.html">Offre</a></li></ul></div><div><h4>Entreprise</h4><ul><li><a href="cas-clients.html">Cas clients</a></li><li><a href="faq.html">Questions fréquentes</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="partenariats.html">Partenariats</a></li><li><a href="presse.html">Presse</a></li><li><a href="contact.html">Contact</a></li><li><a href="carriere.html">Carrière</a></li></ul></div><div><h4>Confiance et légal</h4><ul><li><a href="conformite-rgpd.html">Conformité RGPD</a></li><li><a href="conformite-ai-act.html">Conformité AI Act</a></li><li><a href="conformite-souverainete.html">Souveraineté des données</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="cookies.html">Politique cookies</a></li><li><a href="conditions-intervention.html">Conditions d'intervention</a></li></ul></div></nav>
+    <div class="foot-base"><span>© 2026 Prismia SRL. Tous droits réservés.</span><span>Accord de sous-traitance article&nbsp;28</span><span>Information des personnes, article&nbsp;50</span><span>Données de mission stockées dans l'Union européenne</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="https://cal.com/timeo-lejeune-prismia/decouverte-ia-solution-diag-ia" target="_blank" rel="noopener">Obtenir une démonstration</a></div>
+
+<script src="assets/base.js" defer></script>
+<script src="assets/chrome.js" defer></script>
+<script src="assets/main.js" defer></script>
+</body>
+</html>
