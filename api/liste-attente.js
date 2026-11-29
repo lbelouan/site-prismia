@@ -33,7 +33,7 @@ const TELEPHONE = '+33 6 95 01 98 30';
 // Accès réduit à la plateforme de formation, donné au candidat dans le mail de remerciement.
 // C'est un compte partagé par tous les candidats, limité au parcours de recrutement : il n'est pas confidentiel.
 const ACCES = {
-  url: process.env.ACCES_URL || 'https://prismia-bdr-management.vercel.app/',
+  url: process.env.ACCES_URL || 'https://app-formation-prismia.vercel.app/',
   identifiant: process.env.ACCES_IDENTIFIANT || 'RecrutementBDR',
   motDePasse: process.env.ACCES_MOT_DE_PASSE || '765890',
 };

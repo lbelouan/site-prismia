@@ -140,9 +140,9 @@ def texte(fragment):
 
 # ---------------------------------------------------------------- en-tête, pied
 
-# Page de connexion de l'app BDR. L'app est un projet à part, hors de ce dossier : son dépôt (lbelouan/prismia-bdr-management)
-# et son projet Vercel (« prismia-bdr-management ») ne dépendent pas du site. Le site ne la connaît que par cette adresse.
-CONNEXION = 'https://prismia-bdr-management.vercel.app/login'
+# Page de connexion de l'app BDR. L'app est un projet à part, hors de ce dossier : son dépôt (lbelouan/app-formation-prismia)
+# et son projet Vercel (« app-formation-prismia ») ne dépendent pas du site. Le site ne la connaît que par cette adresse.
+CONNEXION = 'https://app-formation-prismia.vercel.app/login'
 
 
 def entete(p, action=None, connexion=None):
@@ -394,6 +394,7 @@ def carriere():
   select{padding:0 32px 0 12px}
   .done.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;align-items:start}
   .done.on>.ticket,.done.on>.cv-note{grid-column:1/-1}
+  .rounds{margin:0}
 }
 @media (min-width:860px) and (max-width:959px){
   select{font-size:15px}

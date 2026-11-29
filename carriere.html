@@ -258,11 +258,13 @@ select[aria-invalid=true]{border-color:#c0262d}
 .ticket .odo{font-weight:800;font-stretch:125%;letter-spacing:-.05em;font-size:96px;line-height:.85;color:var(--encre)}
 .ticket .no{font-weight:700;font-stretch:125%;font-size:30px;line-height:1;color:var(--violet);margin-right:-6px;align-self:flex-start;margin-top:6px}
 .ticket>span:last-child{font-size:15px;line-height:1.35;color:var(--texte);padding-bottom:6px}
-.next{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:16px;counter-reset:n}
-.next li{display:grid;grid-template-columns:26px 1fr;gap:12px;counter-increment:n}
-.next li:before{content:counter(n);font-weight:780;font-stretch:125%;font-size:17px;line-height:1.35;color:var(--encre)}
+.rounds{margin:0 0 26px}
+.next{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:18px}
+.next li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;align-items:start}
+.next i{justify-self:start;font-style:normal;white-space:nowrap;margin-top:1px;padding:5px 11px;border-radius:999px;background:var(--surface);color:var(--encre);font-size:12.5px;font-weight:650;line-height:1.2}
 .next b{display:block;color:var(--encre);font-weight:620;font-size:16.5px;letter-spacing:-.01em}
 .next span{font-size:15px;color:var(--doux)}
+.next-note{margin:0;font-size:14px;color:var(--doux)}
 .acces{display:grid;gap:14px;padding:18px;border-radius:20px;background:var(--surface)}
 .acces-vue{display:block;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--filet)}
 .acces-vue img{display:block;width:100%;height:auto}
@@ -374,6 +376,7 @@ select[aria-invalid=true]{border-color:#c0262d}
   select{padding:0 32px 0 12px}
   .done.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;align-items:start}
   .done.on>.ticket,.done.on>.cv-note{grid-column:1/-1}
+  .rounds{margin:0}
 }
 @media (min-width:860px) and (max-width:959px){
   select{font-size:15px}
@@ -405,11 +408,11 @@ select[aria-invalid=true]{border-color:#c0262d}
     <a class="nav-link" href="cas-clients.html">Cas clients</a>
     <a class="nav-link" href="offre.html">Offre</a>
     <a class="nav-link" href="carriere.html">Carrière</a>
-    <a class="btn btn-sec nav-cta" href="https://prismia-bdr-management.vercel.app/login" target="_blank" rel="noopener">Connexion</a>
+    <a class="btn btn-sec nav-cta" href="https://app-formation-prismia.vercel.app/login" target="_blank" rel="noopener">Connexion</a>
     <a class="btn nav-cta" href="#f">Rejoindre la liste d'attente</a>
   </nav>
   <div class="top-actions">
-    <a class="btn btn-sm btn-sec" href="https://prismia-bdr-management.vercel.app/login" target="_blank" rel="noopener">Connexion</a>
+    <a class="btn btn-sm btn-sec" href="https://app-formation-prismia.vercel.app/login" target="_blank" rel="noopener">Connexion</a>
     <a class="btn btn-sm" href="#f">Rejoindre</a>
     <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
   </div>
@@ -545,16 +548,19 @@ select[aria-invalid=true]{border-color:#c0262d}
       </div>
       <div class="done" id="done" aria-live="polite">
         <div class="ticket" id="ticket"><span class="no">n°</span><span class="odo" id="pos"></span><span>ta place sur la liste d'attente</span></div>
-        <p class="cv-note" id="cvNote" hidden>Ton CV n'a pas pu être enregistré. Pas grave : on en parlera pendant l'appel.</p>
-        <ol class="next">
-          <li><div><b>Un premier appel</b><span>Pour faire connaissance et répondre à tes questions.</span></div></li>
-          <li><div><b>Deux semaines de formation</b><span>Avec un coach, avant ton premier vrai appel.</span></div></li>
-          <li><div><b>Ton premier rendez-vous</b><span>Et ta première prime, de 50 à 200&nbsp;€.</span></div></li>
-        </ol>
+        <p class="cv-note" id="cvNote" hidden>Ton CV n'a pas pu être enregistré. Pas grave : on en parlera pendant la visio.</p>
+        <div class="rounds">
+          <ol class="next">
+            <li><i>Round 1</i><div><b>La visio ice-breaker</b><span>On fait connaissance. Ensuite, tu as un accès complet à notre formation de recrutement.</span></div></li>
+            <li><i>Round 2</i><div><b>La mise en pratique</b><span>Une fois la formation terminée, des simulations de cold-call en visio.</span></div></li>
+            <li><i>Round 3</i><div><b>En conditions réelles</b><span>Une matinée ou une après-midi sur nos outils, avec des numéros de clients. Notre retour dans les 24&nbsp;h.</span></div></li>
+          </ol>
+          <p class="next-note">Un process complet dure en moyenne 10 jours.</p>
+        </div>
         <div class="acces">
-          <a class="acces-vue" href="https://prismia-bdr-management.vercel.app/" target="_blank" rel="noopener" aria-label="Ouvrir notre plateforme de formation"><img src="assets/carriere/formation.webp" alt="Le parcours de recrutement sur la plateforme de formation de Prismia" width="1600" height="767" loading="lazy"></a>
+          <a class="acces-vue" href="https://app-formation-prismia.vercel.app/" target="_blank" rel="noopener" aria-label="Ouvrir notre plateforme de formation"><img src="assets/carriere/formation.webp" alt="Le parcours de recrutement sur la plateforme de formation de Prismia" width="1600" height="767" loading="lazy"></a>
           <div class="acces-head"><b>Notre plateforme de formation</b><span>Ton parcours de recrutement t'y attend. Ton identifiant et ton mot de passe t'arrivent par mail.</span></div>
-          <a class="btn" href="https://prismia-bdr-management.vercel.app/" target="_blank" rel="noopener">Accéder à notre formation</a>
+          <a class="btn" href="https://app-formation-prismia.vercel.app/" target="_blank" rel="noopener">Accéder à notre formation</a>
         </div>
       </div>
     </div>
@@ -852,7 +858,7 @@ fontsReady.then(function(){
 
   function done(prenom, pos, cvStatut){
     $('#joinTitle').textContent = 'C\'est noté, ' + prenom + '.';
-    $('#joinLead').textContent = 'Un sales leader t\'appelle sous 48 h. Garde ton téléphone à portée de main.';
+    $('#joinLead').textContent = 'Prochaine étape : réserve ta visio ice-breaker avec le lien reçu par mail.';
     document.documentElement.classList.add('joined');
     $('#formBox').style.display = 'none'; $('#done').classList.add('on');
     if (cvStatut && cvStatut !== 'ok') $('#cvNote').hidden = false;
