@@ -165,13 +165,11 @@ h3{font-weight:690;font-stretch:110%}
 .step .n{display:none}
 .step h3{font-size:clamp(27px,1.5vw + 21px,42px);line-height:1.02;margin-bottom:10px}
 .step p{margin:0;font-size:16.5px;line-height:1.5}
-.step .bonus{display:inline-block;margin-top:14px;padding:10px 14px;border-radius:14px;background:var(--surface);font-size:15px;color:var(--texte)}
-.step .bonus b{color:var(--violet);font-weight:650;margin-right:6px}
 .js .step{transition:opacity .45s}
 .js .step:not(.on){opacity:.28}
 
 /* formation et accompagnement */
-.coach{padding:32px 0 24px}
+.coach{padding:8px 0 0}
 .coach-card{display:grid;gap:26px;padding:28px 22px;border-radius:28px;background:var(--surface)}
 .coach h2{font-size:clamp(27px,1.6vw + 20px,42px);line-height:1.04;max-width:16ch}
 .coach-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:16px}
@@ -180,8 +178,81 @@ h3{font-weight:690;font-stretch:110%}
 .coach-vue{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--filet)}
 .coach-vue img{display:block;width:100%;height:auto}
 @media (min-width:860px){
-  .coach{padding:24px 0 40px}
+  .coach{padding:0}
   .coach-card{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;padding:48px}
+}
+
+/* le groupe */
+.crew{padding:56px 0 24px}
+.crew .lead{margin-top:14px;max-width:38em}
+.crew-grid{display:grid;gap:14px;margin-top:28px}
+.crew-card{display:flex;flex-direction:column;padding:22px;border-radius:28px;background:var(--surface);overflow:hidden}
+.crew-card h3{font-size:22px;line-height:1.1;margin-bottom:8px}
+.crew-card p{margin:0;font-size:15.5px;line-height:1.5}
+.crew-vis{position:relative;height:168px;margin-bottom:22px}
+/* bonnes pratiques : trois messages */
+.c-share .crew-vis{display:flex;flex-direction:column;justify-content:center;gap:9px}
+.tip{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;max-width:100%;padding:8px 14px 8px 8px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--filet),0 10px 22px -16px rgba(0,0,0,.4);font-size:13.5px;font-weight:550;color:var(--encre);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .5s,transform .6s var(--ease)}
+.tip img{flex:none;width:26px;height:26px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.tip:nth-child(2){margin-left:22px;transition-delay:.14s}
+.tip:nth-child(3){margin-left:44px;transition-delay:.28s}
+.js .crew-card:not(.on) .tip{opacity:0;transform:translateY(12px)}
+/* sessions collectives : ceux qui appellent */
+.c-live .crew-vis{display:flex;flex-direction:column;justify-content:center;gap:20px}
+.live-pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--filet);font-size:13px;font-weight:600;color:var(--encre)}
+.live-pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--violet);animation:ping 1.6s infinite}
+.callers{display:flex;gap:12px}
+.caller{position:relative;display:grid;justify-items:center;gap:9px;grid-template-columns:repeat(4,3px);column-gap:3px;justify-content:center;width:46px;transition:opacity .5s,transform .6s var(--ease)}
+.caller img{grid-column:1/-1;width:46px;height:46px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.08);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--violet-clair)}
+.caller i{width:3px;height:16px;border-radius:2px;background:var(--encre);transform-origin:50% 100%;animation:parle 1s ease-in-out infinite}
+.caller i:nth-of-type(2){animation-delay:-.35s}.caller i:nth-of-type(3){animation-delay:-.6s}.caller i:nth-of-type(4){animation-delay:-.15s}
+.caller:nth-child(2) i{animation-duration:.8s}.caller:nth-child(3) i{animation-duration:1.25s}.caller:nth-child(4) i{animation-duration:.9s}.caller:nth-child(5) i{animation-duration:1.1s}
+.caller:nth-child(2){transition-delay:.08s}.caller:nth-child(3){transition-delay:.16s}.caller:nth-child(4){transition-delay:.24s}.caller:nth-child(5){transition-delay:.32s}
+.js .crew-card:not(.on) .caller{opacity:0;transform:translateY(12px)}
+@keyframes parle{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+/* prime bonus : 10 %, puis le partage */
+.c-bonus{background:#000}
+.c-bonus h3{color:#fff}
+.c-bonus p{color:#d4d4d8}
+.c-bonus .crew-vis{display:flex;flex-direction:column;justify-content:space-between}
+.bonus-n{display:flex;align-items:baseline;font-weight:800;font-stretch:125%;letter-spacing:-.045em;line-height:1;font-size:88px;color:#fff}
+.bonus-n .pct{font-size:.5em;margin-left:.1em;letter-spacing:0;color:var(--violet-clair)}
+.shares{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.share{display:grid;gap:8px;justify-items:start}
+.share img{width:30px;height:30px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:opacity .4s,transform .5s var(--ease)}
+.share i{width:100%;height:8px;border-radius:999px;background:var(--violet-clair);transform-origin:0 50%;transition:transform .7s var(--ease)}
+.share:nth-child(2) img,.share:nth-child(2) i{transition-delay:.12s}.share:nth-child(3) img,.share:nth-child(3) i{transition-delay:.24s}.share:nth-child(4) img,.share:nth-child(4) i{transition-delay:.36s}.share:nth-child(5) img,.share:nth-child(5) i{transition-delay:.48s}
+.js .crew-card:not(.on) .share i{transform:scaleX(0)}
+.js .crew-card:not(.on) .share img{opacity:0;transform:translateY(8px)}
+/* team buildings : trois destinations */
+.c-trip .crew-vis{display:flex;align-items:center;justify-content:center}
+.tickets{display:flex;justify-content:center}
+.ticket-v{display:grid;justify-items:center;align-content:center;gap:10px;width:96px;height:118px;margin:0 -7px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--filet),0 18px 30px -20px rgba(0,0,0,.45);color:var(--encre);transition:transform .7s var(--ease),opacity .5s}
+.ticket-v svg{width:30px;height:30px;stroke:var(--violet);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ticket-v b{font-size:14.5px;font-weight:650;letter-spacing:-.01em}
+.ticket-v:nth-child(1){transform:rotate(-8deg) translateY(6px)}
+.ticket-v:nth-child(2){z-index:1;transform:translateY(-6px);transition-delay:.1s}
+.ticket-v:nth-child(3){transform:rotate(8deg) translateY(6px);transition-delay:.2s}
+.js .crew-card:not(.on) .ticket-v{opacity:0;transform:translateY(26px)}
+.paid-tag{position:absolute;left:50%;bottom:0;z-index:2;transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:var(--violet);color:#fff;font-size:12.5px;font-weight:650;white-space:nowrap;transition:opacity .4s .5s,transform .5s .5s var(--ease)}
+.js .crew-card:not(.on) .paid-tag{opacity:0;transform:translateX(-50%) translateY(8px)}
+@media (hover:hover){
+  .c-trip:hover .ticket-v:nth-child(1){transform:rotate(-12deg) translate(-8px,2px)}
+  .c-trip:hover .ticket-v:nth-child(2){transform:translateY(-12px)}
+  .c-trip:hover .ticket-v:nth-child(3){transform:rotate(12deg) translate(8px,2px)}
+}
+@media (prefers-reduced-motion:reduce){.caller i,.live-pill:before{animation:none}}
+@media (min-width:860px){
+  .crew{padding:72px 0 24px}
+  .crew-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:40px}
+  .crew-card{padding:32px}
+  .crew-card h3{font-size:26px}
+  .crew-vis{height:190px;margin-bottom:28px}
+  .c-share,.c-trip{grid-column:span 5}
+  .c-live,.c-bonus{grid-column:span 7}
+  .caller{width:56px}.caller img{width:56px;height:56px}.callers{gap:18px}
+  .bonus-n{font-size:112px}
+  .ticket-v{width:112px;height:136px}
 }
 
 /* records */
@@ -405,6 +476,19 @@ select[aria-invalid=true]{border-color:#c0262d}
   <a class="proof" href="#avis"><span class="faces"><img src="assets/avis/samuel.jpg" alt="" width="34" height="34" loading="lazy"><img src="assets/avis/kelyjah.jpg" alt="" width="34" height="34" loading="lazy"><img src="assets/avis/luc.jpg" alt="" width="34" height="34" loading="lazy"><img src="assets/avis/adam.jpg" alt="" width="34" height="34" loading="lazy"><img src="assets/avis/victor.jpg" alt="" width="34" height="34" loading="lazy"><img src="assets/avis/arthur.jpg" alt="" width="34" height="34" loading="lazy"></span><span>Samuel, Kelyjah, Luc et plus de 30 étudiants sont déjà passés par là.</span></a>
 </section>
 
+<section class="coach" id="formation"><div class="wrap">
+  <div class="coach-card">
+    <div class="coach-txt">
+      <h2>Formé sur notre plateforme, accompagné par nos coachs</h2>
+      <ul class="coach-list">
+        <li><b>Une plateforme de formation</b><span>Le métier de BDR, le cold-call, l'IA et la méthode commerciale, module par module.</span></li>
+        <li><b>Des sales leaders et des coachs en cold-call</b><span>Ils t'accompagnent sur tes appels et t'aident à progresser.</span></li>
+      </ul>
+    </div>
+    <div class="coach-vue"><img src="assets/carriere/formation.webp" alt="Le parcours de recrutement sur la plateforme de formation de Prismia" width="1600" height="767" loading="lazy"></div>
+  </div>
+</div></section>
+
 <section class="story" id="job">
   <div class="wrap">
     <h2>Un <span class="nw">rendez-vous,</span> de l'appel au paiement</h2>
@@ -465,22 +549,53 @@ select[aria-invalid=true]{border-color:#c0262d}
       <ol class="steps">
         <li class="step on" data-s="1"><span class="n">1</span><h3>On t'équipe</h3><p>On te fournit les numéros de téléphone à appeler, une plateforme de formation, un parallel dialer pour appeler depuis ton PC et un dashboard de performance.</p></li>
         <li class="step" data-s="2"><span class="n">2</span><h3>Tu appelles et tu qualifies</h3><p>Tu qualifies les prospects pendant l'appel et tu poses le <span class="nw">rendez-vous</span>.</p></li>
-        <li class="step" data-s="3"><span class="n">3</span><h3>Tu soumets. Tu es payé.</h3><p>Tu soumets ton rendez-vous qualifié dans le dashboard et on déclenche ta rémunération dans les 48&nbsp;h. 20&nbsp;€ pour une PME, jusqu'à 80&nbsp;€ pour un grand groupe, même si le prospect ne se présente pas.</p><p class="bonus"><b>Prime bonus</b> 10&nbsp;% du chiffre d'affaires encaissé lors des 2&nbsp;dernières semaines.</p></li>
+        <li class="step" data-s="3"><span class="n">3</span><h3>Tu soumets. Tu es payé.</h3><p>Tu soumets ton rendez-vous qualifié dans le dashboard et on déclenche ta rémunération dans les 48&nbsp;h. 20&nbsp;€ pour une PME, jusqu'à 80&nbsp;€ pour un grand groupe, même si le prospect ne se présente pas.</p></li>
       </ol>
     </div>
   </div>
 </section>
 
-<section class="coach" id="formation"><div class="wrap">
-  <div class="coach-card">
-    <div class="coach-txt">
-      <h2>Formé sur notre plateforme, accompagné par nos coachs</h2>
-      <ul class="coach-list">
-        <li><b>Une plateforme de formation</b><span>Le métier de BDR, le cold-call, l'IA et la méthode commerciale, module par module.</span></li>
-        <li><b>Des sales leaders et des coachs en cold-call</b><span>Ils t'accompagnent sur tes appels et t'aident à progresser.</span></li>
-      </ul>
-    </div>
-    <div class="coach-vue"><img src="assets/carriere/formation.webp" alt="Le parcours de recrutement sur la plateforme de formation de Prismia" width="1600" height="767" loading="lazy"></div>
+<section class="crew" id="groupe"><div class="wrap">
+  <h2>Un groupe qui te fait progresser</h2>
+  <p class="lead">Les BDR de Prismia forment un groupe de développement : on partage ce qui marche, on prospecte ensemble et on progresse ensemble.</p>
+  <div class="crew-grid">
+    <article class="crew-card c-share">
+      <div class="crew-vis" aria-hidden="true">
+        <span class="tip"><img src="assets/avis/samuel.jpg" alt="" width="26" height="26" loading="lazy">Ma réponse à «&nbsp;envoyez-moi un mail&nbsp;»</span>
+        <span class="tip"><img src="assets/avis/kelyjah.jpg" alt="" width="26" height="26" loading="lazy">L'accroche qui passe le standard</span>
+        <span class="tip"><img src="assets/avis/luc.jpg" alt="" width="26" height="26" loading="lazy">Le créneau où ça décroche le plus</span>
+      </div>
+      <h3>Les best practices se partagent</h3>
+      <p>Ce qui marche pour l'un sert à tous les autres.</p>
+    </article>
+    <article class="crew-card c-live">
+      <div class="crew-vis" aria-hidden="true">
+        <span class="live-pill">Session en cours</span>
+        <div class="callers"><span class="caller"><img src="assets/avis/adam.jpg" alt="" width="46" height="46" loading="lazy"><i></i><i></i><i></i><i></i></span><span class="caller"><img src="assets/avis/victor.jpg" alt="" width="46" height="46" loading="lazy"><i></i><i></i><i></i><i></i></span><span class="caller"><img src="assets/avis/arthur.jpg" alt="" width="46" height="46" loading="lazy"><i></i><i></i><i></i><i></i></span><span class="caller"><img src="assets/avis/noe.jpg" alt="" width="46" height="46" loading="lazy"><i></i><i></i><i></i><i></i></span><span class="caller"><img src="assets/avis/maxime.jpg" alt="" width="46" height="46" loading="lazy"><i></i><i></i><i></i><i></i></span></div>
+      </div>
+      <h3>Des sessions de prospection collectives</h3>
+      <p>On se retrouve pour appeler ensemble, au même moment.</p>
+    </article>
+    <article class="crew-card c-bonus">
+      <div class="crew-vis" aria-hidden="true">
+        <div class="bonus-n"><span class="crew-n" data-value="10">10</span><span class="pct">%</span></div>
+        <div class="shares"><span class="share"><img src="assets/avis/samuel.jpg" alt="" width="30" height="30" loading="lazy"><i></i></span><span class="share"><img src="assets/avis/kelyjah.jpg" alt="" width="30" height="30" loading="lazy"><i></i></span><span class="share"><img src="assets/avis/luc.jpg" alt="" width="30" height="30" loading="lazy"><i></i></span><span class="share"><img src="assets/avis/adam.jpg" alt="" width="30" height="30" loading="lazy"><i></i></span><span class="share"><img src="assets/avis/victor.jpg" alt="" width="30" height="30" loading="lazy"><i></i></span></div>
+      </div>
+      <h3>Une prime bonus partagée</h3>
+      <p>10&nbsp;% du chiffre d'affaires encaissé sur les 2&nbsp;dernières semaines, reversés et répartis entre tous les BDR qui ont atteint leurs objectifs.</p>
+    </article>
+    <article class="crew-card c-trip">
+      <div class="crew-vis" aria-hidden="true">
+        <div class="tickets">
+          <span class="ticket-v"><svg viewBox="0 0 24 24"><path d="M3 19 9.5 7l4 7 2.5-4L21 19z"/><path d="M8 10.5l1.5 1.3 1.5-1.3"/></svg><b>Ski</b></span>
+          <span class="ticket-v"><svg viewBox="0 0 24 24"><path d="M3 13.5 21 5l-6.5 15-2.5-6.5z"/><path d="M12 13.5 21 5"/></svg><b>Bulgarie</b></span>
+          <span class="ticket-v"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg><b>Maroc</b></span>
+        </div>
+        <span class="paid-tag">Financé intégralement</span>
+      </div>
+      <h3>Des team buildings offerts</h3>
+      <p>Ski, Bulgarie, Maroc… Les team buildings sont financés intégralement.</p>
+    </article>
   </div>
 </div></section>
 
@@ -798,6 +913,20 @@ fontsReady.then(function(){
     io.observe(el);
   });
 });
+
+/* ---------- le groupe : chaque carte s'anime quand elle entre à l'écran ---------- */
+(function(){
+  var cards = $$('.crew-card'), n = $('.crew-n'), odo = null;
+  if (!cards.length) return;
+  fontsReady.then(function(){
+    if (!n) return;
+    odo = new Odo(n, 2); odo.show(reduce || n.closest('.on') ? '10' : '0', 0);
+  });
+  function on(c){ c.classList.add('on'); if (odo && c.contains(n)) setTimeout(function(){ odo.show('10', 110); }, 150); }
+  if (reduce || !('IntersectionObserver' in window)) { cards.forEach(on); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { io.unobserve(e.target); on(e.target); } }); }, {threshold:.35});
+  cards.forEach(function(c){ io.observe(c); });
+})();
 
 /* ---------- les avis qui défilent ---------- */
 (function(){
