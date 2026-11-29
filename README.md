@@ -98,7 +98,7 @@ MAIL_SIMULATION=1 vercel dev --listen 4174
 
 - **Adresse du site** : régler `SITE_URL`. La valeur par défaut, dans `api/liste-attente.js`, est l'ancienne adresse de test.
 - **Mail au candidat** : l'expéditeur, les destinataires, le lien de réservation, le téléphone, la signature et l'accès à la plateforme de formation sont en tête de `api/liste-attente.js`.
-- **Bouton « Connexion »** de la page carrière : il ouvre dans un nouvel onglet l'application de recrutement, un projet séparé. Son adresse est la constante `CONNEXION` de `tools/build.py`.
+- **Bouton « Connexion »** de la page carrière : il ouvre dans un nouvel onglet l'application de recrutement, un projet séparé. Son adresse est la constante `CONNEXION` de `tools/build.py`. La même application est citée dans l'écran de confirmation du formulaire (`tools/carriere-source.html`) et dans le mail au candidat.
 - **Adresses canoniques** des pages : elles pointent déjà vers `https://www.prismia.be/`.
 
 ## Limites connues

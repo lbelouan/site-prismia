@@ -265,12 +265,12 @@ select[aria-invalid=true]{border-color:#c0262d}
 .next li:before{content:counter(n);font-weight:780;font-stretch:125%;font-size:17px;line-height:1.35;color:var(--encre)}
 .next b{display:block;color:var(--encre);font-weight:620;font-size:16.5px;letter-spacing:-.01em}
 .next span{font-size:15px;color:var(--doux)}
-.skool{display:grid;gap:12px;padding:18px;border-radius:20px;background:var(--surface)}
-.skool-head{display:flex;align-items:center;gap:12px}
-.skool-head img{width:40px;height:40px;border-radius:10px;filter:grayscale(1)}
-.skool-head b{display:block;font-size:15.5px;font-weight:620;color:var(--encre)}
-.skool-head span{font-size:13.5px;color:var(--doux);line-height:1.35}
-.skool .btn{width:100%}
+.acces{display:grid;gap:14px;padding:18px;border-radius:20px;background:var(--surface)}
+.acces-vue{display:block;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--filet)}
+.acces-vue img{display:block;width:100%;height:auto}
+.acces-head b{display:block;font-size:15.5px;font-weight:620;color:var(--encre)}
+.acces-head span{display:block;margin-top:2px;font-size:13.5px;color:var(--doux);line-height:1.4}
+.acces .btn{width:100%}
 
 /* pied de page */
 .foot{padding:36px var(--g) 110px;border-top:1px solid var(--filet);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;font-size:14px;color:var(--doux);max-width:var(--max);margin:0 auto}
@@ -494,9 +494,10 @@ select[aria-invalid=true]{border-color:#c0262d}
           <li><div><b>Deux semaines de formation</b><span>Avec un coach, avant ton premier vrai appel.</span></div></li>
           <li><div><b>Ton premier rendez-vous</b><span>Et ta première prime, de 50 à 200&nbsp;€.</span></div></li>
         </ol>
-        <div class="skool">
-          <div class="skool-head"><img src="assets/skool-community-icon.png" alt="" width="40" height="40"><div><b>Les Prospecteurs</b><span>La communauté Skool où les BDR Prismia se forment. Tu peux commencer dès maintenant.</span></div></div>
-          <a class="btn" href="https://www.skool.com/les-prospecteurs-5735/about" target="_blank" rel="noopener">Rejoindre Les Prospecteurs</a>
+        <div class="acces">
+          <a class="acces-vue" href="https://prismia-bdr-management.vercel.app/" target="_blank" rel="noopener" aria-label="Ouvrir notre plateforme de formation"><img src="assets/carriere/formation.webp" alt="Le parcours de recrutement sur la plateforme de formation de Prismia" width="1600" height="767" loading="lazy"></a>
+          <div class="acces-head"><b>Notre plateforme de formation</b><span>Ton parcours de recrutement t'y attend. Ton identifiant et ton mot de passe t'arrivent par mail.</span></div>
+          <a class="btn" href="https://prismia-bdr-management.vercel.app/" target="_blank" rel="noopener">Accéder à notre formation</a>
         </div>
       </div>
     </div>
