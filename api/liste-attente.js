@@ -13,6 +13,8 @@
 //   MAIL_FROM           facultatif, expéditeur des deux mails (avec Gmail : le compte lui-même ou l'un de ses alias)
 //   MAIL_NOTIFY         facultatif, destinataires de la notification, séparés par des virgules
 //   MAIL_SIMULATION     « 1 » hors production : écrit les mails dans les journaux au lieu de les envoyer
+//   ACCES_MOT_DE_PASSE  mot de passe de l'accès réduit à la plateforme de formation, donné au candidat dans le mail
+//   ACCES_IDENTIFIANT, ACCES_URL  facultatifs, identifiant et adresse de cet accès ; par défaut ceux ci-dessous
 //   SMTP_HOST, SMTP_PORT, SMTP_SECURE  facultatifs, pour un autre serveur SMTP que Gmail (ou pour les essais)
 
 import nodemailer from 'nodemailer';
@@ -28,6 +30,14 @@ const DESTINATAIRES = (process.env.MAIL_NOTIFY || 'elouan.lebizec@prismia.be, ti
 const RESERVATION = 'https://cal.com/elouan-lebizec/ice-breaker';
 const LINKEDIN = 'https://www.linkedin.com/in/elouan-le-bizec/';
 const TELEPHONE = '+33 6 95 01 98 30';
+// Accès réduit à la plateforme de formation, donné au candidat dans le mail de remerciement.
+// Le mot de passe n'est jamais écrit dans ce fichier : il vient de la variable ACCES_MOT_DE_PASSE. Sans elle, le mail part
+// sans ce bloc, et la notification envoyée à l'équipe le signale.
+const ACCES = {
+  url: process.env.ACCES_URL || 'https://prismia-bdr-management.vercel.app/',
+  identifiant: process.env.ACCES_IDENTIFIANT || 'RecrutementBDR',
+  motDePasse: (process.env.ACCES_MOT_DE_PASSE || '').trim(),
+};
 // Adresse publique du site : le logo de la signature y est hébergé (assets/mail/). À changer si le site change de domaine.
 const SITE = (process.env.SITE_URL || 'https://site-prismia.vercel.app').replace(/\/$/, '');
 
@@ -161,6 +171,7 @@ function notification(c, cv) {
     ['École ou LinkedIn', c.ecole || 'non précisé'],
     ['CV', etatCv],
     ['Provenance', c.source],
+    ...(ACCES.motDePasse ? [] : [['Accès formation', 'non envoyé au candidat : la variable ACCES_MOT_DE_PASSE est absente']]),
   ];
   return {
     from: EXPEDITEUR,
@@ -185,6 +196,13 @@ function remerciement(c) {
     ['Round 2 : la mise en pratique', 'Une fois la formation terminée, on fait des simulations de cold-call en visio, toi et moi.'],
     ['Round 3 : en conditions réelles', "On te réserve une matinée ou une après-midi pour utiliser nos outils, avec des numéros de clients qu'on te fournit. On fait le point ensemble et tu as notre retour dans les 24 h."],
   ];
+  const acces = ACCES.motDePasse
+    ? {
+        texte: `\nEn attendant notre échange, voici un accès réduit à notre plateforme de formation.\n${ACCES.url}\nIdentifiant : ${ACCES.identifiant}\nMot de passe : ${ACCES.motDePasse}\n`,
+        html: `<p style="margin:0 0 8px">En attendant notre échange, voici un accès réduit à notre <a href="${esc(ACCES.url)}" style="color:#6D29D9">plateforme de formation</a>.</p>
+<p style="margin:0 0 22px;padding:12px 16px;background:#f5f5f2;border-radius:10px;display:inline-block;line-height:1.7">Identifiant : <b>${esc(ACCES.identifiant)}</b><br>Mot de passe : <b>${esc(ACCES.motDePasse)}</b></p>\n`,
+      }
+    : { texte: '', html: '' };
   return {
     from: EXPEDITEUR,
     to: [c.email],
@@ -197,7 +215,7 @@ Merci pour ta candidature au poste de BDR chez Prismia. Je l'ai bien reçue.
 Pour continuer, tu dois prendre rendez-vous avec moi : réserve ton créneau de 30 minutes pour notre visio ice-breaker avec ce lien.
 ${RESERVATION}
 Tu n'as rien à préparer.
-
+${acces.texte}
 Comment se passe le recrutement :
 ${rounds.map(([t, d], i) => `${i + 1}. ${t}. ${d}`).join('\n')}
 
@@ -214,7 +232,7 @@ ${SIGNATURE_TEXTE}`,
 <p style="margin:0 0 14px">Pour continuer, tu dois prendre rendez-vous avec moi : réserve ton créneau de 30 minutes pour notre visio ice-breaker avec le bouton ci-dessous.</p>
 <p style="margin:0 0 14px"><a href="${RESERVATION}" style="display:inline-block;background:#000;color:#fff;text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;padding:9px 18px;border-radius:999px">Réserver mon créneau</a></p>
 <p style="margin:0 0 22px">Tu n'as rien à préparer.</p>
-<p style="margin:0 0 8px"><b>Comment se passe le recrutement</b></p>
+${acces.html}<p style="margin:0 0 8px"><b>Comment se passe le recrutement</b></p>
 <ol style="margin:0 0 16px;padding-left:22px">${rounds.map(([t, d]) => `<li style="margin:0 0 10px"><b>${esc(t)}.</b> ${esc(d)}</li>`).join('')}</ol>
 <p style="margin:0 0 22px">Un process complet dure en moyenne 10 jours.</p>
 <p style="margin:0 0 18px">Une question ? Réponds simplement à ce mail, ou écris-moi par WhatsApp ou SMS au numéro ci-dessous. Je suis aussi sur <a href="${LINKEDIN}" style="color:#6D29D9">LinkedIn</a>.</p>

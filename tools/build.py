@@ -147,9 +147,10 @@ CONNEXION = 'https://prismia-bdr-management.vercel.app/login'
 
 def entete(p, action=None, connexion=None):
     """action : (libellé court, libellé long, lien) du bouton de l'en-tête ; par défaut la démonstration.
-    connexion : adresse de la page de connexion ; ajoute un bouton « Connexion » à gauche du bouton d'action."""
-    bouton_c = '<a class="btn btn-sm btn-sec" href="%s">Connexion</a>\n    ' % connexion if connexion else ''
-    bouton_c_menu = '<a class="btn btn-sec nav-cta" href="%s">Connexion</a>\n    ' % connexion if connexion else ''
+    connexion : adresse de la page de connexion ; ajoute un bouton « Connexion » à gauche du bouton d'action.
+    L'app étant un autre site, le bouton l'ouvre dans un nouvel onglet."""
+    bouton_c = '<a class="btn btn-sm btn-sec" href="%s" target="_blank" rel="noopener">Connexion</a>\n    ' % connexion if connexion else ''
+    bouton_c_menu = '<a class="btn btn-sec nav-cta" href="%s" target="_blank" rel="noopener">Connexion</a>\n    ' % connexion if connexion else ''
     court, long_, lien = action or ('Démo', 'Obtenir une démonstration', CAL)
     cible = ' target="_blank" rel="noopener"' if lien.startswith('http') else ''
     menu_m = ''.join(

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 process.env.RESEND_API_KEY = 'apercu';
 process.env.SITE_URL = 'http://localhost:4173'; // le logo de la signature est lu en local
 delete process.env.GMAIL_APP_PASSWORD;
+process.env.ACCES_MOT_DE_PASSE ||= 'mot-de-passe-exemple'; // valeur d'aperçu, jamais la vraie
 const mails = [];
 globalThis.fetch = async (_url, init) => { mails.push(JSON.parse(init.body)); return new Response('{}', { status: 200 }); };
 
