@@ -31,11 +31,12 @@ const RESERVATION = 'https://cal.com/elouan-lebizec/ice-breaker';
 const LINKEDIN = 'https://www.linkedin.com/in/elouan-le-bizec/';
 const TELEPHONE = '+33 6 95 01 98 30';
 // Accès réduit à la plateforme de formation, donné au candidat dans le mail de remerciement.
-// C'est un compte partagé par tous les candidats, limité au parcours de recrutement : il n'est pas confidentiel.
+// C'est le compte « pré-recrutement » de l'app : un accès libre, partagé par tous les candidats, qui montre le
+// programme du parcours sans en ouvrir les contenus. Il n'est donc pas confidentiel.
 const ACCES = {
   url: process.env.ACCES_URL || 'https://app-formation-prismia.vercel.app/',
-  identifiant: process.env.ACCES_IDENTIFIANT || 'RecrutementBDR',
-  motDePasse: process.env.ACCES_MOT_DE_PASSE || '765890',
+  identifiant: process.env.ACCES_IDENTIFIANT || 'PRERECRUTEMENT',
+  motDePasse: process.env.ACCES_MOT_DE_PASSE || '782309',
 };
 // Adresse publique du site : le logo de la signature y est hébergé (assets/mail/). À changer si le site change de domaine.
 const SITE = (process.env.SITE_URL || 'https://site-prismia.vercel.app').replace(/\/$/, '');
