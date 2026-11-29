@@ -747,9 +747,9 @@ Odo.prototype.show = function(txt, stagger){
       if (!waveRaf) waveRaf = requestAnimationFrame(waveLoop);
     } else { clearInterval(tick); tick = null; cancelAnimationFrame(waveRaf); waveRaf = 0; }
   }
-  var amount = $('#amount'), odo = null, segs = $$('.seg button'), paidFor = $('#paidFor'), touched = false, auto = null, played = false, suite = null;
+  var amount = $('#amount'), odo = null, segs = $$('.seg button'), paidFor = $('#paidFor'), touched = false, auto = null, auto0 = null, suite = null;
   function pick(btn, user){
-    if (user) { touched = true; clearTimeout(auto); }
+    if (user) { touched = true; clearTimeout(auto0); clearTimeout(auto); }
     segs.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
     paidFor.textContent = btn.getAttribute('data-for');
     if (odo) odo.show(btn.getAttribute('data-v'), 70);
@@ -764,10 +764,16 @@ Odo.prototype.show = function(txt, stagger){
       if (reduce) dev.setAttribute('data-state', '2b');
       else suite = setTimeout(function(){ if (state === 2) { dev.setAttribute('data-state', '2b'); callOn(false); } }, 2600);
     }
-    if (s === 3 && odo && !touched && !played && !reduce) {
-      played = true; clearTimeout(auto);
-      setTimeout(function(){ if (!touched) pick(segs[0]); }, 350);
-      auto = setTimeout(function(){ if (!touched && state === 3) pick(segs[1]); }, 2000);
+    // temps 3 : le montant défile de 0 à 20 € (PME), puis jusqu'à 80 € (grand groupe), à chaque arrivée sur ce temps,
+    // tant que le visiteur n'a pas choisi lui-même. Hors de ce temps, le compteur revient à zéro, sans que ça se voie.
+    if (odo && !touched) {
+      clearTimeout(auto0); clearTimeout(auto);
+      if (s !== 3) odo.show('0', 0);
+      else if (reduce) pick(segs[1]);
+      else {
+        auto0 = setTimeout(function(){ if (!touched && state === 3) pick(segs[0]); }, 350);
+        auto = setTimeout(function(){ if (!touched && state === 3) pick(segs[1]); }, 1500);
+      }
     }
   }
   function onScroll(){
@@ -777,7 +783,7 @@ Odo.prototype.show = function(txt, stagger){
   }
   addEventListener('scroll', onScroll, {passive:true});
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ inView = es[0].isIntersecting; callOn(dev.getAttribute('data-state') === '2' && inView); }).observe(dev);
-  fontsReady.then(function(){ odo = new Odo(amount, 3); odo.show(state === 3 ? '80' : '0', 0); if (state === 3) played = true; });
+  fontsReady.then(function(){ odo = new Odo(amount, 3); odo.show(state === 3 ? '80' : '0', 0); });
   onScroll();
 })();
 
