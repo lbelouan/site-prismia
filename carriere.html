@@ -737,7 +737,9 @@ Odo.prototype.show = function(txt, stagger){
     ['Dirigeant', 'PME industrielle, 40 pers.', 'Mardi, 9 h', 20]
   ];
   var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15.2l2 2 4-4"/></svg>';
-  var i = 0, sum = 0, odo = null, timer = 0, inView = true;
+  // total de la semaine d'exemple : il part de DEBUT, monte à chaque rendez-vous, plafonne à MAX, puis une nouvelle semaine commence
+  var DEBUT = 250, MAX = 800;
+  var i = 0, sum = DEBUT, odo = null, timer = 0, inView = true;
   function make(d){
     var c = document.createElement('div'); c.className = 'card';
     c.innerHTML = '<span class="ic">' + ICON + '</span><div class="ct"><b>Rendez-vous confirmé</b><span>' + d[0] + ' · ' + d[1] + '</span><small>' + d[2] + '</small></div><span class="amt">+' + d[3] + ' €</span>';
@@ -757,7 +759,7 @@ Odo.prototype.show = function(txt, stagger){
     list.insertBefore(c, list.firstChild);
     if (animate) { c.getBoundingClientRect(); requestAnimationFrame(function(){ c.classList.remove('in'); }); }
     place();
-    sum = (sum + d[3] > 999) ? d[3] : sum + d[3];
+    if (animate) sum = sum >= MAX ? DEBUT : Math.min(MAX, sum + d[3]);
     if (odo) odo.show(String(sum), animate ? 90 : 0);
   }
   // trois rendez-vous déjà là au chargement, du plus ancien au plus récent
